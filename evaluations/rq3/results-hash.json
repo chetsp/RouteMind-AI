@@ -1,0 +1,755 @@
+{
+ "dataset_version": "rq3-questions-v1",
+ "dataset_sha256": "0ac902f20fa1174140383e5c586e02d0a99c41a398fd1af9ac3d02f678e74b6b",
+ "cases": 18,
+ "embedding_model": "normalized-feature-hash-v2-384",
+ "gates": {
+  "v1": {
+   "gate_accuracy": 1.0,
+   "correct": 18,
+   "rules": {
+    "term_overlap": 9,
+    "below_gate": 9
+   },
+   "confusion": {
+    "answerable_passed": 9,
+    "unanswerable_refused": 9
+   }
+  },
+  "v2": {
+   "gate_accuracy": 0.9444,
+   "correct": 17,
+   "rules": {
+    "term_overlap": 10,
+    "below_gate": 8
+   },
+   "confusion": {
+    "answerable_passed": 9,
+    "unanswerable_refused": 8,
+    "unanswerable_passed": 1
+   }
+  }
+ },
+ "samples": [
+  {
+   "gate": "v1",
+   "id": "rq3-01",
+   "question": "Can Glacier Cold Chain keep my frozen fish cold?",
+   "answerable": true,
+   "passed": true,
+   "correct": true,
+   "rule": "term_overlap",
+   "query_terms": [
+    "cold",
+    "fish",
+    "keep",
+    "my",
+    "refrigerated"
+   ],
+   "evidence": [
+    "profile-C03-1",
+    "profile-C03-2",
+    "profile-C03-3",
+    "profile-C03-4",
+    "profile-C03-5"
+   ],
+   "best_similarity": 0.2916
+  },
+  {
+   "gate": "v1",
+   "id": "rq3-02",
+   "question": "Is Copper Industrial set up with paperwork for dangerous goods?",
+   "answerable": true,
+   "passed": true,
+   "correct": true,
+   "rule": "term_overlap",
+   "query_terms": [
+    "hazmat",
+    "paperwork",
+    "set",
+    "up"
+   ],
+   "evidence": [
+    "profile-C05-1",
+    "profile-C05-2",
+    "profile-C05-3",
+    "profile-C05-4",
+    "profile-C05-5"
+   ],
+   "best_similarity": 0.1495
+  },
+  {
+   "gate": "v1",
+   "id": "rq3-03",
+   "question": "Does Prairie Pallet run its departures on a schedule?",
+   "answerable": true,
+   "passed": true,
+   "correct": true,
+   "rule": "term_overlap",
+   "query_terms": [
+    "departures",
+    "run",
+    "schedule"
+   ],
+   "evidence": [
+    "profile-C06-1",
+    "profile-C06-2",
+    "profile-C06-4",
+    "profile-C06-3",
+    "profile-C06-5"
+   ],
+   "best_similarity": 0.1347
+  },
+  {
+   "gate": "v1",
+   "id": "rq3-04",
+   "question": "What kind of freight does Harbor General carry between hubs?",
+   "answerable": true,
+   "passed": true,
+   "correct": true,
+   "rule": "term_overlap",
+   "query_terms": [
+    "between",
+    "carry",
+    "hubs",
+    "kind"
+   ],
+   "evidence": [
+    "profile-C08-1",
+    "profile-C08-2",
+    "profile-C08-3",
+    "profile-C08-4",
+    "profile-C08-5"
+   ],
+   "best_similarity": 0.0851
+  },
+  {
+   "gate": "v1",
+   "id": "rq3-05",
+   "question": "How does Juniper Care load breakable items?",
+   "answerable": true,
+   "passed": true,
+   "correct": true,
+   "rule": "term_overlap",
+   "query_terms": [
+    "fragile",
+    "items",
+    "load"
+   ],
+   "evidence": [
+    "profile-C10-1",
+    "profile-C10-2",
+    "profile-C10-3",
+    "profile-C10-4",
+    "profile-C10-5"
+   ],
+   "best_similarity": 0.1385
+  },
+  {
+   "gate": "v1",
+   "id": "rq3-06",
+   "question": "Does Atlas Express offer a priority service on the ground?",
+   "answerable": true,
+   "passed": true,
+   "correct": true,
+   "rule": "term_overlap",
+   "query_terms": [
+    "offer",
+    "priority",
+    "service"
+   ],
+   "evidence": [
+    "profile-C04-1",
+    "profile-C04-5",
+    "profile-C04-2",
+    "profile-C04-4",
+    "profile-C04-3"
+   ],
+   "best_similarity": 0.2602
+  },
+  {
+   "gate": "v1",
+   "id": "rq3-07",
+   "question": "Is Orion Regulated eligible to carry hazardous material?",
+   "answerable": true,
+   "passed": true,
+   "correct": true,
+   "rule": "term_overlap",
+   "query_terms": [
+    "carry",
+    "eligible",
+    "hazmat",
+    "material"
+   ],
+   "evidence": [
+    "profile-C09-1",
+    "profile-C09-3",
+    "profile-C09-2",
+    "profile-C09-4",
+    "profile-C09-5"
+   ],
+   "best_similarity": 0.2064
+  },
+  {
+   "gate": "v1",
+   "id": "rq3-08",
+   "question": "Which carriers handle temperature-controlled loads?",
+   "answerable": true,
+   "passed": true,
+   "correct": true,
+   "rule": "term_overlap",
+   "query_terms": [
+    "handle",
+    "loads",
+    "refrigerated"
+   ],
+   "evidence": [
+    "profile-C07-3",
+    "profile-C07-1",
+    "profile-C07-2",
+    "profile-C07-4",
+    "profile-C03-3"
+   ],
+   "best_similarity": 0.1432
+  },
+  {
+   "gate": "v1",
+   "id": "rq3-09",
+   "question": "Is specialized handling verified for Mesa Value Freight's pallet shipping?",
+   "answerable": true,
+   "passed": true,
+   "correct": true,
+   "rule": "term_overlap",
+   "query_terms": [
+    "handling",
+    "s",
+    "shipping",
+    "specialized",
+    "verified"
+   ],
+   "evidence": [
+    "profile-C02-2",
+    "profile-C02-1",
+    "profile-C02-3",
+    "profile-C02-4",
+    "profile-C02-5"
+   ],
+   "best_similarity": 0.4379
+  },
+  {
+   "gate": "v1",
+   "id": "rq3-10",
+   "question": "What is Cobalt Secure Ground's fuel surcharge this month?",
+   "answerable": false,
+   "passed": false,
+   "correct": true,
+   "rule": "below_gate",
+   "query_terms": [
+    "fuel",
+    "month",
+    "s",
+    "surcharge"
+   ],
+   "evidence": [],
+   "best_similarity": 0.1427
+  },
+  {
+   "gate": "v1",
+   "id": "rq3-11",
+   "question": "Does Summit Protected offer weekend pickups?",
+   "answerable": false,
+   "passed": false,
+   "correct": true,
+   "rule": "below_gate",
+   "query_terms": [
+    "offer",
+    "pickups",
+    "weekend"
+   ],
+   "evidence": [],
+   "best_similarity": 0.1286
+  },
+  {
+   "gate": "v1",
+   "id": "rq3-12",
+   "question": "Who is the account manager at Glacier Cold Chain?",
+   "answerable": false,
+   "passed": false,
+   "correct": true,
+   "rule": "below_gate",
+   "query_terms": [
+    "account",
+    "manager"
+   ],
+   "evidence": [],
+   "best_similarity": 0.227
+  },
+  {
+   "gate": "v1",
+   "id": "rq3-13",
+   "question": "Which carrier has the best customer reviews?",
+   "answerable": false,
+   "passed": false,
+   "correct": true,
+   "rule": "below_gate",
+   "query_terms": [
+    "best",
+    "customer",
+    "has",
+    "reviews"
+   ],
+   "evidence": [],
+   "best_similarity": 0.1107
+  },
+  {
+   "gate": "v1",
+   "id": "rq3-14",
+   "question": "How many trucks does Copper Industrial own?",
+   "answerable": false,
+   "passed": false,
+   "correct": true,
+   "rule": "below_gate",
+   "query_terms": [
+    "many",
+    "own",
+    "trucks"
+   ],
+   "evidence": [],
+   "best_similarity": 0.1422
+  },
+  {
+   "gate": "v1",
+   "id": "rq3-15",
+   "question": "Does Harbor General accept payment by credit card?",
+   "answerable": false,
+   "passed": false,
+   "correct": true,
+   "rule": "below_gate",
+   "query_terms": [
+    "accept",
+    "card",
+    "credit",
+    "payment"
+   ],
+   "evidence": [],
+   "best_similarity": 0.1313
+  },
+  {
+   "gate": "v1",
+   "id": "rq3-16",
+   "question": "What is Atlas's cancellation fee?",
+   "answerable": false,
+   "passed": false,
+   "correct": true,
+   "rule": "below_gate",
+   "query_terms": [
+    "cancellation",
+    "fee",
+    "s"
+   ],
+   "evidence": [],
+   "best_similarity": -0.0273
+  },
+  {
+   "gate": "v1",
+   "id": "rq3-17",
+   "question": "Does Mesa Value Freight give a discount on freight booked a month ahead?",
+   "answerable": false,
+   "passed": false,
+   "correct": true,
+   "rule": "below_gate",
+   "query_terms": [
+    "ahead",
+    "booked",
+    "discount",
+    "give",
+    "month"
+   ],
+   "evidence": [],
+   "best_similarity": 0.2321
+  },
+  {
+   "gate": "v1",
+   "id": "rq3-18",
+   "question": "Are Juniper Care drivers union members?",
+   "answerable": false,
+   "passed": false,
+   "correct": true,
+   "rule": "below_gate",
+   "query_terms": [
+    "drivers",
+    "members",
+    "union"
+   ],
+   "evidence": [],
+   "best_similarity": 0.1352
+  },
+  {
+   "gate": "v2",
+   "id": "rq3-01",
+   "question": "Can Glacier Cold Chain keep my frozen fish cold?",
+   "answerable": true,
+   "passed": true,
+   "correct": true,
+   "rule": "term_overlap",
+   "query_terms": [
+    "cold",
+    "fish",
+    "keep",
+    "my",
+    "refrigerated"
+   ],
+   "evidence": [
+    "profile-C03-1",
+    "profile-C03-2",
+    "profile-C03-3",
+    "profile-C03-4",
+    "profile-C03-5"
+   ],
+   "best_similarity": 0.2916
+  },
+  {
+   "gate": "v2",
+   "id": "rq3-02",
+   "question": "Is Copper Industrial set up with paperwork for dangerous goods?",
+   "answerable": true,
+   "passed": true,
+   "correct": true,
+   "rule": "term_overlap",
+   "query_terms": [
+    "hazmat",
+    "paperwork",
+    "set",
+    "up"
+   ],
+   "evidence": [
+    "profile-C05-1",
+    "profile-C05-2",
+    "profile-C05-3",
+    "profile-C05-4",
+    "profile-C05-5"
+   ],
+   "best_similarity": 0.1495
+  },
+  {
+   "gate": "v2",
+   "id": "rq3-03",
+   "question": "Does Prairie Pallet run its departures on a schedule?",
+   "answerable": true,
+   "passed": true,
+   "correct": true,
+   "rule": "term_overlap",
+   "query_terms": [
+    "departures",
+    "run",
+    "schedule"
+   ],
+   "evidence": [
+    "profile-C06-1",
+    "profile-C06-2",
+    "profile-C06-4",
+    "profile-C06-3",
+    "profile-C06-5"
+   ],
+   "best_similarity": 0.1347
+  },
+  {
+   "gate": "v2",
+   "id": "rq3-04",
+   "question": "What kind of freight does Harbor General carry between hubs?",
+   "answerable": true,
+   "passed": true,
+   "correct": true,
+   "rule": "term_overlap",
+   "query_terms": [
+    "between",
+    "carry",
+    "freight",
+    "hubs",
+    "kind"
+   ],
+   "evidence": [
+    "profile-C08-1",
+    "profile-C08-2",
+    "profile-C08-3",
+    "profile-C08-4",
+    "profile-C08-5"
+   ],
+   "best_similarity": 0.0851
+  },
+  {
+   "gate": "v2",
+   "id": "rq3-05",
+   "question": "How does Juniper Care load breakable items?",
+   "answerable": true,
+   "passed": true,
+   "correct": true,
+   "rule": "term_overlap",
+   "query_terms": [
+    "fragile",
+    "items",
+    "load"
+   ],
+   "evidence": [
+    "profile-C10-1",
+    "profile-C10-2",
+    "profile-C10-3",
+    "profile-C10-4",
+    "profile-C10-5"
+   ],
+   "best_similarity": 0.1385
+  },
+  {
+   "gate": "v2",
+   "id": "rq3-06",
+   "question": "Does Atlas Express offer a priority service on the ground?",
+   "answerable": true,
+   "passed": true,
+   "correct": true,
+   "rule": "term_overlap",
+   "query_terms": [
+    "ground",
+    "offer",
+    "priority",
+    "service"
+   ],
+   "evidence": [
+    "profile-C04-1",
+    "profile-C04-5",
+    "profile-C04-2",
+    "profile-C04-4",
+    "profile-C04-3"
+   ],
+   "best_similarity": 0.2602
+  },
+  {
+   "gate": "v2",
+   "id": "rq3-07",
+   "question": "Is Orion Regulated eligible to carry hazardous material?",
+   "answerable": true,
+   "passed": true,
+   "correct": true,
+   "rule": "term_overlap",
+   "query_terms": [
+    "carry",
+    "eligible",
+    "hazmat",
+    "material"
+   ],
+   "evidence": [
+    "profile-C09-1",
+    "profile-C09-3",
+    "profile-C09-2",
+    "profile-C09-4",
+    "profile-C09-5"
+   ],
+   "best_similarity": 0.2064
+  },
+  {
+   "gate": "v2",
+   "id": "rq3-08",
+   "question": "Which carriers handle temperature-controlled loads?",
+   "answerable": true,
+   "passed": true,
+   "correct": true,
+   "rule": "term_overlap",
+   "query_terms": [
+    "handle",
+    "loads",
+    "refrigerated"
+   ],
+   "evidence": [
+    "profile-C07-3",
+    "profile-C07-1",
+    "profile-C07-2",
+    "profile-C07-4",
+    "profile-C03-3"
+   ],
+   "best_similarity": 0.1432
+  },
+  {
+   "gate": "v2",
+   "id": "rq3-09",
+   "question": "Is specialized handling verified for Mesa Value Freight's pallet shipping?",
+   "answerable": true,
+   "passed": true,
+   "correct": true,
+   "rule": "term_overlap",
+   "query_terms": [
+    "handling",
+    "pallet",
+    "s",
+    "shipping",
+    "specialized",
+    "verified"
+   ],
+   "evidence": [
+    "profile-C02-2",
+    "profile-C02-1",
+    "profile-C02-3",
+    "profile-C02-4",
+    "profile-C02-5"
+   ],
+   "best_similarity": 0.4379
+  },
+  {
+   "gate": "v2",
+   "id": "rq3-10",
+   "question": "What is Cobalt Secure Ground's fuel surcharge this month?",
+   "answerable": false,
+   "passed": false,
+   "correct": true,
+   "rule": "below_gate",
+   "query_terms": [
+    "fuel",
+    "month",
+    "s",
+    "surcharge"
+   ],
+   "evidence": [],
+   "best_similarity": 0.1427
+  },
+  {
+   "gate": "v2",
+   "id": "rq3-11",
+   "question": "Does Summit Protected offer weekend pickups?",
+   "answerable": false,
+   "passed": false,
+   "correct": true,
+   "rule": "below_gate",
+   "query_terms": [
+    "offer",
+    "pickups",
+    "weekend"
+   ],
+   "evidence": [],
+   "best_similarity": 0.1286
+  },
+  {
+   "gate": "v2",
+   "id": "rq3-12",
+   "question": "Who is the account manager at Glacier Cold Chain?",
+   "answerable": false,
+   "passed": false,
+   "correct": true,
+   "rule": "below_gate",
+   "query_terms": [
+    "account",
+    "manager"
+   ],
+   "evidence": [],
+   "best_similarity": 0.227
+  },
+  {
+   "gate": "v2",
+   "id": "rq3-13",
+   "question": "Which carrier has the best customer reviews?",
+   "answerable": false,
+   "passed": false,
+   "correct": true,
+   "rule": "below_gate",
+   "query_terms": [
+    "best",
+    "customer",
+    "has",
+    "reviews"
+   ],
+   "evidence": [],
+   "best_similarity": 0.1107
+  },
+  {
+   "gate": "v2",
+   "id": "rq3-14",
+   "question": "How many trucks does Copper Industrial own?",
+   "answerable": false,
+   "passed": false,
+   "correct": true,
+   "rule": "below_gate",
+   "query_terms": [
+    "many",
+    "own",
+    "trucks"
+   ],
+   "evidence": [],
+   "best_similarity": 0.1422
+  },
+  {
+   "gate": "v2",
+   "id": "rq3-15",
+   "question": "Does Harbor General accept payment by credit card?",
+   "answerable": false,
+   "passed": false,
+   "correct": true,
+   "rule": "below_gate",
+   "query_terms": [
+    "accept",
+    "card",
+    "credit",
+    "payment"
+   ],
+   "evidence": [],
+   "best_similarity": 0.1313
+  },
+  {
+   "gate": "v2",
+   "id": "rq3-16",
+   "question": "What is Atlas's cancellation fee?",
+   "answerable": false,
+   "passed": false,
+   "correct": true,
+   "rule": "below_gate",
+   "query_terms": [
+    "cancellation",
+    "fee",
+    "s"
+   ],
+   "evidence": [],
+   "best_similarity": -0.0273
+  },
+  {
+   "gate": "v2",
+   "id": "rq3-17",
+   "question": "Does Mesa Value Freight give a discount on freight booked a month ahead?",
+   "answerable": false,
+   "passed": true,
+   "correct": false,
+   "rule": "term_overlap",
+   "query_terms": [
+    "ahead",
+    "booked",
+    "discount",
+    "freight",
+    "give",
+    "month"
+   ],
+   "evidence": [
+    "profile-C02-1",
+    "profile-C02-2",
+    "profile-C02-4",
+    "profile-C02-3",
+    "profile-C02-5"
+   ],
+   "best_similarity": 0.2321
+  },
+  {
+   "gate": "v2",
+   "id": "rq3-18",
+   "question": "Are Juniper Care drivers union members?",
+   "answerable": false,
+   "passed": false,
+   "correct": true,
+   "rule": "below_gate",
+   "query_terms": [
+    "drivers",
+    "members",
+    "union"
+   ],
+   "evidence": [],
+   "best_similarity": 0.1352
+  }
+ ],
+ "limitations": [
+  "Relevance screening only: a passed question may still be unanswered by the passage.",
+  "Synthetic passages and one author's labels; the hash backend has no semantic rule, so only term overlap decides."
+ ]
+}

@@ -10,18 +10,38 @@ STOP = set('a an the is are was were do does did can could will would should wha
            'say says stated state specify specified described describe documented documents document policy policies '
            'carrier carriers compare comparison information provide provides available exact requirements requirement'.split())
 CAPABILITIES = {'fragile', 'secure', 'refrigerated', 'hazmat'}
+SEMANTIC_THRESHOLD = .55
+GATE_VERSION = 'term-overlap-or-name-free-learned-cosine-0.55-v2'
 
 
-def content_terms(query, carrier_names=()):
-    # Remove complete names before tokenization so 'Secure' in a brand name
-    # does not make an unrelated refund question look cargo-relevant.
+def strip_names(text, carrier_names=()):
+    """Remove complete carrier names, longest first."""
     for name in sorted(carrier_names, key=len, reverse=True):
-        query = re.sub(r'\b'+re.escape(name)+r'\b', '', query, flags=re.IGNORECASE)
+        text = re.sub(r'\b'+re.escape(name)+r'\b', '', text, flags=re.IGNORECASE)
+    return text
+
+
+def content_terms(query, carrier_names=(), vocabulary=None):
+    """Query words that can show relevance.
+
+    Complete names are removed first so 'Secure' in a brand name does not make an
+    unrelated refund question look cargo-relevant. A word that only occurs inside
+    names ("Cobalt", "Atlas" on its own) is dropped too, but an ordinary freight word
+    that also appears in a name ("freight", "pallet", "industrial") stays when the
+    passages use it outside a name: `vocabulary` holds those words.
+    """
     names = set(t for name in carrier_names for t in tokens(name)) - CAPABILITIES
-    return set(tokens(query)) - STOP - names
+    if vocabulary is not None:
+        names -= set(vocabulary)
+    return set(tokens(strip_names(query, carrier_names))) - STOP - names
 
 
-def assess_evidence(query, candidates, *, reviews=None, carrier_names=(), capabilities=None, as_of=None):
+def passage_vocabulary(texts, carrier_names=()):
+    """Words passages use outside carrier names."""
+    return set().union(*(tokens(strip_names(t, carrier_names)) for t in texts)) if texts else set()
+
+
+def assess_evidence(query, candidates, *, reviews=None, carrier_names=(), capabilities=None, as_of=None, vocabulary=None):
     """Exclude superseded/expired sources, gate relevance, and check reviewed claims.
 
     Unreviewed prose has unknown freshness. Contradiction checks here cover only
@@ -29,7 +49,9 @@ def assess_evidence(query, candidates, *, reviews=None, carrier_names=(), capabi
     """
     reviews = reviews or {}
     now = as_of or datetime.now(timezone.utc)
-    terms = content_terms(query, carrier_names)
+    if vocabulary is None:
+        vocabulary = passage_vocabulary([c['text'] for c in candidates], carrier_names)
+    terms = content_terms(query, carrier_names, vocabulary)
     excluded, groups = [], defaultdict(list)
     def instant(value):
         return datetime.fromisoformat(value.replace('Z', '+00:00')) if isinstance(value, str) else value
@@ -60,15 +82,18 @@ def assess_evidence(query, candidates, *, reviews=None, carrier_names=(), capabi
     relevant = []
     for item in sorted(current, key=lambda e: order[e['source_id']]):
         matched = terms & set(tokens(item['text']))
-        similarity = item.get('dense_similarity')
-        # Learned similarity can rescue paraphrases; hash similarity cannot.
+        # Learned similarity can rescue paraphrases; hash similarity cannot. The content
+        # similarity leaves carrier names out of both sides, so naming a carrier does not by
+        # itself lift an unrelated question over the threshold.
+        similarity = item.get('content_similarity', item.get('dense_similarity'))
         semantic = (item.get('embedding_backend') in {'minilm', 'sentence-transformers'}
-                    and similarity is not None and similarity >= .55)
+                    and similarity is not None and similarity >= SEMANTIC_THRESHOLD)
         if not terms or (not matched and not semantic):
             excluded.append({'source_id': item['source_id'], 'reason': 'below_relevance_gate'})
             continue
         item['matched_terms'] = sorted(matched)
         item['relevance_basis'] = 'term_overlap' if matched else 'semantic_similarity'
+        item['gate_similarity'] = similarity
         relevant.append(item)
     conflicts = []
     claims = defaultdict(list)
@@ -91,5 +116,5 @@ def assess_evidence(query, candidates, *, reviews=None, carrier_names=(), capabi
             'evidence': relevant, 'excluded': excluded, 'conflicts': conflicts,
             'query_terms': sorted(terms),
             'freshness_unknown': [e['source_id'] for e in relevant if e['freshness'] == 'unknown'],
-            'gate_version': 'term-overlap-or-learned-cosine-0.55-v1',
+            'gate_version': GATE_VERSION,
             'limitations': 'Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only.'}

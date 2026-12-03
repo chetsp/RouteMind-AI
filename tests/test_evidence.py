@@ -84,3 +84,26 @@ def test_empty_corpus_starts_and_abstains(client,tmp_path,monkeypatch):
     assert r.collection.count()==0
     assert r.query('fragile cargo')==[]
     assert r.assess('fragile cargo',[])['status']=='insufficient_evidence'
+
+
+NAMES = ['Mesa Value Freight', 'Copper Industrial', 'Atlas Express']
+
+
+def test_ordinary_words_inside_carrier_names_still_count():
+    # "regulated", "industrial" and "freight" occur in names, but passages use them too.
+    e=passage(text='Copper Industrial. Documented hazardous material handling for regulated industrial freight.', carrier='C05')
+    r=assess_evidence('What does Copper Industrial say about regulated industrial freight?', [e], carrier_names=NAMES)
+    assert r['status']=='sufficient_evidence' and {'regulated','industrial','freight'} <= set(r['query_terms'])
+
+
+def test_name_only_words_are_still_dropped():
+    e=passage(text='Atlas Express. Priority ground service with secure trailers.', carrier='C04')
+    r=assess_evidence("What is Atlas's cancellation fee?", [e], carrier_names=NAMES)
+    assert 'atlas' not in r['query_terms'] and r['status']=='insufficient_evidence'
+
+
+def test_semantic_rule_uses_name_free_similarity_when_given():
+    e=passage(text='Mesa Value Freight. Economical general dry freight.', carrier='C02')
+    e.update(embedding_backend='minilm', dense_similarity=.6, content_similarity=.3)
+    r=assess_evidence('What insurance compensation does Mesa Value Freight promise?', [e], carrier_names=NAMES)
+    assert r['status']=='insufficient_evidence'

@@ -1,0 +1,4765 @@
+{
+ "dataset_version": "rq1-pairs-v1",
+ "dataset_sha256": "2af1671ab1ada9cea031b2c2c09fa7569232000f19d3ea7d268475dd86064564",
+ "pairs": 30,
+ "corpus_passages": 18,
+ "embedding_model": "normalized-feature-hash-v2-384",
+ "results": {
+  "dense": {
+   "exact": {
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "mrr": 1.0
+   },
+   "paraphrase": {
+    "hit_at_1": 0.2,
+    "hit_at_3": 0.4333,
+    "mrr": 0.3675
+   },
+   "paraphrase_drop_hit_at_1": 0.8,
+   "paraphrase_drop_mrr": 0.6325
+  },
+  "bm25": {
+   "exact": {
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "mrr": 1.0
+   },
+   "paraphrase": {
+    "hit_at_1": 0.2667,
+    "hit_at_3": 0.4667,
+    "mrr": 0.3988
+   },
+   "paraphrase_drop_hit_at_1": 0.7333,
+   "paraphrase_drop_mrr": 0.6012
+  },
+  "bm25-plain": {
+   "exact": {
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "mrr": 1.0
+   },
+   "paraphrase": {
+    "hit_at_1": 0.1667,
+    "hit_at_3": 0.2333,
+    "mrr": 0.2769
+   },
+   "paraphrase_drop_hit_at_1": 0.8333,
+   "paraphrase_drop_mrr": 0.7231
+  },
+  "hybrid": {
+   "exact": {
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "mrr": 1.0
+   },
+   "paraphrase": {
+    "hit_at_1": 0.3333,
+    "hit_at_3": 0.5667,
+    "mrr": 0.4821
+   },
+   "paraphrase_drop_hit_at_1": 0.6667,
+   "paraphrase_drop_mrr": 0.5179
+  },
+  "hybrid-plain": {
+   "exact": {
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "mrr": 1.0
+   },
+   "paraphrase": {
+    "hit_at_1": 0.2,
+    "hit_at_3": 0.5,
+    "mrr": 0.3801
+   },
+   "paraphrase_drop_hit_at_1": 0.8,
+   "paraphrase_drop_mrr": 0.6199
+  }
+ },
+ "samples": [
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "C01-handoffs",
+   "question": "Which carrier uses sealed trailers and controlled handoffs for fragile electronics?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "profile-C01",
+    "profile-C10",
+    "profile-C04"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "C01-teams",
+   "question": "Which carrier has trained teams that protect delicate cargo and high-value freight?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "profile-C01",
+    "profile-C07",
+    "case-001"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "C02-economical",
+   "question": "Which carrier offers economical general dry freight?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C02",
+    "profile-C08",
+    "profile-C09"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "C02-unverified",
+   "question": "Which carrier does standard pallet shipping with specialized handling not verified?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C02",
+    "profile-C06",
+    "profile-C05"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "C03-food",
+   "question": "Which carrier has temperature-controlled refrigerated trailers for chilled food?",
+   "gold": [
+    "profile-C03"
+   ],
+   "top3": [
+    "profile-C03",
+    "handling-refrigerated",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "C03-coldchain",
+   "question": "Which carrier handles cold-chain cargo?",
+   "gold": [
+    "profile-C03",
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C03",
+    "handling-refrigerated",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "C04-priority",
+   "question": "Which carrier offers priority ground service?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C04",
+    "profile-C09",
+    "profile-C05"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "C04-securefragile",
+   "question": "Which carrier offers secure trailers and careful fragile-goods handling as a priority service?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C04",
+    "profile-C01",
+    "profile-C10"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "C05-documented",
+   "question": "Which carrier has documented hazardous material handling?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C09",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "C05-industrial",
+   "question": "Which carrier serves regulated industrial freight?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C02",
+    "profile-C09"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "C06-palletized",
+   "question": "Which carrier offers standard palletized dry goods service?",
+   "gold": [
+    "profile-C02",
+    "profile-C06"
+   ],
+   "top3": [
+    "profile-C06",
+    "profile-C04",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "C06-departures",
+   "question": "Which carrier has scheduled regional departures?",
+   "gold": [
+    "profile-C06"
+   ],
+   "top3": [
+    "profile-C06",
+    "profile-C08",
+    "profile-C01"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "C07-protected",
+   "question": "Which carrier handles protected fragile and high-value loads with temperature-controlled equipment?",
+   "gold": [
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C07",
+    "profile-C01",
+    "profile-C03"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "C08-hubs",
+   "question": "Which carrier moves general freight across regional hubs?",
+   "gold": [
+    "profile-C08"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C09",
+    "profile-C02"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "C08-nospecialist",
+   "question": "Which carrier has no specialist equipment verified?",
+   "gold": [
+    "profile-C02",
+    "profile-C08"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C01",
+    "profile-C07"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "C09-eligibility",
+   "question": "Which carrier has explicit hazardous-material eligibility for secure regulated freight?",
+   "gold": [
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C09",
+    "profile-C05",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "C10-padded",
+   "question": "Which carrier does careful loading and padded handling?",
+   "gold": [
+    "profile-C10"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C04",
+    "profile-C02"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "C10-delicate",
+   "question": "Which carrier handles delicate fragile goods?",
+   "gold": [
+    "profile-C01",
+    "profile-C04",
+    "profile-C07",
+    "profile-C10"
+   ],
+   "top3": [
+    "profile-C10",
+    "handling-fragile",
+    "profile-C04"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "handling-fragile",
+   "question": "Does fragile cargo require an explicit fragile capability flag?",
+   "gold": [
+    "handling-fragile"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "handling-secure",
+   "question": "Does secure cargo require an explicit secure capability flag?",
+   "gold": [
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-secure",
+    "handling-refrigerated",
+    "handling-fragile"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "handling-refrigerated",
+   "question": "Does refrigerated cargo require an explicit refrigerated capability flag?",
+   "gold": [
+    "handling-refrigerated"
+   ],
+   "top3": [
+    "handling-refrigerated",
+    "handling-secure",
+    "handling-fragile"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "handling-hazmat",
+   "question": "Does hazmat cargo require an explicit hazmat capability flag?",
+   "gold": [
+    "handling-hazmat"
+   ],
+   "top3": [
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "handling-buffer",
+   "question": "Does each transfer require the hub buffer?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-refrigerated",
+    "handling-secure",
+    "handling-fragile"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "handling-similarity",
+   "question": "Does descriptive similarity establish eligibility?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-refrigerated",
+    "handling-secure",
+    "handling-fragile"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "case-fragile",
+   "question": "Was fragile cargo routed only on verified fragile carriers?",
+   "gold": [
+    "case-001"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-004"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "case-secure",
+   "question": "Was secure cargo routed only on verified secure carriers?",
+   "gold": [
+    "case-002"
+   ],
+   "top3": [
+    "case-002",
+    "case-001",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "case-refrigerated",
+   "question": "Was refrigerated cargo routed only on verified refrigerated carriers?",
+   "gold": [
+    "case-003"
+   ],
+   "top3": [
+    "case-003",
+    "case-001",
+    "case-002"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "case-hazmat",
+   "question": "Was hazmat cargo routed only on verified hazmat carriers?",
+   "gold": [
+    "case-004"
+   ],
+   "top3": [
+    "case-004",
+    "case-001",
+    "case-002"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "case-objective",
+   "question": "Should transfers be minimized only after the requested primary objective?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "exact",
+   "id": "case-capacity",
+   "question": "Should planners compare capacity and deadlines?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "C01-handoffs",
+   "question": "Who keeps breakable gadgets locked up and signs them over carefully between drivers?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "profile-C07",
+    "profile-C04",
+    "profile-C03"
+   ],
+   "first_gold_rank": 5
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "C01-teams",
+   "question": "Which company has staff schooled in looking after valuable, easily damaged shipments?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "case-003",
+    "profile-C04",
+    "case-002"
+   ],
+   "first_gold_rank": 4
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "C02-economical",
+   "question": "Who is the budget option for ordinary non-perishable loads?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C07",
+    "profile-C03",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 8
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "C02-unverified",
+   "question": "Which low-cost shipper hasn't been confirmed for any special care?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C07",
+    "profile-C03",
+    "profile-C10"
+   ],
+   "first_gold_rank": 18
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "C03-food",
+   "question": "Who can keep groceries cold while they're on the road?",
+   "gold": [
+    "profile-C03"
+   ],
+   "top3": [
+    "profile-C02",
+    "profile-C09",
+    "profile-C06"
+   ],
+   "first_gold_rank": 8
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "C03-coldchain",
+   "question": "Who moves frozen goods that must stay icy the whole trip?",
+   "gold": [
+    "profile-C03",
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C03",
+    "profile-C10",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "C04-priority",
+   "question": "Who provides expedited trucking ahead of the normal queue?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C02",
+    "profile-C10",
+    "profile-C01"
+   ],
+   "first_gold_rank": 11
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "C04-securefragile",
+   "question": "Which premium rush hauler locks its vans and is gentle with breakables?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C07",
+    "profile-C01",
+    "profile-C04"
+   ],
+   "first_gold_rank": 3
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "C05-documented",
+   "question": "Who has the paperwork in place to carry dangerous chemicals?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C10",
+    "profile-C07"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "C05-industrial",
+   "question": "Who hauls factory shipments that fall under government rules?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C07",
+    "profile-C09"
+   ],
+   "first_gold_rank": 3
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "C06-palletized",
+   "question": "Who ships everyday boxed goods on skids?",
+   "gold": [
+    "profile-C02",
+    "profile-C06"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C04",
+    "profile-C06"
+   ],
+   "first_gold_rank": 3
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "C06-departures",
+   "question": "Who runs trucks on a fixed timetable within the area?",
+   "gold": [
+    "profile-C06"
+   ],
+   "top3": [
+    "handling-refrigerated",
+    "handling-secure",
+    "handling-fragile"
+   ],
+   "first_gold_rank": 9
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "C07-protected",
+   "question": "Who can move costly breakables that also need to stay chilled?",
+   "gold": [
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C02",
+    "case-001"
+   ],
+   "first_gold_rank": 5
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "C08-hubs",
+   "question": "Who carries ordinary shipments between the local terminals?",
+   "gold": [
+    "profile-C08"
+   ],
+   "top3": [
+    "handling-fragile",
+    "case-003",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 13
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "C08-nospecialist",
+   "question": "Which hauler lacks any confirmed special gear?",
+   "gold": [
+    "profile-C02",
+    "profile-C08"
+   ],
+   "top3": [
+    "profile-C04",
+    "profile-C01",
+    "profile-C02"
+   ],
+   "first_gold_rank": 3
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "C09-eligibility",
+   "question": "Who is cleared for dangerous goods and also keeps loads locked up?",
+   "gold": [
+    "profile-C09"
+   ],
+   "top3": [
+    "handling-hazmat",
+    "profile-C04",
+    "profile-C07"
+   ],
+   "first_gold_rank": 6
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "C10-padded",
+   "question": "Who wraps and cushions items when putting them on the truck?",
+   "gold": [
+    "profile-C10"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C10",
+    "profile-C04"
+   ],
+   "first_gold_rank": 2
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "C10-delicate",
+   "question": "Who is good with things that break easily?",
+   "gold": [
+    "profile-C01",
+    "profile-C04",
+    "profile-C07",
+    "profile-C10"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 5
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "handling-fragile",
+   "question": "Do breakables need a carrier that is specifically marked as able to take them?",
+   "gold": [
+    "handling-fragile"
+   ],
+   "top3": [
+    "case-001",
+    "profile-C10",
+    "profile-C07"
+   ],
+   "first_gold_rank": 7
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "handling-secure",
+   "question": "Must high-theft loads only go with carriers officially tagged for protection?",
+   "gold": [
+    "handling-secure"
+   ],
+   "top3": [
+    "profile-C07",
+    "case-002",
+    "profile-C09"
+   ],
+   "first_gold_rank": 13
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "handling-refrigerated",
+   "question": "Does a carrier's cold-storage ability have to be formally recorded before we rely on it?",
+   "gold": [
+    "handling-refrigerated"
+   ],
+   "top3": [
+    "profile-C03",
+    "profile-C10",
+    "profile-C01"
+   ],
+   "first_gold_rank": 11
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "handling-hazmat",
+   "question": "Do dangerous chemicals need a carrier that is officially approved for them?",
+   "gold": [
+    "handling-hazmat"
+   ],
+   "top3": [
+    "case-004",
+    "case-001",
+    "case-002"
+   ],
+   "first_gold_rank": 14
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "handling-buffer",
+   "question": "Is there a mandatory waiting time when freight changes trucks at a terminal?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-refrigerated",
+    "profile-C02",
+    "profile-C06"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "handling-similarity",
+   "question": "If a company's blurb sounds like a match, does that mean it's allowed to take the load?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-refrigerated",
+    "handling-secure",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "case-fragile",
+   "question": "In past jobs, did breakable goods only travel with carriers confirmed for them?",
+   "gold": [
+    "case-001"
+   ],
+   "top3": [
+    "profile-C10",
+    "case-001",
+    "profile-C04"
+   ],
+   "first_gold_rank": 2
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "case-secure",
+   "question": "Before, did valuables only ride with haulers proven to guard them?",
+   "gold": [
+    "case-002"
+   ],
+   "top3": [
+    "profile-C09",
+    "case-002",
+    "profile-C07"
+   ],
+   "first_gold_rank": 2
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "case-refrigerated",
+   "question": "Historically, did chilled shipments only go with confirmed cold-chain haulers?",
+   "gold": [
+    "case-003"
+   ],
+   "top3": [
+    "case-003",
+    "profile-C03",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "case-hazmat",
+   "question": "Previously, were dangerous goods only given to carriers cleared for them?",
+   "gold": [
+    "case-004"
+   ],
+   "top3": [
+    "case-004",
+    "case-001",
+    "case-002"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "case-objective",
+   "question": "Is cutting down on handoffs a lower priority than the main goal the customer picked?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "handling-refrigerated",
+    "handling-fragile",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 8
+  },
+  {
+   "mode": "dense",
+   "form": "paraphrase",
+   "id": "case-capacity",
+   "question": "Do planners weigh how much room is left against the due dates?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "handling-hazmat",
+    "profile-C05",
+    "handling-fragile"
+   ],
+   "first_gold_rank": 12
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "C01-handoffs",
+   "question": "Which carrier uses sealed trailers and controlled handoffs for fragile electronics?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "profile-C01",
+    "profile-C04",
+    "profile-C03"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "C01-teams",
+   "question": "Which carrier has trained teams that protect delicate cargo and high-value freight?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "profile-C01",
+    "profile-C09",
+    "profile-C07"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "C02-economical",
+   "question": "Which carrier offers economical general dry freight?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C02",
+    "profile-C08",
+    "profile-C06"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "C02-unverified",
+   "question": "Which carrier does standard pallet shipping with specialized handling not verified?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C02",
+    "profile-C06",
+    "profile-C04"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "C03-food",
+   "question": "Which carrier has temperature-controlled refrigerated trailers for chilled food?",
+   "gold": [
+    "profile-C03"
+   ],
+   "top3": [
+    "profile-C03",
+    "profile-C01",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "C03-coldchain",
+   "question": "Which carrier handles cold-chain cargo?",
+   "gold": [
+    "profile-C03",
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C03",
+    "handling-refrigerated",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "C04-priority",
+   "question": "Which carrier offers priority ground service?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C04",
+    "profile-C06",
+    "profile-C01"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "C04-securefragile",
+   "question": "Which carrier offers secure trailers and careful fragile-goods handling as a priority service?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C04",
+    "profile-C10",
+    "profile-C01"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "C05-documented",
+   "question": "Which carrier has documented hazardous material handling?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C09",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "C05-industrial",
+   "question": "Which carrier serves regulated industrial freight?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C09",
+    "profile-C02"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "C06-palletized",
+   "question": "Which carrier offers standard palletized dry goods service?",
+   "gold": [
+    "profile-C02",
+    "profile-C06"
+   ],
+   "top3": [
+    "profile-C06",
+    "profile-C02",
+    "profile-C04"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "C06-departures",
+   "question": "Which carrier has scheduled regional departures?",
+   "gold": [
+    "profile-C06"
+   ],
+   "top3": [
+    "profile-C06",
+    "profile-C08"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "C07-protected",
+   "question": "Which carrier handles protected fragile and high-value loads with temperature-controlled equipment?",
+   "gold": [
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C07",
+    "profile-C04",
+    "profile-C01"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "C08-hubs",
+   "question": "Which carrier moves general freight across regional hubs?",
+   "gold": [
+    "profile-C08"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C02",
+    "profile-C06"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "C08-nospecialist",
+   "question": "Which carrier has no specialist equipment verified?",
+   "gold": [
+    "profile-C02",
+    "profile-C08"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C07",
+    "profile-C02"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "C09-eligibility",
+   "question": "Which carrier has explicit hazardous-material eligibility for secure regulated freight?",
+   "gold": [
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C09",
+    "profile-C05",
+    "profile-C01"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "C10-padded",
+   "question": "Which carrier does careful loading and padded handling?",
+   "gold": [
+    "profile-C10"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C04",
+    "profile-C05"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "C10-delicate",
+   "question": "Which carrier handles delicate fragile goods?",
+   "gold": [
+    "profile-C01",
+    "profile-C04",
+    "profile-C07",
+    "profile-C10"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C04",
+    "profile-C06"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "handling-fragile",
+   "question": "Does fragile cargo require an explicit fragile capability flag?",
+   "gold": [
+    "handling-fragile"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "handling-secure",
+   "question": "Does secure cargo require an explicit secure capability flag?",
+   "gold": [
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-secure",
+    "handling-fragile",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "handling-refrigerated",
+   "question": "Does refrigerated cargo require an explicit refrigerated capability flag?",
+   "gold": [
+    "handling-refrigerated"
+   ],
+   "top3": [
+    "handling-refrigerated",
+    "handling-fragile",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "handling-hazmat",
+   "question": "Does hazmat cargo require an explicit hazmat capability flag?",
+   "gold": [
+    "handling-hazmat"
+   ],
+   "top3": [
+    "handling-hazmat",
+    "handling-fragile",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "handling-buffer",
+   "question": "Does each transfer require the hub buffer?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "handling-similarity",
+   "question": "Does descriptive similarity establish eligibility?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "case-fragile",
+   "question": "Was fragile cargo routed only on verified fragile carriers?",
+   "gold": [
+    "case-001"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "case-secure",
+   "question": "Was secure cargo routed only on verified secure carriers?",
+   "gold": [
+    "case-002"
+   ],
+   "top3": [
+    "case-002",
+    "case-001",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "case-refrigerated",
+   "question": "Was refrigerated cargo routed only on verified refrigerated carriers?",
+   "gold": [
+    "case-003"
+   ],
+   "top3": [
+    "case-003",
+    "case-001",
+    "case-002"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "case-hazmat",
+   "question": "Was hazmat cargo routed only on verified hazmat carriers?",
+   "gold": [
+    "case-004"
+   ],
+   "top3": [
+    "case-004",
+    "case-001",
+    "case-002"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "case-objective",
+   "question": "Should transfers be minimized only after the requested primary objective?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "exact",
+   "id": "case-capacity",
+   "question": "Should planners compare capacity and deadlines?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "C01-handoffs",
+   "question": "Who keeps breakable gadgets locked up and signs them over carefully between drivers?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "profile-C01",
+    "profile-C10",
+    "case-001"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "C01-teams",
+   "question": "Which company has staff schooled in looking after valuable, easily damaged shipments?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "case-002",
+    "profile-C01",
+    "profile-C07"
+   ],
+   "first_gold_rank": 2
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "C02-economical",
+   "question": "Who is the budget option for ordinary non-perishable loads?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C03",
+    "profile-C07",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 6
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "C02-unverified",
+   "question": "Which low-cost shipper hasn't been confirmed for any special care?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C05",
+    "profile-C03"
+   ],
+   "first_gold_rank": null
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "C03-food",
+   "question": "Who can keep groceries cold while they're on the road?",
+   "gold": [
+    "profile-C03"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 12
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "C03-coldchain",
+   "question": "Who moves frozen goods that must stay icy the whole trip?",
+   "gold": [
+    "profile-C03",
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C03",
+    "profile-C06",
+    "profile-C10"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "C04-priority",
+   "question": "Who provides expedited trucking ahead of the normal queue?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C07",
+    "profile-C09"
+   ],
+   "first_gold_rank": 16
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "C04-securefragile",
+   "question": "Which premium rush hauler locks its vans and is gentle with breakables?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C07",
+    "profile-C04",
+    "profile-C08"
+   ],
+   "first_gold_rank": 2
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "C05-documented",
+   "question": "Who has the paperwork in place to carry dangerous chemicals?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C07",
+    "profile-C09"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "C05-industrial",
+   "question": "Who hauls factory shipments that fall under government rules?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [],
+   "first_gold_rank": null
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "C06-palletized",
+   "question": "Who ships everyday boxed goods on skids?",
+   "gold": [
+    "profile-C02",
+    "profile-C06"
+   ],
+   "top3": [
+    "profile-C06",
+    "profile-C10",
+    "profile-C04"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "C06-departures",
+   "question": "Who runs trucks on a fixed timetable within the area?",
+   "gold": [
+    "profile-C06"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 13
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "C07-protected",
+   "question": "Who can move costly breakables that also need to stay chilled?",
+   "gold": [
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C03",
+    "profile-C07",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 2
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "C08-hubs",
+   "question": "Who carries ordinary shipments between the local terminals?",
+   "gold": [
+    "profile-C08"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C07",
+    "profile-C09"
+   ],
+   "first_gold_rank": 15
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "C08-nospecialist",
+   "question": "Which hauler lacks any confirmed special gear?",
+   "gold": [
+    "profile-C02",
+    "profile-C08"
+   ],
+   "top3": [],
+   "first_gold_rank": null
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "C09-eligibility",
+   "question": "Who is cleared for dangerous goods and also keeps loads locked up?",
+   "gold": [
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C07",
+    "case-004"
+   ],
+   "first_gold_rank": 9
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "C10-padded",
+   "question": "Who wraps and cushions items when putting them on the truck?",
+   "gold": [
+    "profile-C10"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 8
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "C10-delicate",
+   "question": "Who is good with things that break easily?",
+   "gold": [
+    "profile-C01",
+    "profile-C04",
+    "profile-C07",
+    "profile-C10"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C02",
+    "profile-C07"
+   ],
+   "first_gold_rank": 3
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "handling-fragile",
+   "question": "Do breakables need a carrier that is specifically marked as able to take them?",
+   "gold": [
+    "handling-fragile"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C02",
+    "profile-C01"
+   ],
+   "first_gold_rank": 4
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "handling-secure",
+   "question": "Must high-theft loads only go with carriers officially tagged for protection?",
+   "gold": [
+    "handling-secure"
+   ],
+   "top3": [
+    "profile-C07",
+    "case-002",
+    "case-001"
+   ],
+   "first_gold_rank": 13
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "handling-refrigerated",
+   "question": "Does a carrier's cold-storage ability have to be formally recorded before we rely on it?",
+   "gold": [
+    "handling-refrigerated"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 3
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "handling-hazmat",
+   "question": "Do dangerous chemicals need a carrier that is officially approved for them?",
+   "gold": [
+    "handling-hazmat"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C02",
+    "profile-C05"
+   ],
+   "first_gold_rank": null
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "handling-buffer",
+   "question": "Is there a mandatory waiting time when freight changes trucks at a terminal?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "profile-C02",
+    "profile-C08",
+    "profile-C05"
+   ],
+   "first_gold_rank": null
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "handling-similarity",
+   "question": "If a company's blurb sounds like a match, does that mean it's allowed to take the load?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "case-fragile",
+   "question": "In past jobs, did breakable goods only travel with carriers confirmed for them?",
+   "gold": [
+    "case-001"
+   ],
+   "top3": [
+    "profile-C10",
+    "case-001",
+    "profile-C04"
+   ],
+   "first_gold_rank": 2
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "case-secure",
+   "question": "Before, did valuables only ride with haulers proven to guard them?",
+   "gold": [
+    "case-002"
+   ],
+   "top3": [
+    "case-002",
+    "profile-C07",
+    "profile-C09"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "case-refrigerated",
+   "question": "Historically, did chilled shipments only go with confirmed cold-chain haulers?",
+   "gold": [
+    "case-003"
+   ],
+   "top3": [
+    "case-003",
+    "profile-C07",
+    "profile-C03"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "case-hazmat",
+   "question": "Previously, were dangerous goods only given to carriers cleared for them?",
+   "gold": [
+    "case-004"
+   ],
+   "top3": [
+    "case-004",
+    "case-001",
+    "case-002"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "case-objective",
+   "question": "Is cutting down on handoffs a lower priority than the main goal the customer picked?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "profile-C04",
+    "profile-C01",
+    "profile-C08"
+   ],
+   "first_gold_rank": 5
+  },
+  {
+   "mode": "bm25",
+   "form": "paraphrase",
+   "id": "case-capacity",
+   "question": "Do planners weigh how much room is left against the due dates?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C02",
+    "profile-C05"
+   ],
+   "first_gold_rank": 13
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "C01-handoffs",
+   "question": "Which carrier uses sealed trailers and controlled handoffs for fragile electronics?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "profile-C01",
+    "profile-C03",
+    "profile-C07"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "C01-teams",
+   "question": "Which carrier has trained teams that protect delicate cargo and high-value freight?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "profile-C01",
+    "profile-C07",
+    "profile-C02"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "C02-economical",
+   "question": "Which carrier offers economical general dry freight?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C02",
+    "profile-C08",
+    "profile-C06"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "C02-unverified",
+   "question": "Which carrier does standard pallet shipping with specialized handling not verified?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C02",
+    "profile-C06",
+    "profile-C04"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "C03-food",
+   "question": "Which carrier has temperature-controlled refrigerated trailers for chilled food?",
+   "gold": [
+    "profile-C03"
+   ],
+   "top3": [
+    "profile-C03",
+    "profile-C01",
+    "profile-C07"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "C03-coldchain",
+   "question": "Which carrier handles cold-chain cargo?",
+   "gold": [
+    "profile-C03",
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C03",
+    "handling-fragile",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "C04-priority",
+   "question": "Which carrier offers priority ground service?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C04",
+    "profile-C06",
+    "profile-C01"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "C04-securefragile",
+   "question": "Which carrier offers secure trailers and careful fragile-goods handling as a priority service?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C04",
+    "profile-C10",
+    "profile-C06"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "C05-documented",
+   "question": "Which carrier has documented hazardous material handling?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C09",
+    "profile-C10"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "C05-industrial",
+   "question": "Which carrier serves regulated industrial freight?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C09",
+    "profile-C02"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "C06-palletized",
+   "question": "Which carrier offers standard palletized dry goods service?",
+   "gold": [
+    "profile-C02",
+    "profile-C06"
+   ],
+   "top3": [
+    "profile-C06",
+    "profile-C02",
+    "profile-C04"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "C06-departures",
+   "question": "Which carrier has scheduled regional departures?",
+   "gold": [
+    "profile-C06"
+   ],
+   "top3": [
+    "profile-C06",
+    "profile-C08"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "C07-protected",
+   "question": "Which carrier handles protected fragile and high-value loads with temperature-controlled equipment?",
+   "gold": [
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C07",
+    "profile-C01",
+    "profile-C03"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "C08-hubs",
+   "question": "Which carrier moves general freight across regional hubs?",
+   "gold": [
+    "profile-C08"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C02",
+    "profile-C06"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "C08-nospecialist",
+   "question": "Which carrier has no specialist equipment verified?",
+   "gold": [
+    "profile-C02",
+    "profile-C08"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C07",
+    "profile-C02"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "C09-eligibility",
+   "question": "Which carrier has explicit hazardous-material eligibility for secure regulated freight?",
+   "gold": [
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C09",
+    "profile-C05",
+    "profile-C01"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "C10-padded",
+   "question": "Which carrier does careful loading and padded handling?",
+   "gold": [
+    "profile-C10"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C04",
+    "profile-C05"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "C10-delicate",
+   "question": "Which carrier handles delicate fragile goods?",
+   "gold": [
+    "profile-C01",
+    "profile-C04",
+    "profile-C07",
+    "profile-C10"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C04",
+    "profile-C01"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "handling-fragile",
+   "question": "Does fragile cargo require an explicit fragile capability flag?",
+   "gold": [
+    "handling-fragile"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "handling-secure",
+   "question": "Does secure cargo require an explicit secure capability flag?",
+   "gold": [
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-secure",
+    "handling-fragile",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "handling-refrigerated",
+   "question": "Does refrigerated cargo require an explicit refrigerated capability flag?",
+   "gold": [
+    "handling-refrigerated"
+   ],
+   "top3": [
+    "handling-refrigerated",
+    "handling-fragile",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "handling-hazmat",
+   "question": "Does hazmat cargo require an explicit hazmat capability flag?",
+   "gold": [
+    "handling-hazmat"
+   ],
+   "top3": [
+    "handling-hazmat",
+    "handling-fragile",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "handling-buffer",
+   "question": "Does each transfer require the hub buffer?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "handling-similarity",
+   "question": "Does descriptive similarity establish eligibility?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "case-fragile",
+   "question": "Was fragile cargo routed only on verified fragile carriers?",
+   "gold": [
+    "case-001"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "case-secure",
+   "question": "Was secure cargo routed only on verified secure carriers?",
+   "gold": [
+    "case-002"
+   ],
+   "top3": [
+    "case-002",
+    "case-001",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "case-refrigerated",
+   "question": "Was refrigerated cargo routed only on verified refrigerated carriers?",
+   "gold": [
+    "case-003"
+   ],
+   "top3": [
+    "case-003",
+    "case-001",
+    "case-002"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "case-hazmat",
+   "question": "Was hazmat cargo routed only on verified hazmat carriers?",
+   "gold": [
+    "case-004"
+   ],
+   "top3": [
+    "case-004",
+    "case-001",
+    "case-002"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "case-objective",
+   "question": "Should transfers be minimized only after the requested primary objective?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "exact",
+   "id": "case-capacity",
+   "question": "Should planners compare capacity and deadlines?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "C01-handoffs",
+   "question": "Who keeps breakable gadgets locked up and signs them over carefully between drivers?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "profile-C01",
+    "profile-C10",
+    "profile-C07"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "C01-teams",
+   "question": "Which company has staff schooled in looking after valuable, easily damaged shipments?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 14
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "C02-economical",
+   "question": "Who is the budget option for ordinary non-perishable loads?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C07",
+    "profile-C08",
+    "profile-C02"
+   ],
+   "first_gold_rank": 3
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "C02-unverified",
+   "question": "Which low-cost shipper hasn't been confirmed for any special care?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C05",
+    "profile-C03"
+   ],
+   "first_gold_rank": null
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "C03-food",
+   "question": "Who can keep groceries cold while they're on the road?",
+   "gold": [
+    "profile-C03"
+   ],
+   "top3": [
+    "profile-C03",
+    "case-001",
+    "case-002"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "C03-coldchain",
+   "question": "Who moves frozen goods that must stay icy the whole trip?",
+   "gold": [
+    "profile-C03",
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C06",
+    "profile-C10",
+    "profile-C04"
+   ],
+   "first_gold_rank": 6
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "C04-priority",
+   "question": "Who provides expedited trucking ahead of the normal queue?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C09",
+    "handling-fragile"
+   ],
+   "first_gold_rank": 15
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "C04-securefragile",
+   "question": "Which premium rush hauler locks its vans and is gentle with breakables?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C02",
+    "profile-C07"
+   ],
+   "first_gold_rank": 4
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "C05-documented",
+   "question": "Who has the paperwork in place to carry dangerous chemicals?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C09",
+    "profile-C06"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "C05-industrial",
+   "question": "Who hauls factory shipments that fall under government rules?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [],
+   "first_gold_rank": null
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "C06-palletized",
+   "question": "Who ships everyday boxed goods on skids?",
+   "gold": [
+    "profile-C02",
+    "profile-C06"
+   ],
+   "top3": [
+    "profile-C06",
+    "profile-C10",
+    "profile-C04"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "C06-departures",
+   "question": "Who runs trucks on a fixed timetable within the area?",
+   "gold": [
+    "profile-C06"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 11
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "C07-protected",
+   "question": "Who can move costly breakables that also need to stay chilled?",
+   "gold": [
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C03"
+   ],
+   "first_gold_rank": null
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "C08-hubs",
+   "question": "Who carries ordinary shipments between the local terminals?",
+   "gold": [
+    "profile-C08"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C09",
+    "handling-fragile"
+   ],
+   "first_gold_rank": 14
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "C08-nospecialist",
+   "question": "Which hauler lacks any confirmed special gear?",
+   "gold": [
+    "profile-C02",
+    "profile-C08"
+   ],
+   "top3": [],
+   "first_gold_rank": null
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "C09-eligibility",
+   "question": "Who is cleared for dangerous goods and also keeps loads locked up?",
+   "gold": [
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C07",
+    "profile-C08"
+   ],
+   "first_gold_rank": 10
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "C10-padded",
+   "question": "Who wraps and cushions items when putting them on the truck?",
+   "gold": [
+    "profile-C10"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 6
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "C10-delicate",
+   "question": "Who is good with things that break easily?",
+   "gold": [
+    "profile-C01",
+    "profile-C04",
+    "profile-C07",
+    "profile-C10"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C02",
+    "profile-C09"
+   ],
+   "first_gold_rank": 5
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "handling-fragile",
+   "question": "Do breakables need a carrier that is specifically marked as able to take them?",
+   "gold": [
+    "handling-fragile"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C02"
+   ],
+   "first_gold_rank": null
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "handling-secure",
+   "question": "Must high-theft loads only go with carriers officially tagged for protection?",
+   "gold": [
+    "handling-secure"
+   ],
+   "top3": [
+    "profile-C07",
+    "profile-C01",
+    "case-001"
+   ],
+   "first_gold_rank": null
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "handling-refrigerated",
+   "question": "Does a carrier's cold-storage ability have to be formally recorded before we rely on it?",
+   "gold": [
+    "handling-refrigerated"
+   ],
+   "top3": [
+    "profile-C03",
+    "handling-fragile",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 4
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "handling-hazmat",
+   "question": "Do dangerous chemicals need a carrier that is officially approved for them?",
+   "gold": [
+    "handling-hazmat"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C02",
+    "profile-C05"
+   ],
+   "first_gold_rank": null
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "handling-buffer",
+   "question": "Is there a mandatory waiting time when freight changes trucks at a terminal?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "profile-C02",
+    "profile-C08",
+    "profile-C05"
+   ],
+   "first_gold_rank": null
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "handling-similarity",
+   "question": "If a company's blurb sounds like a match, does that mean it's allowed to take the load?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "case-fragile",
+   "question": "In past jobs, did breakable goods only travel with carriers confirmed for them?",
+   "gold": [
+    "case-001"
+   ],
+   "top3": [
+    "profile-C06",
+    "profile-C10",
+    "profile-C04"
+   ],
+   "first_gold_rank": 4
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "case-secure",
+   "question": "Before, did valuables only ride with haulers proven to guard them?",
+   "gold": [
+    "case-002"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 2
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "case-refrigerated",
+   "question": "Historically, did chilled shipments only go with confirmed cold-chain haulers?",
+   "gold": [
+    "case-003"
+   ],
+   "top3": [
+    "profile-C03",
+    "case-001",
+    "case-002"
+   ],
+   "first_gold_rank": 4
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "case-hazmat",
+   "question": "Previously, were dangerous goods only given to carriers cleared for them?",
+   "gold": [
+    "case-004"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 4
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "case-objective",
+   "question": "Is cutting down on handoffs a lower priority than the main goal the customer picked?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "profile-C04",
+    "profile-C01",
+    "profile-C08"
+   ],
+   "first_gold_rank": 5
+  },
+  {
+   "mode": "bm25-plain",
+   "form": "paraphrase",
+   "id": "case-capacity",
+   "question": "Do planners weigh how much room is left against the due dates?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C02",
+    "profile-C05"
+   ],
+   "first_gold_rank": 11
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "C01-handoffs",
+   "question": "Which carrier uses sealed trailers and controlled handoffs for fragile electronics?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "profile-C01",
+    "profile-C04",
+    "profile-C10"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "C01-teams",
+   "question": "Which carrier has trained teams that protect delicate cargo and high-value freight?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "profile-C01",
+    "profile-C07",
+    "case-001"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "C02-economical",
+   "question": "Which carrier offers economical general dry freight?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C02",
+    "profile-C08",
+    "profile-C09"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "C02-unverified",
+   "question": "Which carrier does standard pallet shipping with specialized handling not verified?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C02",
+    "profile-C06",
+    "profile-C04"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "C03-food",
+   "question": "Which carrier has temperature-controlled refrigerated trailers for chilled food?",
+   "gold": [
+    "profile-C03"
+   ],
+   "top3": [
+    "profile-C03",
+    "handling-refrigerated",
+    "profile-C01"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "C03-coldchain",
+   "question": "Which carrier handles cold-chain cargo?",
+   "gold": [
+    "profile-C03",
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C03",
+    "handling-refrigerated",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "C04-priority",
+   "question": "Which carrier offers priority ground service?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C04",
+    "profile-C01",
+    "profile-C06"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "C04-securefragile",
+   "question": "Which carrier offers secure trailers and careful fragile-goods handling as a priority service?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C04",
+    "profile-C01",
+    "profile-C10"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "C05-documented",
+   "question": "Which carrier has documented hazardous material handling?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C09",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "C05-industrial",
+   "question": "Which carrier serves regulated industrial freight?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C02",
+    "profile-C09"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "C06-palletized",
+   "question": "Which carrier offers standard palletized dry goods service?",
+   "gold": [
+    "profile-C02",
+    "profile-C06"
+   ],
+   "top3": [
+    "profile-C06",
+    "profile-C04",
+    "profile-C02"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "C06-departures",
+   "question": "Which carrier has scheduled regional departures?",
+   "gold": [
+    "profile-C06"
+   ],
+   "top3": [
+    "profile-C06",
+    "profile-C08",
+    "profile-C01"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "C07-protected",
+   "question": "Which carrier handles protected fragile and high-value loads with temperature-controlled equipment?",
+   "gold": [
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C07",
+    "profile-C01",
+    "profile-C04"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "C08-hubs",
+   "question": "Which carrier moves general freight across regional hubs?",
+   "gold": [
+    "profile-C08"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C02",
+    "profile-C09"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "C08-nospecialist",
+   "question": "Which carrier has no specialist equipment verified?",
+   "gold": [
+    "profile-C02",
+    "profile-C08"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C07",
+    "profile-C02"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "C09-eligibility",
+   "question": "Which carrier has explicit hazardous-material eligibility for secure regulated freight?",
+   "gold": [
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C09",
+    "profile-C05",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "C10-padded",
+   "question": "Which carrier does careful loading and padded handling?",
+   "gold": [
+    "profile-C10"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C04",
+    "profile-C02"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "C10-delicate",
+   "question": "Which carrier handles delicate fragile goods?",
+   "gold": [
+    "profile-C01",
+    "profile-C04",
+    "profile-C07",
+    "profile-C10"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C04",
+    "handling-fragile"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "handling-fragile",
+   "question": "Does fragile cargo require an explicit fragile capability flag?",
+   "gold": [
+    "handling-fragile"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-refrigerated",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "handling-secure",
+   "question": "Does secure cargo require an explicit secure capability flag?",
+   "gold": [
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-secure",
+    "handling-fragile",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "handling-refrigerated",
+   "question": "Does refrigerated cargo require an explicit refrigerated capability flag?",
+   "gold": [
+    "handling-refrigerated"
+   ],
+   "top3": [
+    "handling-refrigerated",
+    "handling-fragile",
+    "handling-secure"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "handling-hazmat",
+   "question": "Does hazmat cargo require an explicit hazmat capability flag?",
+   "gold": [
+    "handling-hazmat"
+   ],
+   "top3": [
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-fragile"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "handling-buffer",
+   "question": "Does each transfer require the hub buffer?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-refrigerated",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "handling-similarity",
+   "question": "Does descriptive similarity establish eligibility?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-refrigerated",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "case-fragile",
+   "question": "Was fragile cargo routed only on verified fragile carriers?",
+   "gold": [
+    "case-001"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "case-secure",
+   "question": "Was secure cargo routed only on verified secure carriers?",
+   "gold": [
+    "case-002"
+   ],
+   "top3": [
+    "case-002",
+    "case-001",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "case-refrigerated",
+   "question": "Was refrigerated cargo routed only on verified refrigerated carriers?",
+   "gold": [
+    "case-003"
+   ],
+   "top3": [
+    "case-003",
+    "case-001",
+    "case-002"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "case-hazmat",
+   "question": "Was hazmat cargo routed only on verified hazmat carriers?",
+   "gold": [
+    "case-004"
+   ],
+   "top3": [
+    "case-004",
+    "case-001",
+    "case-002"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "case-objective",
+   "question": "Should transfers be minimized only after the requested primary objective?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "exact",
+   "id": "case-capacity",
+   "question": "Should planners compare capacity and deadlines?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "C01-handoffs",
+   "question": "Who keeps breakable gadgets locked up and signs them over carefully between drivers?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "profile-C01",
+    "profile-C07",
+    "profile-C10"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "C01-teams",
+   "question": "Which company has staff schooled in looking after valuable, easily damaged shipments?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "case-002",
+    "profile-C01",
+    "profile-C04"
+   ],
+   "first_gold_rank": 2
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "C02-economical",
+   "question": "Who is the budget option for ordinary non-perishable loads?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C03",
+    "profile-C07",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 7
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "C02-unverified",
+   "question": "Which low-cost shipper hasn't been confirmed for any special care?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C03",
+    "profile-C05"
+   ],
+   "first_gold_rank": 18
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "C03-food",
+   "question": "Who can keep groceries cold while they're on the road?",
+   "gold": [
+    "profile-C03"
+   ],
+   "top3": [
+    "profile-C09",
+    "profile-C07",
+    "profile-C05"
+   ],
+   "first_gold_rank": 13
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "C03-coldchain",
+   "question": "Who moves frozen goods that must stay icy the whole trip?",
+   "gold": [
+    "profile-C03",
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C03",
+    "profile-C10",
+    "profile-C06"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "C04-priority",
+   "question": "Who provides expedited trucking ahead of the normal queue?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C05",
+    "handling-secure",
+    "profile-C07"
+   ],
+   "first_gold_rank": 14
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "C04-securefragile",
+   "question": "Which premium rush hauler locks its vans and is gentle with breakables?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C07",
+    "profile-C04",
+    "profile-C01"
+   ],
+   "first_gold_rank": 2
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "C05-documented",
+   "question": "Who has the paperwork in place to carry dangerous chemicals?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C07",
+    "profile-C09"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "C05-industrial",
+   "question": "Who hauls factory shipments that fall under government rules?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C07",
+    "profile-C09"
+   ],
+   "first_gold_rank": 3
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "C06-palletized",
+   "question": "Who ships everyday boxed goods on skids?",
+   "gold": [
+    "profile-C02",
+    "profile-C06"
+   ],
+   "top3": [
+    "profile-C06",
+    "profile-C04",
+    "profile-C10"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "C06-departures",
+   "question": "Who runs trucks on a fixed timetable within the area?",
+   "gold": [
+    "profile-C06"
+   ],
+   "top3": [
+    "handling-refrigerated",
+    "handling-fragile",
+    "case-001"
+   ],
+   "first_gold_rank": 12
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "C07-protected",
+   "question": "Who can move costly breakables that also need to stay chilled?",
+   "gold": [
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C07",
+    "profile-C10",
+    "profile-C01"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "C08-hubs",
+   "question": "Who carries ordinary shipments between the local terminals?",
+   "gold": [
+    "profile-C08"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 17
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "C08-nospecialist",
+   "question": "Which hauler lacks any confirmed special gear?",
+   "gold": [
+    "profile-C02",
+    "profile-C08"
+   ],
+   "top3": [
+    "profile-C04",
+    "profile-C01",
+    "profile-C02"
+   ],
+   "first_gold_rank": 3
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "C09-eligibility",
+   "question": "Who is cleared for dangerous goods and also keeps loads locked up?",
+   "gold": [
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C07",
+    "handling-hazmat",
+    "profile-C05"
+   ],
+   "first_gold_rank": 7
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "C10-padded",
+   "question": "Who wraps and cushions items when putting them on the truck?",
+   "gold": [
+    "profile-C10"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C05",
+    "profile-C04"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "C10-delicate",
+   "question": "Who is good with things that break easily?",
+   "gold": [
+    "profile-C01",
+    "profile-C04",
+    "profile-C07",
+    "profile-C10"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C07",
+    "profile-C02"
+   ],
+   "first_gold_rank": 2
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "handling-fragile",
+   "question": "Do breakables need a carrier that is specifically marked as able to take them?",
+   "gold": [
+    "handling-fragile"
+   ],
+   "top3": [
+    "case-001",
+    "profile-C10",
+    "profile-C07"
+   ],
+   "first_gold_rank": 4
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "handling-secure",
+   "question": "Must high-theft loads only go with carriers officially tagged for protection?",
+   "gold": [
+    "handling-secure"
+   ],
+   "top3": [
+    "profile-C07",
+    "case-002",
+    "profile-C09"
+   ],
+   "first_gold_rank": 13
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "handling-refrigerated",
+   "question": "Does a carrier's cold-storage ability have to be formally recorded before we rely on it?",
+   "gold": [
+    "handling-refrigerated"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-secure"
+   ],
+   "first_gold_rank": 5
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "handling-hazmat",
+   "question": "Do dangerous chemicals need a carrier that is officially approved for them?",
+   "gold": [
+    "handling-hazmat"
+   ],
+   "top3": [
+    "profile-C03",
+    "profile-C10",
+    "profile-C08"
+   ],
+   "first_gold_rank": 15
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "handling-buffer",
+   "question": "Is there a mandatory waiting time when freight changes trucks at a terminal?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "profile-C02",
+    "profile-C08",
+    "profile-C01"
+   ],
+   "first_gold_rank": 6
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "handling-similarity",
+   "question": "If a company's blurb sounds like a match, does that mean it's allowed to take the load?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-refrigerated",
+    "handling-fragile",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "case-fragile",
+   "question": "In past jobs, did breakable goods only travel with carriers confirmed for them?",
+   "gold": [
+    "case-001"
+   ],
+   "top3": [
+    "profile-C10",
+    "case-001",
+    "profile-C04"
+   ],
+   "first_gold_rank": 2
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "case-secure",
+   "question": "Before, did valuables only ride with haulers proven to guard them?",
+   "gold": [
+    "case-002"
+   ],
+   "top3": [
+    "case-002",
+    "profile-C09",
+    "profile-C07"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "case-refrigerated",
+   "question": "Historically, did chilled shipments only go with confirmed cold-chain haulers?",
+   "gold": [
+    "case-003"
+   ],
+   "top3": [
+    "case-003",
+    "profile-C03",
+    "profile-C07"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "case-hazmat",
+   "question": "Previously, were dangerous goods only given to carriers cleared for them?",
+   "gold": [
+    "case-004"
+   ],
+   "top3": [
+    "case-004",
+    "case-001",
+    "case-002"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "case-objective",
+   "question": "Is cutting down on handoffs a lower priority than the main goal the customer picked?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "profile-C04",
+    "profile-C08",
+    "case-001"
+   ],
+   "first_gold_rank": 3
+  },
+  {
+   "mode": "hybrid",
+   "form": "paraphrase",
+   "id": "case-capacity",
+   "question": "Do planners weigh how much room is left against the due dates?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "profile-C05",
+    "handling-hazmat",
+    "profile-C08"
+   ],
+   "first_gold_rank": 14
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "C01-handoffs",
+   "question": "Which carrier uses sealed trailers and controlled handoffs for fragile electronics?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "profile-C01",
+    "profile-C10",
+    "profile-C04"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "C01-teams",
+   "question": "Which carrier has trained teams that protect delicate cargo and high-value freight?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "profile-C01",
+    "profile-C07",
+    "profile-C10"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "C02-economical",
+   "question": "Which carrier offers economical general dry freight?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C02",
+    "profile-C08",
+    "profile-C09"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "C02-unverified",
+   "question": "Which carrier does standard pallet shipping with specialized handling not verified?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C02",
+    "profile-C06",
+    "profile-C04"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "C03-food",
+   "question": "Which carrier has temperature-controlled refrigerated trailers for chilled food?",
+   "gold": [
+    "profile-C03"
+   ],
+   "top3": [
+    "profile-C03",
+    "handling-refrigerated",
+    "profile-C01"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "C03-coldchain",
+   "question": "Which carrier handles cold-chain cargo?",
+   "gold": [
+    "profile-C03",
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C03",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "C04-priority",
+   "question": "Which carrier offers priority ground service?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C04",
+    "profile-C01",
+    "profile-C06"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "C04-securefragile",
+   "question": "Which carrier offers secure trailers and careful fragile-goods handling as a priority service?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C04",
+    "profile-C10",
+    "profile-C01"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "C05-documented",
+   "question": "Which carrier has documented hazardous material handling?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C09",
+    "profile-C04"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "C05-industrial",
+   "question": "Which carrier serves regulated industrial freight?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C02",
+    "profile-C09"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "C06-palletized",
+   "question": "Which carrier offers standard palletized dry goods service?",
+   "gold": [
+    "profile-C02",
+    "profile-C06"
+   ],
+   "top3": [
+    "profile-C06",
+    "profile-C04",
+    "profile-C02"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "C06-departures",
+   "question": "Which carrier has scheduled regional departures?",
+   "gold": [
+    "profile-C06"
+   ],
+   "top3": [
+    "profile-C06",
+    "profile-C08",
+    "profile-C01"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "C07-protected",
+   "question": "Which carrier handles protected fragile and high-value loads with temperature-controlled equipment?",
+   "gold": [
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C07",
+    "profile-C01",
+    "profile-C03"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "C08-hubs",
+   "question": "Which carrier moves general freight across regional hubs?",
+   "gold": [
+    "profile-C08"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C02",
+    "profile-C09"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "C08-nospecialist",
+   "question": "Which carrier has no specialist equipment verified?",
+   "gold": [
+    "profile-C02",
+    "profile-C08"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C07",
+    "profile-C02"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "C09-eligibility",
+   "question": "Which carrier has explicit hazardous-material eligibility for secure regulated freight?",
+   "gold": [
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C09",
+    "profile-C05",
+    "profile-C02"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "C10-padded",
+   "question": "Which carrier does careful loading and padded handling?",
+   "gold": [
+    "profile-C10"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C04",
+    "profile-C02"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "C10-delicate",
+   "question": "Which carrier handles delicate fragile goods?",
+   "gold": [
+    "profile-C01",
+    "profile-C04",
+    "profile-C07",
+    "profile-C10"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C04",
+    "handling-fragile"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "handling-fragile",
+   "question": "Does fragile cargo require an explicit fragile capability flag?",
+   "gold": [
+    "handling-fragile"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-refrigerated",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "handling-secure",
+   "question": "Does secure cargo require an explicit secure capability flag?",
+   "gold": [
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-secure",
+    "handling-fragile",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "handling-refrigerated",
+   "question": "Does refrigerated cargo require an explicit refrigerated capability flag?",
+   "gold": [
+    "handling-refrigerated"
+   ],
+   "top3": [
+    "handling-refrigerated",
+    "handling-fragile",
+    "handling-secure"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "handling-hazmat",
+   "question": "Does hazmat cargo require an explicit hazmat capability flag?",
+   "gold": [
+    "handling-hazmat"
+   ],
+   "top3": [
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-fragile"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "handling-buffer",
+   "question": "Does each transfer require the hub buffer?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-refrigerated",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "handling-similarity",
+   "question": "Does descriptive similarity establish eligibility?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-refrigerated",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "case-fragile",
+   "question": "Was fragile cargo routed only on verified fragile carriers?",
+   "gold": [
+    "case-001"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "case-secure",
+   "question": "Was secure cargo routed only on verified secure carriers?",
+   "gold": [
+    "case-002"
+   ],
+   "top3": [
+    "case-002",
+    "case-001",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "case-refrigerated",
+   "question": "Was refrigerated cargo routed only on verified refrigerated carriers?",
+   "gold": [
+    "case-003"
+   ],
+   "top3": [
+    "case-003",
+    "case-001",
+    "case-002"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "case-hazmat",
+   "question": "Was hazmat cargo routed only on verified hazmat carriers?",
+   "gold": [
+    "case-004"
+   ],
+   "top3": [
+    "case-004",
+    "case-001",
+    "case-002"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "case-objective",
+   "question": "Should transfers be minimized only after the requested primary objective?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "exact",
+   "id": "case-capacity",
+   "question": "Should planners compare capacity and deadlines?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "case-001",
+    "case-002",
+    "case-003"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "C01-handoffs",
+   "question": "Who keeps breakable gadgets locked up and signs them over carefully between drivers?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "profile-C07",
+    "profile-C01",
+    "profile-C04"
+   ],
+   "first_gold_rank": 2
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "C01-teams",
+   "question": "Which company has staff schooled in looking after valuable, easily damaged shipments?",
+   "gold": [
+    "profile-C01"
+   ],
+   "top3": [
+    "case-003",
+    "case-002",
+    "case-001"
+   ],
+   "first_gold_rank": 10
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "C02-economical",
+   "question": "Who is the budget option for ordinary non-perishable loads?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C07",
+    "profile-C08",
+    "profile-C03"
+   ],
+   "first_gold_rank": 5
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "C02-unverified",
+   "question": "Which low-cost shipper hasn't been confirmed for any special care?",
+   "gold": [
+    "profile-C02"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C03",
+    "profile-C05"
+   ],
+   "first_gold_rank": 18
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "C03-food",
+   "question": "Who can keep groceries cold while they're on the road?",
+   "gold": [
+    "profile-C03"
+   ],
+   "top3": [
+    "profile-C03",
+    "profile-C09",
+    "profile-C05"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "C03-coldchain",
+   "question": "Who moves frozen goods that must stay icy the whole trip?",
+   "gold": [
+    "profile-C03",
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C06",
+    "profile-C03"
+   ],
+   "first_gold_rank": 3
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "C04-priority",
+   "question": "Who provides expedited trucking ahead of the normal queue?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C10",
+    "handling-secure"
+   ],
+   "first_gold_rank": 15
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "C04-securefragile",
+   "question": "Which premium rush hauler locks its vans and is gentle with breakables?",
+   "gold": [
+    "profile-C04"
+   ],
+   "top3": [
+    "profile-C07",
+    "profile-C02",
+    "profile-C04"
+   ],
+   "first_gold_rank": 3
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "C05-documented",
+   "question": "Who has the paperwork in place to carry dangerous chemicals?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C05",
+    "profile-C09",
+    "profile-C10"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "C05-industrial",
+   "question": "Who hauls factory shipments that fall under government rules?",
+   "gold": [
+    "profile-C05",
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C07",
+    "profile-C09"
+   ],
+   "first_gold_rank": 3
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "C06-palletized",
+   "question": "Who ships everyday boxed goods on skids?",
+   "gold": [
+    "profile-C02",
+    "profile-C06"
+   ],
+   "top3": [
+    "profile-C06",
+    "profile-C04",
+    "profile-C10"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "C06-departures",
+   "question": "Who runs trucks on a fixed timetable within the area?",
+   "gold": [
+    "profile-C06"
+   ],
+   "top3": [
+    "handling-refrigerated",
+    "handling-fragile",
+    "handling-secure"
+   ],
+   "first_gold_rank": 12
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "C07-protected",
+   "question": "Who can move costly breakables that also need to stay chilled?",
+   "gold": [
+    "profile-C07"
+   ],
+   "top3": [
+    "profile-C03",
+    "profile-C10",
+    "profile-C02"
+   ],
+   "first_gold_rank": 6
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "C08-hubs",
+   "question": "Who carries ordinary shipments between the local terminals?",
+   "gold": [
+    "profile-C08"
+   ],
+   "top3": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated"
+   ],
+   "first_gold_rank": 15
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "C08-nospecialist",
+   "question": "Which hauler lacks any confirmed special gear?",
+   "gold": [
+    "profile-C02",
+    "profile-C08"
+   ],
+   "top3": [
+    "profile-C04",
+    "profile-C01",
+    "profile-C02"
+   ],
+   "first_gold_rank": 3
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "C09-eligibility",
+   "question": "Who is cleared for dangerous goods and also keeps loads locked up?",
+   "gold": [
+    "profile-C09"
+   ],
+   "top3": [
+    "profile-C07",
+    "profile-C10",
+    "profile-C04"
+   ],
+   "first_gold_rank": 7
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "C10-padded",
+   "question": "Who wraps and cushions items when putting them on the truck?",
+   "gold": [
+    "profile-C10"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C04",
+    "profile-C05"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "C10-delicate",
+   "question": "Who is good with things that break easily?",
+   "gold": [
+    "profile-C01",
+    "profile-C04",
+    "profile-C07",
+    "profile-C10"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C07",
+    "profile-C02"
+   ],
+   "first_gold_rank": 2
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "handling-fragile",
+   "question": "Do breakables need a carrier that is specifically marked as able to take them?",
+   "gold": [
+    "handling-fragile"
+   ],
+   "top3": [
+    "profile-C08",
+    "profile-C02",
+    "case-001"
+   ],
+   "first_gold_rank": 9
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "handling-secure",
+   "question": "Must high-theft loads only go with carriers officially tagged for protection?",
+   "gold": [
+    "handling-secure"
+   ],
+   "top3": [
+    "profile-C07",
+    "case-002",
+    "profile-C01"
+   ],
+   "first_gold_rank": 15
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "handling-refrigerated",
+   "question": "Does a carrier's cold-storage ability have to be formally recorded before we rely on it?",
+   "gold": [
+    "handling-refrigerated"
+   ],
+   "top3": [
+    "profile-C03",
+    "handling-fragile",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 6
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "handling-hazmat",
+   "question": "Do dangerous chemicals need a carrier that is officially approved for them?",
+   "gold": [
+    "handling-hazmat"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C03",
+    "profile-C08"
+   ],
+   "first_gold_rank": 15
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "handling-buffer",
+   "question": "Is there a mandatory waiting time when freight changes trucks at a terminal?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "profile-C02",
+    "profile-C08",
+    "profile-C01"
+   ],
+   "first_gold_rank": 6
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "handling-similarity",
+   "question": "If a company's blurb sounds like a match, does that mean it's allowed to take the load?",
+   "gold": [
+    "handling-fragile",
+    "handling-hazmat",
+    "handling-refrigerated",
+    "handling-secure"
+   ],
+   "top3": [
+    "handling-refrigerated",
+    "handling-fragile",
+    "handling-hazmat"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "case-fragile",
+   "question": "In past jobs, did breakable goods only travel with carriers confirmed for them?",
+   "gold": [
+    "case-001"
+   ],
+   "top3": [
+    "profile-C10",
+    "profile-C06",
+    "case-001"
+   ],
+   "first_gold_rank": 3
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "case-secure",
+   "question": "Before, did valuables only ride with haulers proven to guard them?",
+   "gold": [
+    "case-002"
+   ],
+   "top3": [
+    "case-002",
+    "profile-C09",
+    "profile-C07"
+   ],
+   "first_gold_rank": 1
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "case-refrigerated",
+   "question": "Historically, did chilled shipments only go with confirmed cold-chain haulers?",
+   "gold": [
+    "case-003"
+   ],
+   "top3": [
+    "profile-C03",
+    "case-003",
+    "case-001"
+   ],
+   "first_gold_rank": 2
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "case-hazmat",
+   "question": "Previously, were dangerous goods only given to carriers cleared for them?",
+   "gold": [
+    "case-004"
+   ],
+   "top3": [
+    "case-001",
+    "case-004",
+    "case-002"
+   ],
+   "first_gold_rank": 2
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "case-objective",
+   "question": "Is cutting down on handoffs a lower priority than the main goal the customer picked?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "profile-C04",
+    "profile-C08",
+    "handling-fragile"
+   ],
+   "first_gold_rank": 5
+  },
+  {
+   "mode": "hybrid-plain",
+   "form": "paraphrase",
+   "id": "case-capacity",
+   "question": "Do planners weigh how much room is left against the due dates?",
+   "gold": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ],
+   "top3": [
+    "profile-C05",
+    "handling-hazmat",
+    "profile-C08"
+   ],
+   "first_gold_rank": 13
+  }
+ ],
+ "limitations": [
+  "Synthetic corpus of 18 short passages; scores are not production retrieval accuracy.",
+  "Questions and gold sets were drafted by one author and need teammate review.",
+  "Paraphrases avoid carrier names, so BM25 cannot win by matching a name."
+ ]
+}

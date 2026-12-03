@@ -1,0 +1,228 @@
+{
+ "version": "rq3-questions-v1",
+ "construction": "18 policy questions written for RQ3, not from the cases.json templates: 9 answerable from the synthetic passages (including paraphrases and ordinary words that also appear in carrier names) and 9 unanswerable (fees, staff, reviews, payment). rq3-17 is deliberately hard: it is unanswerable but shares the word 'freight' with the passages. Drafted by one author: teammates should review the labels before freezing.",
+ "questions": [
+  {
+   "id": "rq3-01",
+   "carrier_ids": [
+    "C03"
+   ],
+   "answerable": true,
+   "question": "Can Glacier Cold Chain keep my frozen fish cold?",
+   "gold_source_ids": [
+    "profile-C03-1",
+    "profile-C03-2",
+    "profile-C03-3",
+    "profile-C03-4",
+    "profile-C03-5",
+    "handling-refrigerated"
+   ]
+  },
+  {
+   "id": "rq3-02",
+   "carrier_ids": [
+    "C05"
+   ],
+   "answerable": true,
+   "question": "Is Copper Industrial set up with paperwork for dangerous goods?",
+   "gold_source_ids": [
+    "profile-C05-1",
+    "profile-C05-2",
+    "profile-C05-3",
+    "profile-C05-4",
+    "profile-C05-5",
+    "handling-hazmat"
+   ]
+  },
+  {
+   "id": "rq3-03",
+   "carrier_ids": [
+    "C06"
+   ],
+   "answerable": true,
+   "question": "Does Prairie Pallet run its departures on a schedule?",
+   "gold_source_ids": [
+    "profile-C06-1",
+    "profile-C06-2",
+    "profile-C06-3",
+    "profile-C06-4",
+    "profile-C06-5"
+   ]
+  },
+  {
+   "id": "rq3-04",
+   "carrier_ids": [
+    "C08"
+   ],
+   "answerable": true,
+   "question": "What kind of freight does Harbor General carry between hubs?",
+   "gold_source_ids": [
+    "profile-C08-1",
+    "profile-C08-2",
+    "profile-C08-3",
+    "profile-C08-4",
+    "profile-C08-5"
+   ]
+  },
+  {
+   "id": "rq3-05",
+   "carrier_ids": [
+    "C10"
+   ],
+   "answerable": true,
+   "question": "How does Juniper Care load breakable items?",
+   "gold_source_ids": [
+    "profile-C10-1",
+    "profile-C10-2",
+    "profile-C10-3",
+    "profile-C10-4",
+    "profile-C10-5",
+    "handling-fragile"
+   ]
+  },
+  {
+   "id": "rq3-06",
+   "carrier_ids": [
+    "C04"
+   ],
+   "answerable": true,
+   "question": "Does Atlas Express offer a priority service on the ground?",
+   "gold_source_ids": [
+    "profile-C04-1",
+    "profile-C04-2",
+    "profile-C04-3",
+    "profile-C04-4",
+    "profile-C04-5"
+   ]
+  },
+  {
+   "id": "rq3-07",
+   "carrier_ids": [
+    "C09"
+   ],
+   "answerable": true,
+   "question": "Is Orion Regulated eligible to carry hazardous material?",
+   "gold_source_ids": [
+    "profile-C09-1",
+    "profile-C09-2",
+    "profile-C09-3",
+    "profile-C09-4",
+    "profile-C09-5",
+    "handling-hazmat"
+   ]
+  },
+  {
+   "id": "rq3-08",
+   "carrier_ids": [],
+   "answerable": true,
+   "question": "Which carriers handle temperature-controlled loads?",
+   "gold_source_ids": [
+    "profile-C03-1",
+    "profile-C03-2",
+    "profile-C03-3",
+    "profile-C03-4",
+    "profile-C03-5",
+    "profile-C07-1",
+    "profile-C07-2",
+    "profile-C07-3",
+    "profile-C07-4",
+    "profile-C07-5",
+    "handling-refrigerated"
+   ]
+  },
+  {
+   "id": "rq3-09",
+   "carrier_ids": [
+    "C02"
+   ],
+   "answerable": true,
+   "question": "Is specialized handling verified for Mesa Value Freight's pallet shipping?",
+   "gold_source_ids": [
+    "profile-C02-1",
+    "profile-C02-2",
+    "profile-C02-3",
+    "profile-C02-4",
+    "profile-C02-5"
+   ]
+  },
+  {
+   "id": "rq3-10",
+   "carrier_ids": [
+    "C01"
+   ],
+   "answerable": false,
+   "question": "What is Cobalt Secure Ground's fuel surcharge this month?",
+   "gold_source_ids": []
+  },
+  {
+   "id": "rq3-11",
+   "carrier_ids": [
+    "C07"
+   ],
+   "answerable": false,
+   "question": "Does Summit Protected offer weekend pickups?",
+   "gold_source_ids": []
+  },
+  {
+   "id": "rq3-12",
+   "carrier_ids": [
+    "C03"
+   ],
+   "answerable": false,
+   "question": "Who is the account manager at Glacier Cold Chain?",
+   "gold_source_ids": []
+  },
+  {
+   "id": "rq3-13",
+   "carrier_ids": [],
+   "answerable": false,
+   "question": "Which carrier has the best customer reviews?",
+   "gold_source_ids": []
+  },
+  {
+   "id": "rq3-14",
+   "carrier_ids": [
+    "C05"
+   ],
+   "answerable": false,
+   "question": "How many trucks does Copper Industrial own?",
+   "gold_source_ids": []
+  },
+  {
+   "id": "rq3-15",
+   "carrier_ids": [
+    "C08"
+   ],
+   "answerable": false,
+   "question": "Does Harbor General accept payment by credit card?",
+   "gold_source_ids": []
+  },
+  {
+   "id": "rq3-16",
+   "carrier_ids": [
+    "C04"
+   ],
+   "answerable": false,
+   "question": "What is Atlas's cancellation fee?",
+   "gold_source_ids": []
+  },
+  {
+   "id": "rq3-17",
+   "carrier_ids": [
+    "C02"
+   ],
+   "answerable": false,
+   "question": "Does Mesa Value Freight give a discount on freight booked a month ahead?",
+   "gold_source_ids": []
+  },
+  {
+   "id": "rq3-18",
+   "carrier_ids": [
+    "C10"
+   ],
+   "answerable": false,
+   "question": "Are Juniper Care drivers union members?",
+   "gold_source_ids": []
+  }
+ ]
+}
