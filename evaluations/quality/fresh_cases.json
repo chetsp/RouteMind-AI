@@ -1,0 +1,467 @@
+{
+ "version": "fresh-v1",
+ "construction": "Written 2026-12-03 as a second held-out set, without reading parser code and without running the parser while writing. Same label conventions as hard_cases.json (relative times, vague regions, non-hub cities and forced waypoints ask; urgency maps to fastest; follow-ups are scored as patches), with extra weight on casual phrasing, number words and nicknames. Run it rarely and never tune the parser against individual cases. Labels are a single author's judgment and need teammate review.",
+ "cases": [
+  {
+   "id": "fresh-informal-01",
+   "tags": [
+    "informal",
+    "nickname",
+    "urgency",
+    "missing-quantity"
+   ],
+   "message": "yo need a truck outta vegas asap",
+   "expected_fields": {
+    "origin": "LAS",
+    "optimization_goal": "fastest"
+   },
+   "needs_clarification": true,
+   "note": "No destination or pallet count; must ask."
+  },
+  {
+   "id": "fresh-informal-02",
+   "tags": [
+    "informal"
+   ],
+   "message": "got 14 pallets sittin in denver, gotta get em to chicago",
+   "expected_fields": {
+    "origin": "DEN",
+    "destination": "CHI",
+    "pallets": 14
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "fresh-informal-03",
+   "tags": [
+    "informal",
+    "objective"
+   ],
+   "message": "can u move like 20 pallets seattle -> portland, cheapest pls",
+   "expected_fields": {
+    "origin": "SEA",
+    "destination": "PDX",
+    "pallets": 20,
+    "optimization_goal": "cheapest"
+   },
+   "needs_clarification": false,
+   "note": "'like 20' is filler, not a range."
+  },
+  {
+   "id": "fresh-informal-04",
+   "tags": [
+    "informal",
+    "abbreviation",
+    "relative-time"
+   ],
+   "message": "quick q: 6 pallets atl to clt by tmrw?",
+   "expected_fields": {
+    "origin": "ATL",
+    "destination": "CLT",
+    "pallets": 6
+   },
+   "needs_clarification": true,
+   "note": "Hub codes in lowercase; 'tmrw' is a relative deadline, so ask."
+  },
+  {
+   "id": "fresh-informal-05",
+   "tags": [
+    "informal",
+    "cargo",
+    "money-shorthand"
+   ],
+   "message": "Need 11 pallets of frozen stuff Houston → Miami, keep it under 4 grand",
+   "expected_fields": {
+    "origin": "HOU",
+    "destination": "MIA",
+    "pallets": 11,
+    "required_capabilities": [
+     "refrigerated"
+    ],
+    "max_budget_cents": 400000
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "fresh-informal-06",
+   "tags": [
+    "informal",
+    "urgency"
+   ],
+   "message": "boss wants 30 pallets boston to nyc yesterday lol",
+   "expected_fields": {
+    "origin": "BOS",
+    "destination": "NYC",
+    "pallets": 30,
+    "optimization_goal": "fastest"
+   },
+   "needs_clarification": false,
+   "note": "'yesterday' is an urgency idiom, treated like ASAP (hard-v1 time-06). Reviewers may disagree."
+  },
+  {
+   "id": "fresh-informal-07",
+   "tags": [
+    "informal",
+    "cargo",
+    "objective"
+   ],
+   "message": "sending 3 pallets breakable stuff from austin over to san antonio, whatever's cheapest",
+   "expected_fields": {
+    "origin": "AUS",
+    "destination": "SAT",
+    "pallets": 3,
+    "required_capabilities": [
+     "fragile"
+    ],
+    "optimization_goal": "cheapest"
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "fresh-informal-08",
+   "tags": [
+    "informal",
+    "negation",
+    "objective"
+   ],
+   "message": "hey can we do phoenix to LA, 9 pallets, dont care about cost just fast",
+   "expected_fields": {
+    "origin": "PHX",
+    "destination": "LAX",
+    "pallets": 9,
+    "optimization_goal": "fastest"
+   },
+   "needs_clarification": false,
+   "note": "Mentions cost but must not set cheapest or a budget."
+  },
+  {
+   "id": "fresh-informal-09",
+   "tags": [
+    "informal",
+    "money-shorthand",
+    "number-words"
+   ],
+   "message": "need 9 pallets chicago to boston, budget is like fifteen hundred bucks",
+   "expected_fields": {
+    "origin": "CHI",
+    "destination": "BOS",
+    "pallets": 9,
+    "max_budget_cents": 150000
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "fresh-number-01",
+   "tags": [
+    "number-words"
+   ],
+   "message": "two pallets dallas to houston",
+   "expected_fields": {
+    "origin": "DAL",
+    "destination": "HOU",
+    "pallets": 2
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "fresh-number-02",
+   "tags": [
+    "number-words"
+   ],
+   "message": "a dozen pallets from charlotte to atlanta",
+   "expected_fields": {
+    "origin": "CLT",
+    "destination": "ATL",
+    "pallets": 12
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "fresh-place-01",
+   "tags": [
+    "nickname",
+    "vague-place"
+   ],
+   "message": "8 pallets Chi-town to NY",
+   "expected_fields": {
+    "origin": "CHI",
+    "destination": "NYC",
+    "pallets": 8
+   },
+   "needs_clarification": false,
+   "note": "Well-known nickname; NY read as the New York hub (only hub in the state)."
+  },
+  {
+   "id": "fresh-place-02",
+   "tags": [
+    "vague-place"
+   ],
+   "message": "10 pallets from Oakland to Denver",
+   "expected_fields": {
+    "destination": "DEN",
+    "pallets": 10
+   },
+   "needs_clarification": true,
+   "note": "Oakland is near Fremont but is not a hub alias; ask (same policy as SF in hard-v1)."
+  },
+  {
+   "id": "fresh-place-03",
+   "tags": [
+    "vague-place",
+    "word-order"
+   ],
+   "message": "ship 7 pallets somewhere in Florida from Charlotte",
+   "expected_fields": {
+    "origin": "CLT",
+    "pallets": 7
+   },
+   "needs_clarification": true,
+   "note": "'Somewhere in Florida' is vague even though Miami is the only Florida hub; ask."
+  },
+  {
+   "id": "fresh-place-04",
+   "tags": [
+    "vague-place"
+   ],
+   "message": "12 pallets from the Pacific Northwest to Salt Lake City",
+   "expected_fields": {
+    "destination": "SLC",
+    "pallets": 12
+   },
+   "needs_clarification": true,
+   "note": "Pacific Northwest covers SEA and PDX."
+  },
+  {
+   "id": "fresh-place-05",
+   "tags": [
+    "unknown-hub"
+   ],
+   "message": "5 pallets Nashville to Atlanta",
+   "expected_fields": {
+    "destination": "ATL",
+    "pallets": 5
+   },
+   "needs_clarification": true
+  },
+  {
+   "id": "fresh-typo-01",
+   "tags": [
+    "typo"
+   ],
+   "message": "18 pallets from Pheonix to Las Vagas",
+   "expected_fields": {
+    "origin": "PHX",
+    "destination": "LAS",
+    "pallets": 18
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "fresh-typo-02",
+   "tags": [
+    "typo",
+    "cargo"
+   ],
+   "message": "Ship 4 pallets Miama to Bostn, hazmat",
+   "expected_fields": {
+    "origin": "MIA",
+    "destination": "BOS",
+    "pallets": 4,
+    "required_capabilities": [
+     "hazmat"
+    ]
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "fresh-typo-03",
+   "tags": [
+    "typo",
+    "nickname",
+    "objective"
+   ],
+   "message": "25 palettes Salt Lake to Denvr fastest",
+   "expected_fields": {
+    "origin": "SLC",
+    "destination": "DEN",
+    "pallets": 25,
+    "optimization_goal": "fastest"
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "fresh-order-01",
+   "tags": [
+    "word-order"
+   ],
+   "message": "To Seattle from Fremont: 16 pallets.",
+   "expected_fields": {
+    "origin": "FRE",
+    "destination": "SEA",
+    "pallets": 16
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "fresh-order-02",
+   "tags": [
+    "word-order",
+    "informal"
+   ],
+   "message": "Denver is where it needs to go, 10 pallets, picking up in Dallas",
+   "expected_fields": {
+    "origin": "DAL",
+    "destination": "DEN",
+    "pallets": 10
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "fresh-stops-01",
+   "tags": [
+    "multi-stop",
+    "informal"
+   ],
+   "message": "8 pallets LA to Atlanta, no layovers",
+   "expected_fields": {
+    "origin": "LAX",
+    "destination": "ATL",
+    "pallets": 8,
+    "max_stops": 0
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "fresh-stops-02",
+   "tags": [
+    "multi-stop",
+    "via",
+    "informal"
+   ],
+   "message": "Portland to Houston, 10 pallets, swing by Denver on the way",
+   "expected_fields": {
+    "origin": "PDX",
+    "destination": "HOU",
+    "pallets": 10
+   },
+   "needs_clarification": true,
+   "note": "Forced waypoint is unsupported; keep O/D, do not make Denver the destination, and ask."
+  },
+  {
+   "id": "fresh-time-01",
+   "tags": [
+    "relative-time"
+   ],
+   "message": "15 pallets NYC to Charlotte, needs to land by Monday",
+   "expected_fields": {
+    "origin": "NYC",
+    "destination": "CLT",
+    "pallets": 15
+   },
+   "needs_clarification": true
+  },
+  {
+   "id": "fresh-time-02",
+   "tags": [
+    "explicit-time"
+   ],
+   "message": "6 pallets Austin to Dallas, ready 2026-12-10T09:00:00-06:00",
+   "expected_fields": {
+    "origin": "AUS",
+    "destination": "DAL",
+    "pallets": 6,
+    "ready_at": "2026-12-10T15:00:00+00:00"
+   },
+   "needs_clarification": false,
+   "note": "Fully specified timestamp with offset; nothing to ask."
+  },
+  {
+   "id": "fresh-negation-01",
+   "tags": [
+    "negation",
+    "cargo"
+   ],
+   "message": "10 pallets Seattle to Denver, not refrigerated, just regular",
+   "expected_fields": {
+    "origin": "SEA",
+    "destination": "DEN",
+    "pallets": 10
+   },
+   "needs_clarification": false,
+   "note": "Negated capability must not be added."
+  },
+  {
+   "id": "fresh-turn-01",
+   "tags": [
+    "follow-up",
+    "informal"
+   ],
+   "previous_constraints": {
+    "origin": "LAX",
+    "destination": "PHX",
+    "pallets": 10
+   },
+   "message": "nah make it 14",
+   "expected_fields": {
+    "pallets": 14
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "fresh-turn-02",
+   "tags": [
+    "follow-up",
+    "informal",
+    "cargo"
+   ],
+   "previous_constraints": {
+    "origin": "LAX",
+    "destination": "PHX",
+    "pallets": 10
+   },
+   "message": "oh and its all frozen",
+   "expected_fields": {
+    "required_capabilities": [
+     "refrigerated"
+    ]
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "fresh-turn-03",
+   "tags": [
+    "follow-up",
+    "informal",
+    "objective"
+   ],
+   "previous_constraints": {
+    "origin": "LAX",
+    "destination": "PHX",
+    "pallets": 10
+   },
+   "message": "actually speed matters more, go fast",
+   "expected_fields": {
+    "optimization_goal": "fastest"
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "fresh-turn-04",
+   "tags": [
+    "follow-up",
+    "informal",
+    "nickname"
+   ],
+   "previous_constraints": {
+    "origin": "LAX",
+    "destination": "PHX",
+    "pallets": 10
+   },
+   "message": "can we ship from vegas instead",
+   "expected_fields": {
+    "origin": "LAS"
+   },
+   "needs_clarification": false
+  }
+ ]
+}

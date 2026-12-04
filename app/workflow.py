@@ -5,6 +5,7 @@ from typing import TypedDict
 from langgraph.graph import StateGraph, END, START
 from pydantic import ValidationError
 from app.parser import extract, normalize_hub, demo_extract
+from app.places import describe_unknown
 from app.schemas import Constraints
 from app.seed import SCENARIO_START
 from app.optimizer import search, verify_plan
@@ -106,10 +107,14 @@ def build_workflow(db, retriever, checkpointer=None):
         hs, _, _ = db.network()
         for key in ("origin", "destination"):
             value = normalize_hub(raw.get(key), hs)
-            raw[key] = value
-            if not value:
+            if not value and raw.get(key):
+                # A model-extracted region or non-hub place gets a specific question, not a guess.
+                questions.append(describe_unknown(raw[key], key, hs))
+            elif not value:
                 questions.append(f"Choose a supported {key} hub.")
-        if not raw.get("pallets"):
+            raw[key] = value
+        if not raw.get("pallets") and "pallets" not in state["ambiguities"]:
+            # A specific pallet question ("about 10 pallets", "a truckload") is not asked twice.
             questions.append("How many pallets are being shipped?")
         if not raw.get("ready_at"):
             # The fixed scenario window is an explicit demo setting, not a parsed date.

@@ -1,0 +1,710 @@
+{
+ "version": "hard-v1",
+ "construction": "Hand-written realistic requests (typos, vague places, multi-stop, relative times, word order, follow-ups) written independently of the cases.json templates. Held-out: do not tune the parser against individual cases. Labels are a single author's judgment and need teammate review before being treated as independent.",
+ "cases": [
+  {
+   "id": "typo-01",
+   "tags": [
+    "typo"
+   ],
+   "message": "Ship 12 palets from Fremnot to Austin, cheapest",
+   "expected_fields": {
+    "origin": "FRE",
+    "destination": "AUS",
+    "pallets": 12,
+    "optimization_goal": "cheapest"
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "typo-02",
+   "tags": [
+    "typo",
+    "money-shorthand"
+   ],
+   "message": "need 8 pallets frm Seatle to Denver under $3k",
+   "expected_fields": {
+    "origin": "SEA",
+    "destination": "DEN",
+    "pallets": 8,
+    "max_budget_cents": 300000
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "typo-03",
+   "tags": [
+    "typo"
+   ],
+   "message": "10 pallets Los Angles to Phoenix fastest",
+   "expected_fields": {
+    "origin": "LAX",
+    "destination": "PHX",
+    "pallets": 10,
+    "optimization_goal": "fastest"
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "typo-04",
+   "tags": [
+    "typo",
+    "cargo"
+   ],
+   "message": "move 5 pallets of fragil glassware Dalas -> Houston",
+   "expected_fields": {
+    "origin": "DAL",
+    "destination": "HOU",
+    "pallets": 5,
+    "required_capabilities": [
+     "fragile"
+    ]
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "typo-05",
+   "tags": [
+    "typo",
+    "cargo"
+   ],
+   "message": "15 pallets Chicgo to Atlanta, refridgerated",
+   "expected_fields": {
+    "origin": "CHI",
+    "destination": "ATL",
+    "pallets": 15,
+    "required_capabilities": [
+     "refrigerated"
+    ]
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "typo-06",
+   "tags": [
+    "typo"
+   ],
+   "message": "20 pallets San Antonia to Miami under $5,000",
+   "expected_fields": {
+    "origin": "SAT",
+    "destination": "MIA",
+    "pallets": 20,
+    "max_budget_cents": 500000
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "typo-07",
+   "tags": [
+    "typo"
+   ],
+   "message": "Ship 6 pallets Boston to Charlote cheapest",
+   "expected_fields": {
+    "origin": "BOS",
+    "destination": "CLT",
+    "pallets": 6,
+    "optimization_goal": "cheapest"
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "typo-08",
+   "tags": [
+    "typo",
+    "casing"
+   ],
+   "message": "SHIP 9 PALLETS HOUSTN TO DENVER ASAP",
+   "expected_fields": {
+    "origin": "HOU",
+    "destination": "DEN",
+    "pallets": 9,
+    "optimization_goal": "fastest"
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "place-01",
+   "tags": [
+    "vague-place",
+    "control"
+   ],
+   "message": "Ship 10 pallets from the Bay Area to Austin",
+   "expected_fields": {
+    "origin": "FRE",
+    "destination": "AUS",
+    "pallets": 10
+   },
+   "needs_clarification": false,
+   "note": "Existing alias; control case."
+  },
+  {
+   "id": "place-02",
+   "tags": [
+    "vague-place"
+   ],
+   "message": "10 pallets from SF to Dallas",
+   "expected_fields": {
+    "destination": "DAL",
+    "pallets": 10
+   },
+   "needs_clarification": true,
+   "note": "SF is not a hub; must ask rather than silently map to Fremont."
+  },
+  {
+   "id": "place-03",
+   "tags": [
+    "vague-place",
+    "nickname"
+   ],
+   "message": "8 pallets from Vegas to Salt Lake",
+   "expected_fields": {
+    "origin": "LAS",
+    "destination": "SLC",
+    "pallets": 8
+   },
+   "needs_clarification": false,
+   "note": "Unambiguous nicknames for existing hubs."
+  },
+  {
+   "id": "place-04",
+   "tags": [
+    "vague-place"
+   ],
+   "message": "Ship 10 pallets from Texas to Chicago",
+   "expected_fields": {
+    "destination": "CHI",
+    "pallets": 10
+   },
+   "needs_clarification": true,
+   "note": "Texas covers DAL, HOU, AUS, SAT."
+  },
+  {
+   "id": "place-05",
+   "tags": [
+    "vague-place"
+   ],
+   "message": "10 pallets from SoCal to Denver",
+   "expected_fields": {
+    "destination": "DEN",
+    "pallets": 10
+   },
+   "needs_clarification": true
+  },
+  {
+   "id": "place-06",
+   "tags": [
+    "vague-place",
+    "abbreviation"
+   ],
+   "message": "Ship 10 pallets NYC to LA",
+   "expected_fields": {
+    "origin": "NYC",
+    "destination": "LAX",
+    "pallets": 10
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "place-07",
+   "tags": [
+    "vague-place"
+   ],
+   "message": "10 pallets from our Phoenix warehouse to the Denver area",
+   "expected_fields": {
+    "origin": "PHX",
+    "destination": "DEN",
+    "pallets": 10
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "place-08",
+   "tags": [
+    "vague-place"
+   ],
+   "message": "10 pallets Houston to Dallas-Fort Worth",
+   "expected_fields": {
+    "origin": "HOU",
+    "destination": "DAL",
+    "pallets": 10
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "place-09",
+   "tags": [
+    "vague-place"
+   ],
+   "message": "12 pallets from Portland to Boston",
+   "expected_fields": {
+    "origin": "PDX",
+    "destination": "BOS",
+    "pallets": 12
+   },
+   "needs_clarification": false,
+   "note": "Only one Portland hub exists, so no ambiguity in this network."
+  },
+  {
+   "id": "place-10",
+   "tags": [
+    "vague-place",
+    "unknown-hub"
+   ],
+   "message": "10 pallets from Fremont to Toronto",
+   "expected_fields": {
+    "origin": "FRE",
+    "pallets": 10
+   },
+   "needs_clarification": true
+  },
+  {
+   "id": "stops-01",
+   "tags": [
+    "multi-stop"
+   ],
+   "message": "15 pallets Fremont to Austin with at most one transfer",
+   "expected_fields": {
+    "origin": "FRE",
+    "destination": "AUS",
+    "pallets": 15,
+    "max_stops": 1
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "stops-02",
+   "tags": [
+    "multi-stop"
+   ],
+   "message": "15 pallets Fremont to Austin, no more than 2 stops",
+   "expected_fields": {
+    "origin": "FRE",
+    "destination": "AUS",
+    "pallets": 15,
+    "max_stops": 2
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "stops-03",
+   "tags": [
+    "multi-stop"
+   ],
+   "message": "Ship 10 pallets Seattle to Miami nonstop",
+   "expected_fields": {
+    "origin": "SEA",
+    "destination": "MIA",
+    "pallets": 10,
+    "max_stops": 0
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "stops-04",
+   "tags": [
+    "multi-stop"
+   ],
+   "message": "10 pallets Atlanta to Boston, one stop max",
+   "expected_fields": {
+    "origin": "ATL",
+    "destination": "BOS",
+    "pallets": 10,
+    "max_stops": 1
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "stops-05",
+   "tags": [
+    "multi-stop"
+   ],
+   "message": "Ship 10 pallets Chicago -> New York, direct only",
+   "expected_fields": {
+    "origin": "CHI",
+    "destination": "NYC",
+    "pallets": 10,
+    "max_stops": 0
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "stops-06",
+   "tags": [
+    "multi-stop",
+    "via"
+   ],
+   "message": "10 pallets from Denver to Chicago via Dallas",
+   "expected_fields": {
+    "origin": "DEN",
+    "destination": "CHI",
+    "pallets": 10
+   },
+   "needs_clarification": true,
+   "note": "Forced waypoints are unsupported; keep O/D and ask."
+  },
+  {
+   "id": "stops-07",
+   "tags": [
+    "multi-stop",
+    "multi-drop"
+   ],
+   "message": "Pick up 6 pallets in Phoenix, drop 3 in Las Vegas and 3 in Salt Lake City",
+   "expected_fields": {
+    "origin": "PHX"
+   },
+   "needs_clarification": true,
+   "note": "Split deliveries are unsupported."
+  },
+  {
+   "id": "stops-08",
+   "tags": [
+    "multi-stop",
+    "multi-drop"
+   ],
+   "message": "Fremont to Austin then on to Houston, 10 pallets",
+   "expected_fields": {
+    "origin": "FRE",
+    "pallets": 10
+   },
+   "needs_clarification": true
+  },
+  {
+   "id": "time-01",
+   "tags": [
+    "relative-time"
+   ],
+   "message": "10 pallets Fremont to Austin, ready tomorrow morning",
+   "expected_fields": {
+    "origin": "FRE",
+    "destination": "AUS",
+    "pallets": 10
+   },
+   "needs_clarification": true
+  },
+  {
+   "id": "time-02",
+   "tags": [
+    "relative-time"
+   ],
+   "message": "ship 12 pallets Dallas to Atlanta by next Friday",
+   "expected_fields": {
+    "origin": "DAL",
+    "destination": "ATL",
+    "pallets": 12
+   },
+   "needs_clarification": true
+  },
+  {
+   "id": "time-03",
+   "tags": [
+    "relative-time"
+   ],
+   "message": "10 pallets Seattle to Portland, pickup in 2 hours",
+   "expected_fields": {
+    "origin": "SEA",
+    "destination": "PDX",
+    "pallets": 10
+   },
+   "needs_clarification": true
+  },
+  {
+   "id": "time-04",
+   "tags": [
+    "relative-time"
+   ],
+   "message": "Deliver 8 pallets Houston to Miami within 3 days",
+   "expected_fields": {
+    "origin": "HOU",
+    "destination": "MIA",
+    "pallets": 8
+   },
+   "needs_clarification": true
+  },
+  {
+   "id": "time-05",
+   "tags": [
+    "relative-time"
+   ],
+   "message": "10 pallets Denver to Chicago, needs to arrive end of week",
+   "expected_fields": {
+    "origin": "DEN",
+    "destination": "CHI",
+    "pallets": 10
+   },
+   "needs_clarification": true
+  },
+  {
+   "id": "time-06",
+   "tags": [
+    "relative-time",
+    "urgency"
+   ],
+   "message": "Ship 10 pallets LA to Phoenix ASAP",
+   "expected_fields": {
+    "origin": "LAX",
+    "destination": "PHX",
+    "pallets": 10,
+    "optimization_goal": "fastest"
+   },
+   "needs_clarification": false,
+   "note": "Urgency maps to an objective, not a deadline."
+  },
+  {
+   "id": "time-07",
+   "tags": [
+    "relative-time",
+    "no-timezone"
+   ],
+   "message": "10 pallets Boston to NYC, ready 2026-12-01T08:00 and due by 5pm the next day",
+   "expected_fields": {
+    "origin": "BOS",
+    "destination": "NYC",
+    "pallets": 10
+   },
+   "needs_clarification": true
+  },
+  {
+   "id": "time-08",
+   "tags": [
+    "relative-time",
+    "mixed"
+   ],
+   "message": "10 pallets Fremont to Austin ready 2026-12-01T08:00:00-08:00, deliver by EOD Dec 3",
+   "expected_fields": {
+    "origin": "FRE",
+    "destination": "AUS",
+    "pallets": 10,
+    "ready_at": "2026-12-01T16:00:00+00:00"
+   },
+   "needs_clarification": true
+  },
+  {
+   "id": "time-09",
+   "tags": [
+    "relative-time"
+   ],
+   "message": "10 pallets Chicago to Atlanta tonight",
+   "expected_fields": {
+    "origin": "CHI",
+    "destination": "ATL",
+    "pallets": 10
+   },
+   "needs_clarification": true
+  },
+  {
+   "id": "time-10",
+   "tags": [
+    "relative-time"
+   ],
+   "message": "10 pallets Fremont to Austin, needs to be there in 48 hours",
+   "expected_fields": {
+    "origin": "FRE",
+    "destination": "AUS",
+    "pallets": 10
+   },
+   "needs_clarification": true
+  },
+  {
+   "id": "mixed-01",
+   "tags": [
+    "informal",
+    "cargo",
+    "money-shorthand"
+   ],
+   "message": "hey can u get 25 pallets of frozen stuff from miami up to charlotte, cheap as possible, budget 6k max",
+   "expected_fields": {
+    "origin": "MIA",
+    "destination": "CLT",
+    "pallets": 25,
+    "required_capabilities": [
+     "refrigerated"
+    ],
+    "optimization_goal": "cheapest",
+    "max_budget_cents": 600000
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "mixed-02",
+   "tags": [
+    "word-order"
+   ],
+   "message": "To Austin from Fremont: 10 pallets",
+   "expected_fields": {
+    "origin": "FRE",
+    "destination": "AUS",
+    "pallets": 10
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "mixed-03",
+   "tags": [
+    "word-order"
+   ],
+   "message": "Need 10 pallets in Dallas, coming from Phoenix",
+   "expected_fields": {
+    "origin": "PHX",
+    "destination": "DAL",
+    "pallets": 10
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "mixed-04",
+   "tags": [
+    "cargo",
+    "implicit"
+   ],
+   "message": "10 pallets of lithium batteries Seattle to Denver",
+   "expected_fields": {
+    "origin": "SEA",
+    "destination": "DEN",
+    "pallets": 10,
+    "required_capabilities": [
+     "hazmat"
+    ]
+   },
+   "needs_clarification": false,
+   "note": "Lithium batteries are dangerous goods."
+  },
+  {
+   "id": "mixed-05",
+   "tags": [
+    "objective"
+   ],
+   "message": "Ship 10 pallets Fremont to Austin, don't care about cost just get it there fast",
+   "expected_fields": {
+    "origin": "FRE",
+    "destination": "AUS",
+    "pallets": 10,
+    "optimization_goal": "fastest"
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "mixed-06",
+   "tags": [
+    "negation",
+    "objective"
+   ],
+   "message": "10 pallets Fremont to Austin, not the cheapest, the fastest",
+   "expected_fields": {
+    "origin": "FRE",
+    "destination": "AUS",
+    "pallets": 10,
+    "optimization_goal": "fastest"
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "mixed-07",
+   "tags": [
+    "negation",
+    "cargo"
+   ],
+   "message": "10 pallets Seattle to Denver, it's not hazardous",
+   "expected_fields": {
+    "origin": "SEA",
+    "destination": "DEN",
+    "pallets": 10
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "mixed-08",
+   "tags": [
+    "missing-quantity"
+   ],
+   "message": "Get me a truck from Houston to San Antonio",
+   "expected_fields": {
+    "origin": "HOU",
+    "destination": "SAT"
+   },
+   "needs_clarification": true
+  },
+  {
+   "id": "turn-01",
+   "tags": [
+    "follow-up"
+   ],
+   "previous_constraints": {
+    "origin": "FRE",
+    "destination": "AUS",
+    "pallets": 15,
+    "max_budget_cents": 400000,
+    "required_capabilities": [
+     "fragile"
+    ]
+   },
+   "message": "Make it faster but keep the budget",
+   "expected_fields": {
+    "optimization_goal": "fastest"
+   },
+   "needs_clarification": false,
+   "note": "Budget must be left untouched (absent from the patch)."
+  },
+  {
+   "id": "turn-02",
+   "tags": [
+    "follow-up",
+    "typo"
+   ],
+   "previous_constraints": {
+    "origin": "FRE",
+    "destination": "AUS",
+    "pallets": 15,
+    "max_budget_cents": 400000,
+    "required_capabilities": [
+     "fragile"
+    ]
+   },
+   "message": "actualy make it 20 palets",
+   "expected_fields": {
+    "pallets": 20
+   },
+   "needs_clarification": false
+  },
+  {
+   "id": "turn-03",
+   "tags": [
+    "follow-up",
+    "relative-time"
+   ],
+   "previous_constraints": {
+    "origin": "FRE",
+    "destination": "AUS",
+    "pallets": 15,
+    "max_budget_cents": 400000,
+    "required_capabilities": [
+     "fragile"
+    ]
+   },
+   "message": "can it get there a day sooner?",
+   "expected_fields": {},
+   "needs_clarification": true,
+   "note": "Earlier-by-an-amount is not a supported operation; ask."
+  },
+  {
+   "id": "turn-04",
+   "tags": [
+    "follow-up",
+    "vague-place"
+   ],
+   "previous_constraints": {
+    "origin": "FRE",
+    "destination": "AUS",
+    "pallets": 15,
+    "max_budget_cents": 400000,
+    "required_capabilities": [
+     "fragile"
+    ]
+   },
+   "message": "Send it to Houston instead",
+   "expected_fields": {
+    "destination": "HOU"
+   },
+   "needs_clarification": false
+  }
+ ]
+}

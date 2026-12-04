@@ -38,8 +38,8 @@
     "expected_status_matches": 100,
     "completed_requests": 50,
     "returned_routes_independently_verified": 110,
-    "workflow_p50_ms": 85.08,
-    "workflow_p95_ms": 137.71
+    "workflow_p50_ms": 84.19,
+    "workflow_p95_ms": 134.75
   },
   "nlp": {
     "manually_specified_paraphrases": 16,
@@ -54,8 +54,8 @@
   },
   "http": {
     "samples": 12,
-    "p50_ms": 156.9,
-    "p95_ms": 191.28,
+    "p50_ms": 141.38,
+    "p95_ms": 179.29,
     "transport": "in-process ASGI TestClient; includes SQL persistence, excludes real network"
   }
 }

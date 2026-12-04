@@ -6,7 +6,7 @@ Extract the ZIP and open your reviewer HTML file in a browser. The pack contains
 
 ## Presentations with introduction slides
 
-Both presentations include an introduction as slide 2, speaker notes and 11 slides in total.
+Both presentations include an introduction as slide 2 and speaker notes. The management deck has 11 slides. The technical deck has 13: slides 11 and 12 (added December 3, 2026) give the final offline results and limitations.
 
 - [Management PowerPoint](https://github.com/chetsp/RouteMind-AI/raw/refs/heads/main/docs/downloads/RouteMind_AI_Management_Presentation.pptx)
 - [Management PDF](https://github.com/chetsp/RouteMind-AI/raw/refs/heads/main/docs/downloads/RouteMind_AI_Management_Presentation.pdf)
@@ -46,7 +46,7 @@ Report prepared November 14, 2026, covering motivation, three directly relevant 
 
 ## Technical document reformatted to the course report requirements
 
-Reorganizes the uploaded technical PDF into Description/Motivation, Related Work (three papers), Project Plan (Datasets, Implementation, Resources, Evaluation), Team Work/Timeline and References. Retains the source architecture figure and core technical details. Team contacts/roles are confirmed; future work, costs and timeline dates remain proposed.
+Section 3.4.2, added December 3, 2026, reports the final offline results (parser, RQ1 paraphrase retrieval, RQ3 evidence gate) and limitations. Reorganizes the uploaded technical PDF into Description/Motivation, Related Work (three papers), Project Plan (Datasets, Implementation, Resources, Evaluation), Team Work/Timeline and References. Retains the source architecture figure and core technical details. Team contacts/roles are confirmed; future work, costs and timeline dates remain proposed.
 
 - [Word report](https://github.com/chetsp/RouteMind-AI/raw/refs/heads/main/docs/downloads/RouteMind_AI_Reformatted_Project_Report.docx)
 - [PDF report](https://github.com/chetsp/RouteMind-AI/raw/refs/heads/main/docs/downloads/RouteMind_AI_Reformatted_Project_Report.pdf)

@@ -137,7 +137,7 @@ Quantitative safeguards. Both parsers receive identical inputs and labels; a fai
 
 Qualitative protocol. Before formal rating, reviewers will discuss a small calibration example excluded from the scored pack, then rate independently without seeing gold labels, aggregate scores or one another’s ratings. No-answer outcomes use N/A for answer-only grounding/completeness fields while decision appropriateness is still rated. Reviewers see retrieved context, so a completeness rating cannot prove that the entire knowledge base contains no omitted policy. Disagreements will be discussed after independent submissions and summarized as case studies.
 
-The existing pack generator supports two reviewers with 10 cases each and five shared cases. Extending assignment and agreement aggregation to the proposed three-member, six-shared-case design is planned work, not an already delivered feature. Thirty ratings over 18 unique outcomes form an exploratory review, not 30 independent examples or a population hallucination estimate. Weighted kappa will be reported only when defined; constant matching ratings may yield perfect raw agreement but undefined kappa.
+The pack generator now supports the three-member design: 10 cases each, 6 shared by everyone and 4 unique per person, with pooled and pairwise agreement (see 3.4.2). Thirty ratings over 18 unique outcomes form an exploratory review, not 30 independent examples or a population hallucination estimate. Weighted kappa will be reported only when defined; constant matching ratings may yield perfect raw agreement but undefined kappa.
 
 Evidence available at this checkpoint. Saved offline quality reports show rules entity F1 and clarification accuracy of 1.00 on 32 test requests, policy response-evidence recall of 0.90, and a test relevance-gate proxy of 0.96 for MiniLM. The MiniLM development gate proxy is 0.88, demonstrating false admissions remain possible. These are synthetic/template results; response-evidence recall is not Recall@5, and the gate proxy is not answer correctness. Automated route tests, browser checks and Ragas API compatibility checks with fake chat exist, but actual live-model/Ragas scores and completed human ratings remain unmeasured. No new experiment is claimed by preparation of this report.
 
@@ -155,6 +155,38 @@ The uploaded document records 107 tests passing on each of SQLite and PostgreSQL
 Reproduction uses pytest, evaluations.run and evaluations.quality.run; paired parsing, optional judging and rating aggregation are documented in evaluations/quality/REVIEW_GUIDE.md. Offline mode never calls hosted models, even when credentials are configured. Live generation and judging require explicit flags and local keys; reports retain dataset/model provenance and missing-score counts. No live Gemini/OpenAI or Ragas score, completed human review, isolated production latency or actual savings is asserted by this report.
 
 Final analysis will report denominators, failures, paired disagreements and representative successes/failures. We will not claim that RAG is the only solution, that a language model must beat rules, that verbatim citations guarantee completeness, or that the prototype has produced real financial savings.
+
+#### 3.4.2 Final offline results and limitations (December 3, 2026)
+
+All runs below are offline: no Gemini, OpenAI or Ragas calls were made, so the live-model parser comparison, live policy answers and Ragas scores are not run. The automated suite has 201 passing tests on SQLite (PostgreSQL was not re-run). The eight evaluation case files were frozen on December 3 with SHA256 hashes in evaluations/FROZEN.sha256, checked by scripts/freeze_cases.py and by a test.
+
+| Final offline run | Before | After |
+| --- | --- | --- |
+| Hard request set (48), fully correct / entity F1 | 42 / 0.98 | 47 / 1.00 |
+| Fresh request set (30), fully correct / entity F1 | 22 / 0.95 | 29 / 0.99 |
+| Test split (32 requests), rules F1 / clarification, Hash and MiniLM | 1.00 / 1.00 | 1.00 / 1.00 |
+| Test split policy recall / gate proxy, Hash | 0.90 / 0.96 | 1.00 / 1.00 |
+| Test split policy recall / gate proxy, MiniLM | 0.90 / 0.96 | 1.00 / 1.00 |
+
+Parser changes. The rules parser now keeps "like 20 pallets" as a count, reads misspelled units (palets, palettes), "Chi-town to NY", "no layovers", money in number words ("fifteen hundred bucks", "two and a half grand", "don't go over 1500"), "yesterday" as urgency, and bare follow-ups such as "nah make it 14". Required stops ("via Dallas", "swing by Denver on the way") keep the origin and destination and ask a question, because the planner chooses transfers itself; split deliveries keep the origin and ask which destination to plan. The fresh set is no longer fully held out: its first run exposed these gap categories. The parser was not changed after the final fresh run. The one remaining fresh miss, "budget is like fifteen hundred bucks", asks a question instead of using the amount. The one hard-set miss is a label question: the label for a split pickup omits the 6-pallet count.
+
+RQ1, paraphrase robustness. The five copies of each carrier profile were merged into one passage for this experiment (18 passages), and 30 exact/paraphrased question pairs were written, with no carrier names in the paraphrases. Hit@1 (MiniLM):
+
+| Retriever | Exact | Paraphrased | Drop |
+| --- | --- | --- | --- |
+| Dense (MiniLM) | 0.87 | 0.40 | 0.47 |
+| BM25 with the cargo-synonym table | 1.00 | 0.27 | 0.73 |
+| BM25 without it (plain) | 1.00 | 0.17 | 0.83 |
+| Hybrid (app default) | 0.97 | 0.43 | 0.53 |
+| Hybrid with plain BM25 | 0.97 | 0.30 | 0.67 |
+
+Paraphrasing cuts every retriever's hit@1 by about half or more. Dense retrieval is the most robust single retriever, and the hybrid is best overall on paraphrases. The synonym table raises paraphrased BM25 hit@1 from 0.17 to 0.27, so BM25 is not a purely lexical baseline in this app. The app itself still indexes five copies per carrier; the merge applies to the RQ1 corpus only.
+
+RQ3, evidence gate. The gate used to drop every word that appears in any carrier name, such as freight, pallet and industrial, which refused an answerable question. It now drops only words that occur nowhere but in names, and its 0.55 semantic threshold compares the question and passage with carrier names removed, so naming a carrier no longer lifts an unrelated question over the threshold. On the development split the MiniLM gate proxy rose from 0.88 to 1.00. On 18 new policy questions (9 answerable, 9 not) the gate scored 0.94 with MiniLM for both versions. The new error is informative: "Does Mesa Value Freight give a discount on freight booked a month ahead?" passes on the shared word "freight". The analysis records which rule decided each question (no content words, term overlap, semantic similarity or below the gate). The RQ3 hypothesis should therefore say that the gate screens relevance by shared content words and name-free similarity; it does not establish that a passage answers the question.
+
+Human review. The pack generator now supports three reviewers with 6 shared and 4 unique cases each (30 ratings over 18 cases) and reports pooled and pairwise weighted kappa. Offline rehearsal packs were generated from the test split. No ratings have been collected yet.
+
+Limitations. All data is synthetic, and the new RQ1 pairs and RQ3 questions were drafted by one author and need teammate review before they count as independent. The RQ1 and RQ3 sets are small (30 pairs, 18 questions), so differences of one or two cases are not meaningful. Required stops and split deliveries are asked about, not planned. Without live runs, answer quality, grounding, cost and latency of the Gemini parser remain unmeasured.
 
 ## 4. Team Work and Timeline Clarification
 

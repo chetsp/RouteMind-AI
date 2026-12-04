@@ -74,8 +74,10 @@ def test_ragas_failed_metrics_are_not_zero_or_perfect(tmp_path,live_report,monke
 def test_review_assignments_are_balanced_overlap_and_blank(tmp_path,report):
     source=tmp_path/'report.json';source.write_text(json.dumps(report))
     output=tmp_path/'review';m=human_review.make(source,output)
-    a,b=m['assignments'].values()
-    assert len(a)==len(b)==10 and len({s['id'] for s in a}&{s['id'] for s in b})==5
+    a,b,c=m['assignments'].values()
+    ids=[{s['id'] for s in x} for x in (a,b,c)]
+    assert len(a)==len(b)==len(c)==10 and len(ids[0]&ids[1]&ids[2])==6
+    assert len(ids[0]|ids[1]|ids[2])==18  # 6 shared + 4 unique each: 30 ratings over 18 cases
     assert m['ratings_status']=='not_performed' and not m['source_live_model']
     for file in output.glob('*-blank.csv'):
         rows=list(csv.DictReader(file.open()))
@@ -115,7 +117,8 @@ def test_completed_reviews_agreement_and_duplicates(tmp_path,report):
     files=list(out.glob('*-blank.csv'))
     for f in files:fill(f,m)
     result=human_review.summarize(out/'manifest.json',files,tmp_path/'summary.json')
-    assert result['status']=='completed' and result['completed_ratings']==20 and result['overlap_completed']==5
+    assert result['status']=='completed' and result['completed_ratings']==30 and result['overlap_completed']==6
+    assert result['pairwise_comparisons']==18 and len(result['ordinal_agreement']['relevance']['pairs'])==3
     assert result['decision_agreement']==1 and result['ordinal_agreement']['relevance']['exact_agreement']==1
     assert result['ordinal_agreement']['relevance']['quadratic_weighted_kappa'] is None
     with pytest.raises(ValueError,match='Duplicate'):human_review.summarize(out/'manifest.json',[files[0],files[0]],tmp_path/'duplicate.json')
@@ -134,3 +137,10 @@ def test_weighted_agreement_uses_disagreement_magnitude():
     assert human_review.kappa([(1,1),(2,3),(4,4),(5,4)])==pytest.approx(.875)
     assert human_review.kappa([(1,5),(5,1)])==pytest.approx(-1)
     assert human_review.kappa([]) is None
+
+
+def test_two_reviewer_packs_still_supported(tmp_path,report):
+    p=tmp_path/'input.json';p.write_text(json.dumps(report))
+    m=human_review.make(p,tmp_path/'review',reviewers=['A','B'],per_reviewer=10,overlap=5)
+    a,b=m['assignments'].values()
+    assert len(a)==len(b)==10 and len({s['id'] for s in a}&{s['id'] for s in b})==5

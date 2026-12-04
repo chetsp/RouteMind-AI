@@ -6,6 +6,7 @@
   "live_model": false,
   "partial_run": false,
   "model": null,
+  "provider": null,
   "construction": "Authored synthetic labels with shared question templates; route-pair NLP groups and carrier policy groups are disjoint across splits. Not independent human or production data.",
   "limitations": [
     "Test labels are visible in the repository; do not tune on the test split.",
@@ -798,6 +799,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7215702533721924,
+            "content_similarity": 0.3603093880286814,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -805,6 +807,7 @@
               "fragile"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.3603093880286814,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -818,6 +821,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.719361424446106,
+            "content_similarity": 0.35786851986850604,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -825,6 +829,7 @@
               "fragile"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.35786851986850604,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -838,6 +843,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.720865786075592,
+            "content_similarity": 0.35830337401788637,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -845,6 +851,7 @@
               "fragile"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.35830337401788637,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -858,6 +865,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7187180519104004,
+            "content_similarity": 0.3523350526665494,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -865,6 +873,7 @@
               "fragile"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.3523350526665494,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -878,6 +887,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.71905517578125,
+            "content_similarity": 0.3538689643816513,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -885,6 +895,7 @@
               "fragile"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.3538689643816513,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -898,6 +909,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.3083125352859497,
+            "content_similarity": 0.4642292313945054,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -905,6 +917,7 @@
               "fragile"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.4642292313945054,
             "carrier_name": "General guidance"
           }
         ],
@@ -943,7 +956,7 @@
             "profile-C01-5",
             "handling-fragile"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -986,6 +999,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.8021119832992554,
+            "content_similarity": 0.6769178869683948,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -996,6 +1010,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6769178869683948,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -1009,6 +1024,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.8032165765762329,
+            "content_similarity": 0.6803373837714046,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1019,6 +1035,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6803373837714046,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -1032,6 +1049,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.8006075024604797,
+            "content_similarity": 0.6795465698742921,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1042,6 +1060,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6795465698742921,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -1055,6 +1074,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.802751898765564,
+            "content_similarity": 0.679348604086699,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1065,6 +1085,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.679348604086699,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -1078,6 +1099,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.8018516302108765,
+            "content_similarity": 0.6775891967858777,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1088,6 +1110,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6775891967858777,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -1101,6 +1124,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.2977827787399292,
+            "content_similarity": 0.32218930190176637,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1108,6 +1132,7 @@
               "secure"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.32218930190176637,
             "carrier_name": "General guidance"
           }
         ],
@@ -1149,7 +1174,7 @@
             "profile-C01-3",
             "handling-secure"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1227,7 +1252,7 @@
             "refund"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1306,7 +1331,7 @@
             "promise"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1386,7 +1411,7 @@
             "speak"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1429,13 +1454,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7864867448806763,
+            "content_similarity": 0.61491095667548,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
-              "dry"
+              "dry",
+              "freight",
+              "general"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.61491095667548,
             "carrier_name": "Mesa Value Freight"
           },
           {
@@ -1449,13 +1478,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7844979763031006,
+            "content_similarity": 0.6120364253034832,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
-              "dry"
+              "dry",
+              "freight",
+              "general"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6120364253034832,
             "carrier_name": "Mesa Value Freight"
           },
           {
@@ -1469,13 +1502,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7821776866912842,
+            "content_similarity": 0.6095091181792276,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
-              "dry"
+              "dry",
+              "freight",
+              "general"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6095091181792276,
             "carrier_name": "Mesa Value Freight"
           },
           {
@@ -1489,13 +1526,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7844736576080322,
+            "content_similarity": 0.6116425040549265,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
-              "dry"
+              "dry",
+              "freight",
+              "general"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6116425040549265,
             "carrier_name": "Mesa Value Freight"
           },
           {
@@ -1509,13 +1550,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7842247486114502,
+            "content_similarity": 0.6143201368835043,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
-              "dry"
+              "dry",
+              "freight",
+              "general"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6143201368835043,
             "carrier_name": "Mesa Value Freight"
           }
         ],
@@ -1548,7 +1593,9 @@
           ],
           "conflicts": [],
           "query_terms": [
-            "dry"
+            "dry",
+            "freight",
+            "general"
           ],
           "freshness_unknown": [
             "profile-C02-1",
@@ -1557,7 +1604,7 @@
             "profile-C02-5",
             "profile-C02-4"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1600,14 +1647,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7790854573249817,
+            "content_similarity": 0.6285515343589988,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "pallet",
               "shipping",
               "standard"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6285515343589988,
             "carrier_name": "Mesa Value Freight"
           },
           {
@@ -1621,14 +1671,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7788477540016174,
+            "content_similarity": 0.6352911558997999,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "pallet",
               "shipping",
               "standard"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6352911558997999,
             "carrier_name": "Mesa Value Freight"
           },
           {
@@ -1642,14 +1695,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7749322056770325,
+            "content_similarity": 0.6271197520301794,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "pallet",
               "shipping",
               "standard"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6271197520301794,
             "carrier_name": "Mesa Value Freight"
           },
           {
@@ -1663,14 +1719,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.778615415096283,
+            "content_similarity": 0.6346666691503242,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "pallet",
               "shipping",
               "standard"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6346666691503242,
             "carrier_name": "Mesa Value Freight"
           },
           {
@@ -1684,14 +1743,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7781960964202881,
+            "content_similarity": 0.6343580875961359,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "pallet",
               "shipping",
               "standard"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6343580875961359,
             "carrier_name": "Mesa Value Freight"
           }
         ],
@@ -1724,6 +1786,7 @@
           ],
           "conflicts": [],
           "query_terms": [
+            "pallet",
             "shipping",
             "standard"
           ],
@@ -1734,7 +1797,7 @@
             "profile-C02-4",
             "profile-C02-5"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1812,7 +1875,7 @@
             "refund"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1833,112 +1896,40 @@
       "gold_source_ids": [],
       "result": {
         "question": "What insurance compensation does Mesa Value Freight promise?",
-        "status": "related_documents",
+        "status": "insufficient_evidence",
         "mode": "retrieval-only",
         "findings": [],
         "unanswered_questions": [],
-        "evidence": [
-          {
-            "source_id": "profile-C02-1",
-            "text": "SYNTHETIC. Mesa Value Freight. Economical general dry freight and standard pallet shipping. Specialized handling is not verified. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
-            "carrier_id": "C02",
-            "document_type": "carrier_profile",
-            "version": 1,
-            "provenance": "synthetic",
-            "retrieval_method": "hybrid",
-            "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
-            "embedding_backend": "minilm",
-            "dense_similarity": 0.5746206045150757,
-            "freshness": "unknown",
-            "effective_from": null,
-            "effective_until": null,
-            "matched_terms": [],
-            "relevance_basis": "semantic_similarity",
-            "carrier_name": "Mesa Value Freight"
-          },
-          {
-            "source_id": "profile-C02-2",
-            "text": "SYNTHETIC. Mesa Value Freight. Economical general dry freight and standard pallet shipping. Specialized handling is not verified. Service note 2: schedules, capacity and eligibility must be verified in the structured network.",
-            "carrier_id": "C02",
-            "document_type": "carrier_profile",
-            "version": 1,
-            "provenance": "synthetic",
-            "retrieval_method": "hybrid",
-            "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
-            "embedding_backend": "minilm",
-            "dense_similarity": 0.5718973875045776,
-            "freshness": "unknown",
-            "effective_from": null,
-            "effective_until": null,
-            "matched_terms": [],
-            "relevance_basis": "semantic_similarity",
-            "carrier_name": "Mesa Value Freight"
-          },
-          {
-            "source_id": "profile-C02-3",
-            "text": "SYNTHETIC. Mesa Value Freight. Economical general dry freight and standard pallet shipping. Specialized handling is not verified. Service note 3: schedules, capacity and eligibility must be verified in the structured network.",
-            "carrier_id": "C02",
-            "document_type": "carrier_profile",
-            "version": 1,
-            "provenance": "synthetic",
-            "retrieval_method": "hybrid",
-            "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
-            "embedding_backend": "minilm",
-            "dense_similarity": 0.5746026635169983,
-            "freshness": "unknown",
-            "effective_from": null,
-            "effective_until": null,
-            "matched_terms": [],
-            "relevance_basis": "semantic_similarity",
-            "carrier_name": "Mesa Value Freight"
-          },
-          {
-            "source_id": "profile-C02-4",
-            "text": "SYNTHETIC. Mesa Value Freight. Economical general dry freight and standard pallet shipping. Specialized handling is not verified. Service note 4: schedules, capacity and eligibility must be verified in the structured network.",
-            "carrier_id": "C02",
-            "document_type": "carrier_profile",
-            "version": 1,
-            "provenance": "synthetic",
-            "retrieval_method": "hybrid",
-            "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
-            "embedding_backend": "minilm",
-            "dense_similarity": 0.5718438029289246,
-            "freshness": "unknown",
-            "effective_from": null,
-            "effective_until": null,
-            "matched_terms": [],
-            "relevance_basis": "semantic_similarity",
-            "carrier_name": "Mesa Value Freight"
-          },
-          {
-            "source_id": "profile-C02-5",
-            "text": "SYNTHETIC. Mesa Value Freight. Economical general dry freight and standard pallet shipping. Specialized handling is not verified. Service note 5: schedules, capacity and eligibility must be verified in the structured network.",
-            "carrier_id": "C02",
-            "document_type": "carrier_profile",
-            "version": 1,
-            "provenance": "synthetic",
-            "retrieval_method": "hybrid",
-            "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
-            "embedding_backend": "minilm",
-            "dense_similarity": 0.571143627166748,
-            "freshness": "unknown",
-            "effective_from": null,
-            "effective_until": null,
-            "matched_terms": [],
-            "relevance_basis": "semantic_similarity",
-            "carrier_name": "Mesa Value Freight"
-          }
-        ],
+        "evidence": [],
         "embedding_backend": "minilm",
         "embedding_model": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
         "warnings": [
-          "Some sources have no effective dates; their freshness is unknown.",
-          "Model-based policy reading is unavailable. Showing related passages only; these are not a confirmed answer. Configure Gemini or OpenAI using the existing model settings."
+          "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
         ],
         "data_type": "synthetic",
         "evidence_assessment": {
-          "status": "sufficient_evidence",
+          "status": "insufficient_evidence",
           "excluded": [
+            {
+              "source_id": "profile-C02-1",
+              "reason": "below_relevance_gate"
+            },
+            {
+              "source_id": "profile-C02-2",
+              "reason": "below_relevance_gate"
+            },
+            {
+              "source_id": "profile-C02-3",
+              "reason": "below_relevance_gate"
+            },
+            {
+              "source_id": "profile-C02-4",
+              "reason": "below_relevance_gate"
+            },
+            {
+              "source_id": "profile-C02-5",
+              "reason": "below_relevance_gate"
+            },
             {
               "source_id": "handling-refrigerated",
               "reason": "below_relevance_gate"
@@ -1962,14 +1953,8 @@
             "insurance",
             "promise"
           ],
-          "freshness_unknown": [
-            "profile-C02-1",
-            "profile-C02-2",
-            "profile-C02-3",
-            "profile-C02-4",
-            "profile-C02-5"
-          ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "freshness_unknown": [],
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1990,76 +1975,32 @@
       "gold_source_ids": [],
       "result": {
         "question": "Which languages do Mesa Value Freight customer representatives speak?",
-        "status": "related_documents",
+        "status": "insufficient_evidence",
         "mode": "retrieval-only",
         "findings": [],
         "unanswered_questions": [],
-        "evidence": [
-          {
-            "source_id": "profile-C02-1",
-            "text": "SYNTHETIC. Mesa Value Freight. Economical general dry freight and standard pallet shipping. Specialized handling is not verified. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
-            "carrier_id": "C02",
-            "document_type": "carrier_profile",
-            "version": 1,
-            "provenance": "synthetic",
-            "retrieval_method": "hybrid",
-            "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
-            "embedding_backend": "minilm",
-            "dense_similarity": 0.5505310297012329,
-            "freshness": "unknown",
-            "effective_from": null,
-            "effective_until": null,
-            "matched_terms": [],
-            "relevance_basis": "semantic_similarity",
-            "carrier_name": "Mesa Value Freight"
-          },
-          {
-            "source_id": "profile-C02-3",
-            "text": "SYNTHETIC. Mesa Value Freight. Economical general dry freight and standard pallet shipping. Specialized handling is not verified. Service note 3: schedules, capacity and eligibility must be verified in the structured network.",
-            "carrier_id": "C02",
-            "document_type": "carrier_profile",
-            "version": 1,
-            "provenance": "synthetic",
-            "retrieval_method": "hybrid",
-            "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
-            "embedding_backend": "minilm",
-            "dense_similarity": 0.5527715682983398,
-            "freshness": "unknown",
-            "effective_from": null,
-            "effective_until": null,
-            "matched_terms": [],
-            "relevance_basis": "semantic_similarity",
-            "carrier_name": "Mesa Value Freight"
-          },
-          {
-            "source_id": "profile-C02-2",
-            "text": "SYNTHETIC. Mesa Value Freight. Economical general dry freight and standard pallet shipping. Specialized handling is not verified. Service note 2: schedules, capacity and eligibility must be verified in the structured network.",
-            "carrier_id": "C02",
-            "document_type": "carrier_profile",
-            "version": 1,
-            "provenance": "synthetic",
-            "retrieval_method": "hybrid",
-            "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
-            "embedding_backend": "minilm",
-            "dense_similarity": 0.5500941276550293,
-            "freshness": "unknown",
-            "effective_from": null,
-            "effective_until": null,
-            "matched_terms": [],
-            "relevance_basis": "semantic_similarity",
-            "carrier_name": "Mesa Value Freight"
-          }
-        ],
+        "evidence": [],
         "embedding_backend": "minilm",
         "embedding_model": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
         "warnings": [
-          "Some sources have no effective dates; their freshness is unknown.",
-          "Model-based policy reading is unavailable. Showing related passages only; these are not a confirmed answer. Configure Gemini or OpenAI using the existing model settings."
+          "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
         ],
         "data_type": "synthetic",
         "evidence_assessment": {
-          "status": "sufficient_evidence",
+          "status": "insufficient_evidence",
           "excluded": [
+            {
+              "source_id": "profile-C02-1",
+              "reason": "below_relevance_gate"
+            },
+            {
+              "source_id": "profile-C02-3",
+              "reason": "below_relevance_gate"
+            },
+            {
+              "source_id": "profile-C02-2",
+              "reason": "below_relevance_gate"
+            },
             {
               "source_id": "profile-C02-4",
               "reason": "below_relevance_gate"
@@ -2092,12 +2033,8 @@
             "representatives",
             "speak"
           ],
-          "freshness_unknown": [
-            "profile-C02-1",
-            "profile-C02-3",
-            "profile-C02-2"
-          ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "freshness_unknown": [],
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2140,6 +2077,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6941051483154297,
+            "content_similarity": 0.45859639426058346,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2148,6 +2086,7 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.45859639426058346,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2161,6 +2100,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6956620216369629,
+            "content_similarity": 0.455226587908384,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2169,6 +2109,7 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.455226587908384,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2182,6 +2123,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6938943862915039,
+            "content_similarity": 0.45592773250157737,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2190,6 +2132,7 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.45592773250157737,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2203,6 +2146,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6942556500434875,
+            "content_similarity": 0.45195714873882425,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2211,6 +2155,7 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.45195714873882425,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2224,6 +2169,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6935268044471741,
+            "content_similarity": 0.45405430676643477,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2232,6 +2178,7 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.45405430676643477,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2245,6 +2192,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.3025662899017334,
+            "content_similarity": 0.2820305337095805,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2252,6 +2200,7 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.2820305337095805,
             "carrier_name": "General guidance"
           }
         ],
@@ -2291,7 +2240,7 @@
             "profile-C03-4",
             "handling-refrigerated"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2334,6 +2283,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.8167354464530945,
+            "content_similarity": 0.7376830875046866,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2342,6 +2292,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.7376830875046866,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2355,6 +2306,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.814243495464325,
+            "content_similarity": 0.7363025116587093,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2363,6 +2315,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.7363025116587093,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2376,6 +2329,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.8146317005157471,
+            "content_similarity": 0.7368623645433019,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2384,6 +2338,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.7368623645433019,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2397,6 +2352,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.8160942792892456,
+            "content_similarity": 0.7365389139966989,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2405,6 +2361,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.7365389139966989,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2418,6 +2375,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.8160208463668823,
+            "content_similarity": 0.7379736353756711,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2426,6 +2384,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.7379736353756711,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2439,6 +2398,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.2845131754875183,
+            "content_similarity": 0.3167742628982693,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2446,6 +2406,7 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.3167742628982693,
             "carrier_name": "General guidance"
           }
         ],
@@ -2485,7 +2446,7 @@
             "profile-C03-4",
             "handling-refrigerated"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2563,7 +2524,7 @@
             "refund"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2642,7 +2603,7 @@
             "promise"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2722,7 +2683,7 @@
             "speak"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2765,6 +2726,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.5828878879547119,
+            "content_similarity": 0.39059422011652956,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2773,6 +2735,7 @@
               "goods"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.39059422011652956,
             "carrier_name": "Atlas Express"
           },
           {
@@ -2786,6 +2749,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.5851796269416809,
+            "content_similarity": 0.38501572815420154,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2794,6 +2758,7 @@
               "goods"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.38501572815420154,
             "carrier_name": "Atlas Express"
           },
           {
@@ -2807,6 +2772,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.5819448828697205,
+            "content_similarity": 0.3844282647942726,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2815,6 +2781,7 @@
               "goods"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.3844282647942726,
             "carrier_name": "Atlas Express"
           },
           {
@@ -2828,6 +2795,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.577928364276886,
+            "content_similarity": 0.3690722262543529,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2836,6 +2804,7 @@
               "goods"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.3690722262543529,
             "carrier_name": "Atlas Express"
           },
           {
@@ -2849,6 +2818,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.5817345976829529,
+            "content_similarity": 0.378432074642985,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2857,6 +2827,7 @@
               "goods"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.378432074642985,
             "carrier_name": "Atlas Express"
           },
           {
@@ -2870,6 +2841,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.4803221821784973,
+            "content_similarity": 0.5475286216761769,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2877,6 +2849,7 @@
               "fragile"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5475286216761769,
             "carrier_name": "General guidance"
           }
         ],
@@ -2916,7 +2889,7 @@
             "profile-C04-5",
             "handling-fragile"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2959,14 +2932,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7626489400863647,
+            "content_similarity": 0.7030692748167966,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "ground",
               "priority",
               "service"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.7030692748167966,
             "carrier_name": "Atlas Express"
           },
           {
@@ -2980,14 +2956,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7535480856895447,
+            "content_similarity": 0.6984680170005276,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "ground",
               "priority",
               "service"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6984680170005276,
             "carrier_name": "Atlas Express"
           },
           {
@@ -3001,14 +2980,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7554596066474915,
+            "content_similarity": 0.6997630603885557,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "ground",
               "priority",
               "service"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6997630603885557,
             "carrier_name": "Atlas Express"
           },
           {
@@ -3022,14 +3004,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7622768878936768,
+            "content_similarity": 0.7017460715413113,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "ground",
               "priority",
               "service"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.7017460715413113,
             "carrier_name": "Atlas Express"
           },
           {
@@ -3043,14 +3028,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7607841491699219,
+            "content_similarity": 0.705236832760704,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "ground",
               "priority",
               "service"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.705236832760704,
             "carrier_name": "Atlas Express"
           }
         ],
@@ -3083,6 +3071,7 @@
           ],
           "conflicts": [],
           "query_terms": [
+            "ground",
             "priority",
             "service"
           ],
@@ -3093,7 +3082,7 @@
             "profile-C04-5",
             "profile-C04-4"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3171,7 +3160,7 @@
             "refund"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3250,7 +3239,7 @@
             "promise"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3330,7 +3319,7 @@
             "speak"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3373,6 +3362,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6817749738693237,
+            "content_similarity": 0.5786956187446788,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -3381,6 +3371,7 @@
               "material"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5786956187446788,
             "carrier_name": "Copper Industrial"
           },
           {
@@ -3394,6 +3385,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6797399520874023,
+            "content_similarity": 0.5695442503099543,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -3402,6 +3394,7 @@
               "material"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5695442503099543,
             "carrier_name": "Copper Industrial"
           },
           {
@@ -3415,6 +3408,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6786771416664124,
+            "content_similarity": 0.5590536363577577,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -3423,6 +3417,7 @@
               "material"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5590536363577577,
             "carrier_name": "Copper Industrial"
           },
           {
@@ -3436,6 +3431,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.676775336265564,
+            "content_similarity": 0.564300803810219,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -3444,6 +3440,7 @@
               "material"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.564300803810219,
             "carrier_name": "Copper Industrial"
           },
           {
@@ -3457,6 +3454,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6736412048339844,
+            "content_similarity": 0.5634110106716452,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -3465,6 +3463,7 @@
               "material"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5634110106716452,
             "carrier_name": "Copper Industrial"
           },
           {
@@ -3478,6 +3477,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.13446462154388428,
+            "content_similarity": 0.2071154160566116,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -3485,6 +3485,7 @@
               "hazmat"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.2071154160566116,
             "carrier_name": "General guidance"
           }
         ],
@@ -3524,7 +3525,7 @@
             "profile-C05-5",
             "handling-hazmat"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3551,40 +3552,142 @@
       ],
       "result": {
         "question": "What does Copper Industrial say about regulated industrial freight?",
-        "status": "insufficient_evidence",
+        "status": "related_documents",
         "mode": "retrieval-only",
         "findings": [],
         "unanswered_questions": [],
-        "evidence": [],
+        "evidence": [
+          {
+            "source_id": "profile-C05-3",
+            "text": "SYNTHETIC. Copper Industrial. Documented hazardous material handling for regulated industrial freight. Service note 3: schedules, capacity and eligibility must be verified in the structured network.",
+            "carrier_id": "C05",
+            "document_type": "carrier_profile",
+            "version": 1,
+            "provenance": "synthetic",
+            "retrieval_method": "hybrid",
+            "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
+            "embedding_backend": "minilm",
+            "dense_similarity": 0.6582877039909363,
+            "content_similarity": 0.6172058671654775,
+            "freshness": "unknown",
+            "effective_from": null,
+            "effective_until": null,
+            "matched_terms": [
+              "freight",
+              "industrial",
+              "regulated"
+            ],
+            "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6172058671654775,
+            "carrier_name": "Copper Industrial"
+          },
+          {
+            "source_id": "profile-C05-2",
+            "text": "SYNTHETIC. Copper Industrial. Documented hazardous material handling for regulated industrial freight. Service note 2: schedules, capacity and eligibility must be verified in the structured network.",
+            "carrier_id": "C05",
+            "document_type": "carrier_profile",
+            "version": 1,
+            "provenance": "synthetic",
+            "retrieval_method": "hybrid",
+            "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
+            "embedding_backend": "minilm",
+            "dense_similarity": 0.6533368825912476,
+            "content_similarity": 0.6261446498307905,
+            "freshness": "unknown",
+            "effective_from": null,
+            "effective_until": null,
+            "matched_terms": [
+              "freight",
+              "industrial",
+              "regulated"
+            ],
+            "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6261446498307905,
+            "carrier_name": "Copper Industrial"
+          },
+          {
+            "source_id": "profile-C05-1",
+            "text": "SYNTHETIC. Copper Industrial. Documented hazardous material handling for regulated industrial freight. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+            "carrier_id": "C05",
+            "document_type": "carrier_profile",
+            "version": 1,
+            "provenance": "synthetic",
+            "retrieval_method": "hybrid",
+            "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
+            "embedding_backend": "minilm",
+            "dense_similarity": 0.6505469679832458,
+            "content_similarity": 0.6189329875072045,
+            "freshness": "unknown",
+            "effective_from": null,
+            "effective_until": null,
+            "matched_terms": [
+              "freight",
+              "industrial",
+              "regulated"
+            ],
+            "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6189329875072045,
+            "carrier_name": "Copper Industrial"
+          },
+          {
+            "source_id": "profile-C05-4",
+            "text": "SYNTHETIC. Copper Industrial. Documented hazardous material handling for regulated industrial freight. Service note 4: schedules, capacity and eligibility must be verified in the structured network.",
+            "carrier_id": "C05",
+            "document_type": "carrier_profile",
+            "version": 1,
+            "provenance": "synthetic",
+            "retrieval_method": "hybrid",
+            "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
+            "embedding_backend": "minilm",
+            "dense_similarity": 0.6558085680007935,
+            "content_similarity": 0.6229209391241033,
+            "freshness": "unknown",
+            "effective_from": null,
+            "effective_until": null,
+            "matched_terms": [
+              "freight",
+              "industrial",
+              "regulated"
+            ],
+            "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6229209391241033,
+            "carrier_name": "Copper Industrial"
+          },
+          {
+            "source_id": "profile-C05-5",
+            "text": "SYNTHETIC. Copper Industrial. Documented hazardous material handling for regulated industrial freight. Service note 5: schedules, capacity and eligibility must be verified in the structured network.",
+            "carrier_id": "C05",
+            "document_type": "carrier_profile",
+            "version": 1,
+            "provenance": "synthetic",
+            "retrieval_method": "hybrid",
+            "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
+            "embedding_backend": "minilm",
+            "dense_similarity": 0.6526564359664917,
+            "content_similarity": 0.618073179457736,
+            "freshness": "unknown",
+            "effective_from": null,
+            "effective_until": null,
+            "matched_terms": [
+              "freight",
+              "industrial",
+              "regulated"
+            ],
+            "relevance_basis": "term_overlap",
+            "gate_similarity": 0.618073179457736,
+            "carrier_name": "Copper Industrial"
+          }
+        ],
         "embedding_backend": "minilm",
         "embedding_model": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
         "warnings": [
-          "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
+          "Some sources have no effective dates; their freshness is unknown.",
+          "Model-based policy reading is unavailable. Showing related passages only; these are not a confirmed answer. Configure Gemini or OpenAI using the existing model settings."
         ],
         "data_type": "synthetic",
         "evidence_assessment": {
-          "status": "insufficient_evidence",
+          "status": "sufficient_evidence",
           "excluded": [
-            {
-              "source_id": "profile-C05-3",
-              "reason": "below_relevance_gate"
-            },
-            {
-              "source_id": "profile-C05-2",
-              "reason": "below_relevance_gate"
-            },
-            {
-              "source_id": "profile-C05-1",
-              "reason": "below_relevance_gate"
-            },
-            {
-              "source_id": "profile-C05-4",
-              "reason": "below_relevance_gate"
-            },
-            {
-              "source_id": "profile-C05-5",
-              "reason": "below_relevance_gate"
-            },
             {
               "source_id": "handling-refrigerated",
               "reason": "below_relevance_gate"
@@ -3603,9 +3706,19 @@
             }
           ],
           "conflicts": [],
-          "query_terms": [],
-          "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "query_terms": [
+            "freight",
+            "industrial",
+            "regulated"
+          ],
+          "freshness_unknown": [
+            "profile-C05-3",
+            "profile-C05-2",
+            "profile-C05-1",
+            "profile-C05-4",
+            "profile-C05-5"
+          ],
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3683,7 +3796,7 @@
             "refund"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3762,7 +3875,7 @@
             "promise"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3842,7 +3955,7 @@
             "speak"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3864,14 +3977,6 @@
     "fp": 0,
     "fn": 0,
     "per_field": {
-      "max_budget_cents": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "tp": 24,
-        "fp": 0,
-        "fn": 0
-      },
       "required_capabilities": {
         "precision": 1.0,
         "recall": 1.0,
@@ -3885,14 +3990,6 @@
         "recall": 1.0,
         "f1": 1.0,
         "tp": 32,
-        "fp": 0,
-        "fn": 0
-      },
-      "pallets": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "tp": 24,
         "fp": 0,
         "fn": 0
       },
@@ -3911,6 +4008,22 @@
         "tp": 32,
         "fp": 0,
         "fn": 0
+      },
+      "pallets": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 24,
+        "fp": 0,
+        "fn": 0
+      },
+      "max_budget_cents": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 24,
+        "fp": 0,
+        "fn": 0
       }
     },
     "cases": 32,
@@ -3920,8 +4033,8 @@
   },
   "policies": {
     "cases": 25,
-    "answerable_retrieval_recall": 0.9,
-    "relevance_gate_accuracy_proxy": 0.88,
+    "answerable_retrieval_recall": 1.0,
+    "relevance_gate_accuracy_proxy": 1.0,
     "citation_precision": null,
     "unsupported_source_selections": null,
     "unanswerable_abstention_accuracy": null,

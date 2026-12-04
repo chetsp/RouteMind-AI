@@ -37,3 +37,26 @@ def test_offline_evaluation_cannot_spend_on_a_configured_model(tmp_path,monkeypa
 def test_live_evaluation_requires_own_key(monkeypatch):
     monkeypatch.delenv('ROUTEMIND_MODEL',raising=False)
     with pytest.raises(RuntimeError,match='configured'): run(live=True,limit=1)
+
+
+def test_rq1_paraphrase_runner_offline():
+    from evaluations.rq1.run import run as rq1, merged_corpus
+    assert len(merged_corpus())==18 and len({d['text'] for d in merged_corpus()})==18
+    report=rq1('hash')
+    assert report['pairs']==30 and set(report['results'])=={'dense','bm25','bm25-plain','hybrid','hybrid-plain'}
+    pairs=json.loads(Path('evaluations/rq1/pairs.json').read_text())['pairs']
+    names=['cobalt','mesa','glacier','atlas','copper','prairie','summit','harbor','orion','juniper']
+    assert not any(n in p['paraphrase'].lower() for p in pairs for n in names)
+
+
+def test_rq3_gate_analysis_offline():
+    from evaluations.rq3.run import run as rq3
+    report=rq3('hash')
+    assert report['cases']==18 and set(report['gates'])=={'v1','v2'}
+    assert all(s['rule'] in {'no_content_terms','term_overlap','semantic_similarity','below_gate'} for s in report['samples'])
+
+
+def test_case_files_match_the_freeze():
+    import subprocess, sys
+    result=subprocess.run([sys.executable,'scripts/freeze_cases.py'],capture_output=True,text=True)
+    assert result.returncode==0, result.stdout

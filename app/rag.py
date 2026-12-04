@@ -6,16 +6,13 @@ import re
 from collections import Counter
 from pathlib import Path
 import chromadb
+from app.cargo import canonicalize
 from app.database import documents, document_reviews
 
 
 def tokens(text):
-    text = text.lower()
-    for pattern, replacement in [(r"delicate|breakable|electronics", "fragile"),
-        (r"chilled|cold.chain|temperature.controlled", "refrigerated"),
-        (r"high.value|sealed|theft", "secure"), (r"hazardous|dangerous.goods", "hazmat")]:
-        text = re.sub(pattern, replacement, text)
-    return re.findall(r"[a-z0-9]+", text)
+    # Cargo phrases map to capability names via the shared vocabulary in app/cargo.py.
+    return re.findall(r"[a-z0-9]+", canonicalize(text.lower()))
 
 
 def hash_vector(text):
@@ -64,7 +61,7 @@ class Retriever:
                 self.warning = 'Learned MiniLM embeddings could not load. Offline hash vectors are active; semantic retrieval is unavailable. Select minilm for strict startup or check model-download access.'
         self.backend = 'sentence-transformers' if self.encoder else 'minilm' if self.onnx else 'hash'
         self.model_version = (f"{model}@{revision}" if self.encoder else
-            "chroma-onnx-all-MiniLM-L6-v2-" + self.onnx._MODEL_SHA256[:12] if self.onnx else "normalized-feature-hash-v1-384")
+            "chroma-onnx-all-MiniLM-L6-v2-" + self.onnx._MODEL_SHA256[:12] if self.onnx else "normalized-feature-hash-v2-384")
         path = Path(os.getenv("DATA_DIR", ".data")) / "chroma"
         client = chromadb.PersistentClient(path=str(path), settings=chromadb.Settings(anonymized_telemetry=False))
         name = "evidence-" + hashlib.sha256(self.model_version.encode()).hexdigest()[:12]
@@ -136,7 +133,14 @@ class Retriever:
     def assess(self, query, candidates):
         from app.evidence import assess_evidence
         _, carriers, _ = self.db.network()
+        from app.evidence import strip_names, passage_vocabulary
         reviews = {r['source_id']: r for r in self.db.all(document_reviews)}
-        return assess_evidence(query, candidates, reviews=reviews,
-            carrier_names=[c['name'] for c in carriers.values()],
+        names = [c['name'] for c in carriers.values()]
+        if self.backend != 'hash' and candidates:
+            # Similarity without carrier names on either side (see app/evidence.py).
+            vectors = self.embed([strip_names(query, names)] + [strip_names(c['text'], names) for c in candidates])
+            candidates = [{**c, 'content_similarity': sum(a*b for a, b in zip(vectors[0], v))}
+                          for c, v in zip(candidates, vectors[1:])]
+        return assess_evidence(query, candidates, reviews=reviews, carrier_names=names,
+            vocabulary=passage_vocabulary([d['text'] for d in self.docs], names),
             capabilities={i: set(c['capabilities']) for i,c in carriers.items()})

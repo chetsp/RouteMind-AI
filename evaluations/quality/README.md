@@ -57,4 +57,81 @@ Adversarial coverage for expired/future/superseded documents, reviewed-claim con
 
 ## Ragas, paired parser comparison and reviewer study
 
-See [the evaluation workflow](REVIEW_GUIDE.md) for optional Ragas faithfulness/context-precision/answer-relevance judging, a paired rules-versus-LLM parser comparison, and two independent 10-case review packs with 5 shared cases. Ragas uses a separate pinned environment. Paid calls require explicit flags; actual human ratings are never generated automatically. These tools do not change the earlier offline scores or establish completed live/human evaluation.
+See [the evaluation workflow](REVIEW_GUIDE.md) for optional Ragas faithfulness/context-precision/answer-relevance judging, a paired rules-versus-LLM parser comparison, and three independent 10-case review packs with 6 shared and 4 unique cases each (30 ratings over 18 cases). Offline rehearsal packs from the test split are in `evaluations/review-packs/offline-test/`. Ragas uses a separate pinned environment. Paid calls require explicit flags; actual human ratings are never generated automatically. These tools do not change the earlier offline scores or establish completed live/human evaluation.
+
+## Held-out hard cases
+
+`hard_cases.json` holds 48 hand-written requests that do not reuse the `cases.json` templates: typos, vague or non-hub places, stop limits and unsupported multi-stop requests, relative or timezone-less times, reversed word order, negation and conversational follow-ups. Each case has tags, and the report breaks results down by tag. Keep it held out: do not tune the parser against individual cases. The labels are one author's judgment and need teammate review before being treated as independent.
+
+```bash
+python -m evaluations.quality.hard_cases --output evaluations/quality/results-hard-rules-offline.json
+python -m evaluations.quality.hard_cases --live-model --output /tmp/hard-live.json   # may incur charges
+```
+
+Baseline for the offline rules parser (hard-v1): entity F1 0.86 (precision 0.96, recall 0.78), clarification accuracy 0.67, 20 of 48 cases fully correct.
+
+| Report | Entity F1 (P / R) | Clarification | Fully correct |
+|---|---:|---:|---:|
+| `results-hard-rules-offline.json` (baseline) | 0.86 (0.96 / 0.78) | 0.67 | 20 / 48 |
+| `results-hard-rules-offline-after-fixes.json` | 0.96 (0.99 / 0.93) | 0.94 | 39 / 48 |
+| `results-hard-rules-offline-after-places.json` (place nicknames and regions, `app/places.py`) | 0.97 (0.99 / 0.95) | 0.96 | 40 / 48 |
+| `results-hard-rules-offline-after-informal.json` (casual phrasing, `app/informal.py`) | 0.98 (0.99 / 0.96) | 0.96 | 42 / 48 |
+| `results-hard-rules-offline-after-open-items.json` (Dec 3: units, NY, layovers, number-word money, waypoints, split drops, bare follow-ups) | 1.00 (0.99 / 1.00) | 1.00 | 47 / 48 |
+
+The place work targeted the vague-place category as a whole (now 11 of 11) rather than individual cases, but these scores are no longer fully held out. The informal-phrasing work (chat shorthand, slang for urgency and cost, postfix budgets such as "3k tops", and questions for fuzzy amounts such as "about 10 pallets" or "a truckload") was built from its own probe list in `tests/test_informal.py`, not from hard-set cases, and fixed two hard-set cases as a side effect. Fresh, teammate-written queries are needed for an independent number.
+
+## Fresh held-out set (fresh-v1)
+
+`fresh_cases.json` holds 30 new requests written on 2026-12-03, after the hard-set fixes, without reading parser code and without running the parser while writing them. It uses the same format and label conventions as `hard_cases.json` (relative times, vague regions, non-hub cities and forced waypoints should ask; urgency maps to `fastest`; follow-ups are scored as patches). It puts extra weight on casual phrasing (16 cases tagged `informal`), number words, nicknames and slang follow-ups. None of its messages repeat a hard-set message.
+
+```bash
+python -m evaluations.quality.hard_cases --cases fresh_cases.json --output evaluations/quality/results-fresh-rules-offline.json
+python -m evaluations.quality.hard_cases --cases fresh_cases.json --live-model --output /tmp/fresh-live.json   # may incur charges
+```
+
+Baseline for the offline rules parser (fresh-v1, one run, no parser changes): entity F1 0.93 (precision 1.00, recall 0.88), clarification accuracy 0.87, 19 of 30 cases fully correct. The report is `results-fresh-rules-offline.json`. For comparison, the same parser scores 40 of 48 on the hard set it was tuned against.
+
+**Before quoting these numbers, a teammate should review the labels.** They are one author's judgment. Debatable calls are marked with a `note`, for example treating "yesterday lol" as urgency (`fastest`), reading "NY" as the New York hub, and asking about "somewhere in Florida" even though Miami is the only Florida hub. Change a label if the reviewer disagrees, bump `version`, and rerun.
+
+To keep this set held out: do not fix the parser case by case against it, run it only to measure, and when it has been used to guide changes, write a new set (fresh-v2) the same way.
+
+| Report (fresh-v1) | Entity F1 (P / R) | Clarification | Fully correct |
+|---|---:|---:|---:|
+| `results-fresh-rules-offline.json` (baseline) | 0.93 (1.00 / 0.88) | 0.87 | 19 / 30 |
+| `results-fresh-rules-offline-after-informal.json` (informal-phrasing parser changes) | 0.95 (1.00 / 0.90) | 0.87 | 22 / 30 |
+
+The informal-phrasing changes were made without seeing this set. They fixed 4 cases (informal-01, informal-04, informal-08, turn-03) and broke 1 that had passed (informal-03, "like 20 pallets" now loses the count). The hard set moved from 40 to 42 of 48 with the same changes.
+
+## Final offline run (December 3, 2026)
+
+The case files are frozen: `evaluations/FROZEN.sha256` holds their SHA256 hashes, and `python scripts/freeze_cases.py` (also run by the test suite) fails if any file changes. Re-record with `--update` only after an agreed label change.
+
+Fresh set (`fresh_cases.json`, 30 requests): 22 / 30 fully correct before the December 3 fixes, 29 / 30 after (`results-fresh-rules-offline-final.json`; entity F1 0.99, clarification 0.97). The fixes were written from their own probe list in `tests/test_informal.py`, not from fresh-set cases, and the parser was not changed after this run. But the gap categories came from the fresh set's first run, so it is no longer fully held out. The remaining miss ("budget is like fifteen hundred bucks") asks instead of using the amount. The remaining hard-set miss (`stops-07`) is a label question: its label leaves out the 6-pallet pickup count.
+
+Test split, run once after the code freeze: rules entity F1 and clarification 1.00 for both backends; answerable policy recall 1.00 and relevance-gate proxy 1.00 for both (previously 0.90 and 0.96). The gate change is described below.
+
+### RQ1: paraphrase robustness
+
+```bash
+python -m evaluations.rq1.run --backend minilm --output evaluations/rq1/results-minilm.json
+```
+
+`evaluations/rq1/pairs.json` has 30 exact/paraphrased question pairs. The runner merges the five copies of each carrier profile into one passage (18 passages), so hit@1 is meaningful, and adds a plain BM25 without the cargo-synonym table. Paraphrases never name a carrier. Hit@1, MiniLM:
+
+| Retriever | Exact | Paraphrased | Drop |
+|---|---:|---:|---:|
+| Dense | 0.87 | 0.40 | 0.47 |
+| BM25 (synonym table) | 1.00 | 0.27 | 0.73 |
+| BM25 plain | 1.00 | 0.17 | 0.83 |
+| Hybrid (app default) | 0.97 | 0.43 | 0.53 |
+| Hybrid with plain BM25 | 0.97 | 0.30 | 0.67 |
+
+### RQ3: evidence gate analysis
+
+```bash
+python -m evaluations.rq3.run --backend minilm --output evaluations/rq3/results-minilm.json
+```
+
+The gate (`app/evidence.py`, now `term-overlap-or-name-free-learned-cosine-0.55-v2`) used to drop every word found in any carrier name (freight, pallet, industrial), which refused answerable questions. It now drops only words that occur nowhere but in names, and compares the 0.55 threshold with similarity computed after removing carrier names from both the question and the passage. `evaluations/rq3/questions.json` holds 18 new policy questions (9 answerable). The runner scores the old (v1) and current (v2) gates and records which rule decided each question. MiniLM: 0.94 for both; the v2 error is rq3-17, an unanswerable question that shares the word "freight". Hash: v1 1.00, v2 0.94. On the cases.json development split the MiniLM gate proxy rose from 0.88 to 1.00.
+
+Live Gemini/OpenAI parsing, live policy answers and Ragas scores were not run.

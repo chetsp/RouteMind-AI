@@ -1,0 +1,266 @@
+{
+ "version": "rq1-pairs-v1",
+ "construction": "30 exact/paraphrased question pairs over the merged corpus (one passage per carrier, plus 4 handling and 4 planning-case passages). Exact questions reuse the passage wording; paraphrases use different words and never name a carrier. Gold sets list every passage that answers the question. Drafted by one author: teammates should review the labels before freezing.",
+ "pairs": [
+  {
+   "id": "C01-handoffs",
+   "exact": "Which carrier uses sealed trailers and controlled handoffs for fragile electronics?",
+   "paraphrase": "Who keeps breakable gadgets locked up and signs them over carefully between drivers?",
+   "gold_source_ids": [
+    "profile-C01"
+   ]
+  },
+  {
+   "id": "C01-teams",
+   "exact": "Which carrier has trained teams that protect delicate cargo and high-value freight?",
+   "paraphrase": "Which company has staff schooled in looking after valuable, easily damaged shipments?",
+   "gold_source_ids": [
+    "profile-C01"
+   ]
+  },
+  {
+   "id": "C02-economical",
+   "exact": "Which carrier offers economical general dry freight?",
+   "paraphrase": "Who is the budget option for ordinary non-perishable loads?",
+   "gold_source_ids": [
+    "profile-C02"
+   ]
+  },
+  {
+   "id": "C02-unverified",
+   "exact": "Which carrier does standard pallet shipping with specialized handling not verified?",
+   "paraphrase": "Which low-cost shipper hasn't been confirmed for any special care?",
+   "gold_source_ids": [
+    "profile-C02"
+   ]
+  },
+  {
+   "id": "C03-food",
+   "exact": "Which carrier has temperature-controlled refrigerated trailers for chilled food?",
+   "paraphrase": "Who can keep groceries cold while they're on the road?",
+   "gold_source_ids": [
+    "profile-C03"
+   ]
+  },
+  {
+   "id": "C03-coldchain",
+   "exact": "Which carrier handles cold-chain cargo?",
+   "paraphrase": "Who moves frozen goods that must stay icy the whole trip?",
+   "gold_source_ids": [
+    "profile-C03",
+    "profile-C07"
+   ]
+  },
+  {
+   "id": "C04-priority",
+   "exact": "Which carrier offers priority ground service?",
+   "paraphrase": "Who provides expedited trucking ahead of the normal queue?",
+   "gold_source_ids": [
+    "profile-C04"
+   ]
+  },
+  {
+   "id": "C04-securefragile",
+   "exact": "Which carrier offers secure trailers and careful fragile-goods handling as a priority service?",
+   "paraphrase": "Which premium rush hauler locks its vans and is gentle with breakables?",
+   "gold_source_ids": [
+    "profile-C04"
+   ]
+  },
+  {
+   "id": "C05-documented",
+   "exact": "Which carrier has documented hazardous material handling?",
+   "paraphrase": "Who has the paperwork in place to carry dangerous chemicals?",
+   "gold_source_ids": [
+    "profile-C05",
+    "profile-C09"
+   ]
+  },
+  {
+   "id": "C05-industrial",
+   "exact": "Which carrier serves regulated industrial freight?",
+   "paraphrase": "Who hauls factory shipments that fall under government rules?",
+   "gold_source_ids": [
+    "profile-C05",
+    "profile-C09"
+   ]
+  },
+  {
+   "id": "C06-palletized",
+   "exact": "Which carrier offers standard palletized dry goods service?",
+   "paraphrase": "Who ships everyday boxed goods on skids?",
+   "gold_source_ids": [
+    "profile-C06",
+    "profile-C02"
+   ]
+  },
+  {
+   "id": "C06-departures",
+   "exact": "Which carrier has scheduled regional departures?",
+   "paraphrase": "Who runs trucks on a fixed timetable within the area?",
+   "gold_source_ids": [
+    "profile-C06"
+   ]
+  },
+  {
+   "id": "C07-protected",
+   "exact": "Which carrier handles protected fragile and high-value loads with temperature-controlled equipment?",
+   "paraphrase": "Who can move costly breakables that also need to stay chilled?",
+   "gold_source_ids": [
+    "profile-C07"
+   ]
+  },
+  {
+   "id": "C08-hubs",
+   "exact": "Which carrier moves general freight across regional hubs?",
+   "paraphrase": "Who carries ordinary shipments between the local terminals?",
+   "gold_source_ids": [
+    "profile-C08"
+   ]
+  },
+  {
+   "id": "C08-nospecialist",
+   "exact": "Which carrier has no specialist equipment verified?",
+   "paraphrase": "Which hauler lacks any confirmed special gear?",
+   "gold_source_ids": [
+    "profile-C08",
+    "profile-C02"
+   ]
+  },
+  {
+   "id": "C09-eligibility",
+   "exact": "Which carrier has explicit hazardous-material eligibility for secure regulated freight?",
+   "paraphrase": "Who is cleared for dangerous goods and also keeps loads locked up?",
+   "gold_source_ids": [
+    "profile-C09"
+   ]
+  },
+  {
+   "id": "C10-padded",
+   "exact": "Which carrier does careful loading and padded handling?",
+   "paraphrase": "Who wraps and cushions items when putting them on the truck?",
+   "gold_source_ids": [
+    "profile-C10"
+   ]
+  },
+  {
+   "id": "C10-delicate",
+   "exact": "Which carrier handles delicate fragile goods?",
+   "paraphrase": "Who is good with things that break easily?",
+   "gold_source_ids": [
+    "profile-C10",
+    "profile-C01",
+    "profile-C04",
+    "profile-C07"
+   ]
+  },
+  {
+   "id": "handling-fragile",
+   "exact": "Does fragile cargo require an explicit fragile capability flag?",
+   "paraphrase": "Do breakables need a carrier that is specifically marked as able to take them?",
+   "gold_source_ids": [
+    "handling-fragile"
+   ]
+  },
+  {
+   "id": "handling-secure",
+   "exact": "Does secure cargo require an explicit secure capability flag?",
+   "paraphrase": "Must high-theft loads only go with carriers officially tagged for protection?",
+   "gold_source_ids": [
+    "handling-secure"
+   ]
+  },
+  {
+   "id": "handling-refrigerated",
+   "exact": "Does refrigerated cargo require an explicit refrigerated capability flag?",
+   "paraphrase": "Does a carrier's cold-storage ability have to be formally recorded before we rely on it?",
+   "gold_source_ids": [
+    "handling-refrigerated"
+   ]
+  },
+  {
+   "id": "handling-hazmat",
+   "exact": "Does hazmat cargo require an explicit hazmat capability flag?",
+   "paraphrase": "Do dangerous chemicals need a carrier that is officially approved for them?",
+   "gold_source_ids": [
+    "handling-hazmat"
+   ]
+  },
+  {
+   "id": "handling-buffer",
+   "exact": "Does each transfer require the hub buffer?",
+   "paraphrase": "Is there a mandatory waiting time when freight changes trucks at a terminal?",
+   "gold_source_ids": [
+    "handling-fragile",
+    "handling-secure",
+    "handling-refrigerated",
+    "handling-hazmat"
+   ]
+  },
+  {
+   "id": "handling-similarity",
+   "exact": "Does descriptive similarity establish eligibility?",
+   "paraphrase": "If a company's blurb sounds like a match, does that mean it's allowed to take the load?",
+   "gold_source_ids": [
+    "handling-fragile",
+    "handling-secure",
+    "handling-refrigerated",
+    "handling-hazmat"
+   ]
+  },
+  {
+   "id": "case-fragile",
+   "exact": "Was fragile cargo routed only on verified fragile carriers?",
+   "paraphrase": "In past jobs, did breakable goods only travel with carriers confirmed for them?",
+   "gold_source_ids": [
+    "case-001"
+   ]
+  },
+  {
+   "id": "case-secure",
+   "exact": "Was secure cargo routed only on verified secure carriers?",
+   "paraphrase": "Before, did valuables only ride with haulers proven to guard them?",
+   "gold_source_ids": [
+    "case-002"
+   ]
+  },
+  {
+   "id": "case-refrigerated",
+   "exact": "Was refrigerated cargo routed only on verified refrigerated carriers?",
+   "paraphrase": "Historically, did chilled shipments only go with confirmed cold-chain haulers?",
+   "gold_source_ids": [
+    "case-003"
+   ]
+  },
+  {
+   "id": "case-hazmat",
+   "exact": "Was hazmat cargo routed only on verified hazmat carriers?",
+   "paraphrase": "Previously, were dangerous goods only given to carriers cleared for them?",
+   "gold_source_ids": [
+    "case-004"
+   ]
+  },
+  {
+   "id": "case-objective",
+   "exact": "Should transfers be minimized only after the requested primary objective?",
+   "paraphrase": "Is cutting down on handoffs a lower priority than the main goal the customer picked?",
+   "gold_source_ids": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ]
+  },
+  {
+   "id": "case-capacity",
+   "exact": "Should planners compare capacity and deadlines?",
+   "paraphrase": "Do planners weigh how much room is left against the due dates?",
+   "gold_source_ids": [
+    "case-001",
+    "case-002",
+    "case-003",
+    "case-004"
+   ]
+  }
+ ]
+}

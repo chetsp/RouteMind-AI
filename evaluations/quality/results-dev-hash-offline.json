@@ -6,6 +6,7 @@
   "live_model": false,
   "partial_run": false,
   "model": null,
+  "provider": null,
   "construction": "Authored synthetic labels with shared question templates; route-pair NLP groups and carrier policy groups are disjoint across splits. Not independent human or production data.",
   "limitations": [
     "Test labels are visible in the repository; do not tune on the test split.",
@@ -795,7 +796,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.3939530849456787,
             "freshness": "unknown",
@@ -805,6 +806,7 @@
               "fragile"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.3939530849456787,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -815,7 +817,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.3882194757461548,
             "freshness": "unknown",
@@ -825,6 +827,7 @@
               "fragile"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.3882194757461548,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -835,7 +838,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.38272881507873535,
             "freshness": "unknown",
@@ -845,6 +848,7 @@
               "fragile"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.38272881507873535,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -855,7 +859,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.3882194757461548,
             "freshness": "unknown",
@@ -865,6 +869,7 @@
               "fragile"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.3882194757461548,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -875,7 +880,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.38272881507873535,
             "freshness": "unknown",
@@ -885,6 +890,7 @@
               "fragile"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.38272881507873535,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -895,7 +901,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.22231066226959229,
             "freshness": "unknown",
@@ -905,11 +911,12 @@
               "fragile"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.22231066226959229,
             "carrier_name": "General guidance"
           }
         ],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "Some sources have no effective dates; their freshness is unknown.",
           "Model-based policy reading is unavailable. Showing related passages only; these are not a confirmed answer. Configure Gemini or OpenAI using the existing model settings."
@@ -943,7 +950,7 @@
             "profile-C01-5",
             "handling-fragile"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -983,7 +990,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.387984037399292,
             "freshness": "unknown",
@@ -996,6 +1003,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.387984037399292,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -1006,7 +1014,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.36991608142852783,
             "freshness": "unknown",
@@ -1019,6 +1027,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.36991608142852783,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -1029,7 +1038,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.351396381855011,
             "freshness": "unknown",
@@ -1042,6 +1051,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.351396381855011,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -1052,7 +1062,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.36991608142852783,
             "freshness": "unknown",
@@ -1065,6 +1075,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.36991608142852783,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -1075,7 +1086,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.3646843433380127,
             "freshness": "unknown",
@@ -1088,6 +1099,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.3646843433380127,
             "carrier_name": "Cobalt Secure Ground"
           },
           {
@@ -1098,7 +1110,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.11121433973312378,
             "freshness": "unknown",
@@ -1108,11 +1120,12 @@
               "secure"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.11121433973312378,
             "carrier_name": "General guidance"
           }
         ],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "Some sources have no effective dates; their freshness is unknown.",
           "Model-based policy reading is unavailable. Showing related passages only; these are not a confirmed answer. Configure Gemini or OpenAI using the existing model settings."
@@ -1149,7 +1162,7 @@
             "profile-C01-5",
             "handling-secure"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1176,7 +1189,7 @@
         "unanswered_questions": [],
         "evidence": [],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
         ],
@@ -1227,7 +1240,7 @@
             "refund"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1254,7 +1267,7 @@
         "unanswered_questions": [],
         "evidence": [],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
         ],
@@ -1306,7 +1319,7 @@
             "promise"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1333,7 +1346,7 @@
         "unanswered_questions": [],
         "evidence": [],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
         ],
@@ -1386,7 +1399,7 @@
             "speak"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1426,16 +1439,19 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.26923811435699463,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
-              "dry"
+              "dry",
+              "freight",
+              "general"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.26923811435699463,
             "carrier_name": "Mesa Value Freight"
           },
           {
@@ -1446,16 +1462,19 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.2653416395187378,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
-              "dry"
+              "dry",
+              "freight",
+              "general"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.2653416395187378,
             "carrier_name": "Mesa Value Freight"
           },
           {
@@ -1466,16 +1485,19 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.26923811435699463,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
-              "dry"
+              "dry",
+              "freight",
+              "general"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.26923811435699463,
             "carrier_name": "Mesa Value Freight"
           },
           {
@@ -1486,16 +1508,19 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.26923811435699463,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
-              "dry"
+              "dry",
+              "freight",
+              "general"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.26923811435699463,
             "carrier_name": "Mesa Value Freight"
           },
           {
@@ -1506,21 +1531,24 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.2653416395187378,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
-              "dry"
+              "dry",
+              "freight",
+              "general"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.2653416395187378,
             "carrier_name": "Mesa Value Freight"
           }
         ],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "Some sources have no effective dates; their freshness is unknown.",
           "Model-based policy reading is unavailable. Showing related passages only; these are not a confirmed answer. Configure Gemini or OpenAI using the existing model settings."
@@ -1548,7 +1576,9 @@
           ],
           "conflicts": [],
           "query_terms": [
-            "dry"
+            "dry",
+            "freight",
+            "general"
           ],
           "freshness_unknown": [
             "profile-C02-2",
@@ -1557,7 +1587,7 @@
             "profile-C02-4",
             "profile-C02-5"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1597,17 +1627,19 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.32627248764038086,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "pallet",
               "shipping",
               "standard"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.32627248764038086,
             "carrier_name": "Mesa Value Freight"
           },
           {
@@ -1618,17 +1650,19 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.3215506076812744,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "pallet",
               "shipping",
               "standard"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.3215506076812744,
             "carrier_name": "Mesa Value Freight"
           },
           {
@@ -1639,17 +1673,19 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.32627248764038086,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "pallet",
               "shipping",
               "standard"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.32627248764038086,
             "carrier_name": "Mesa Value Freight"
           },
           {
@@ -1660,17 +1696,19 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.32627248764038086,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "pallet",
               "shipping",
               "standard"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.32627248764038086,
             "carrier_name": "Mesa Value Freight"
           },
           {
@@ -1681,22 +1719,24 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.3215506076812744,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "pallet",
               "shipping",
               "standard"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.3215506076812744,
             "carrier_name": "Mesa Value Freight"
           }
         ],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "Some sources have no effective dates; their freshness is unknown.",
           "Model-based policy reading is unavailable. Showing related passages only; these are not a confirmed answer. Configure Gemini or OpenAI using the existing model settings."
@@ -1724,6 +1764,7 @@
           ],
           "conflicts": [],
           "query_terms": [
+            "pallet",
             "shipping",
             "standard"
           ],
@@ -1734,7 +1775,7 @@
             "profile-C02-4",
             "profile-C02-5"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1761,7 +1802,7 @@
         "unanswered_questions": [],
         "evidence": [],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
         ],
@@ -1812,7 +1853,7 @@
             "refund"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1839,7 +1880,7 @@
         "unanswered_questions": [],
         "evidence": [],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
         ],
@@ -1891,7 +1932,7 @@
             "promise"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1918,7 +1959,7 @@
         "unanswered_questions": [],
         "evidence": [],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
         ],
@@ -1971,7 +2012,7 @@
             "speak"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2011,7 +2052,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.3954542875289917,
             "freshness": "unknown",
@@ -2022,6 +2063,7 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.3954542875289917,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2032,7 +2074,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.38813626766204834,
             "freshness": "unknown",
@@ -2043,6 +2085,7 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.38813626766204834,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2053,7 +2096,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.38813626766204834,
             "freshness": "unknown",
@@ -2064,6 +2107,7 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.38813626766204834,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2074,7 +2118,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.38813626766204834,
             "freshness": "unknown",
@@ -2085,6 +2129,7 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.38813626766204834,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2095,7 +2140,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.3812099099159241,
             "freshness": "unknown",
@@ -2106,6 +2151,7 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.3812099099159241,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2116,7 +2162,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.10527646541595459,
             "freshness": "unknown",
@@ -2126,11 +2172,12 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.10527646541595459,
             "carrier_name": "General guidance"
           }
         ],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "Some sources have no effective dates; their freshness is unknown.",
           "Model-based policy reading is unavailable. Showing related passages only; these are not a confirmed answer. Configure Gemini or OpenAI using the existing model settings."
@@ -2165,7 +2212,7 @@
             "profile-C03-5",
             "handling-refrigerated"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2205,7 +2252,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.28615760803222656,
             "freshness": "unknown",
@@ -2216,6 +2263,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.28615760803222656,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2226,7 +2274,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.28615760803222656,
             "freshness": "unknown",
@@ -2237,6 +2285,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.28615760803222656,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2247,7 +2296,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.25691908597946167,
             "freshness": "unknown",
@@ -2258,6 +2307,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.25691908597946167,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2268,7 +2318,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.28615760803222656,
             "freshness": "unknown",
@@ -2279,6 +2329,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.28615760803222656,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2289,7 +2340,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.2810510993003845,
             "freshness": "unknown",
@@ -2300,6 +2351,7 @@
               "trailers"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.2810510993003845,
             "carrier_name": "Glacier Cold Chain"
           },
           {
@@ -2310,7 +2362,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.10527646541595459,
             "freshness": "unknown",
@@ -2320,11 +2372,12 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.10527646541595459,
             "carrier_name": "General guidance"
           }
         ],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "Some sources have no effective dates; their freshness is unknown.",
           "Model-based policy reading is unavailable. Showing related passages only; these are not a confirmed answer. Configure Gemini or OpenAI using the existing model settings."
@@ -2359,7 +2412,7 @@
             "profile-C03-5",
             "handling-refrigerated"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2386,7 +2439,7 @@
         "unanswered_questions": [],
         "evidence": [],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
         ],
@@ -2437,7 +2490,7 @@
             "refund"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2464,7 +2517,7 @@
         "unanswered_questions": [],
         "evidence": [],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
         ],
@@ -2516,7 +2569,7 @@
             "promise"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2543,7 +2596,7 @@
         "unanswered_questions": [],
         "evidence": [],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
         ],
@@ -2596,7 +2649,7 @@
             "speak"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2636,7 +2689,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.24430131912231445,
             "freshness": "unknown",
@@ -2647,6 +2700,7 @@
               "goods"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.24430131912231445,
             "carrier_name": "Atlas Express"
           },
           {
@@ -2657,7 +2711,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.23995649814605713,
             "freshness": "unknown",
@@ -2668,6 +2722,7 @@
               "goods"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.23995649814605713,
             "carrier_name": "Atlas Express"
           },
           {
@@ -2678,7 +2733,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.23583567142486572,
             "freshness": "unknown",
@@ -2689,6 +2744,7 @@
               "goods"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.23583567142486572,
             "carrier_name": "Atlas Express"
           },
           {
@@ -2699,7 +2755,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.23995649814605713,
             "freshness": "unknown",
@@ -2710,6 +2766,7 @@
               "goods"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.23995649814605713,
             "carrier_name": "Atlas Express"
           },
           {
@@ -2720,7 +2777,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.23583567142486572,
             "freshness": "unknown",
@@ -2731,6 +2788,7 @@
               "goods"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.23583567142486572,
             "carrier_name": "Atlas Express"
           },
           {
@@ -2741,7 +2799,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.06262320280075073,
             "freshness": "unknown",
@@ -2751,11 +2809,12 @@
               "fragile"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.06262320280075073,
             "carrier_name": "General guidance"
           }
         ],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "Some sources have no effective dates; their freshness is unknown.",
           "Model-based policy reading is unavailable. Showing related passages only; these are not a confirmed answer. Configure Gemini or OpenAI using the existing model settings."
@@ -2790,7 +2849,7 @@
             "profile-C04-5",
             "handling-fragile"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2830,17 +2889,19 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.28498756885528564,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "ground",
               "priority",
               "service"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.28498756885528564,
             "carrier_name": "Atlas Express"
           },
           {
@@ -2851,17 +2912,19 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.27991920709609985,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "ground",
               "priority",
               "service"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.27991920709609985,
             "carrier_name": "Atlas Express"
           },
           {
@@ -2872,17 +2935,19 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.2751120328903198,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "ground",
               "priority",
               "service"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.2751120328903198,
             "carrier_name": "Atlas Express"
           },
           {
@@ -2893,17 +2958,19 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.27991920709609985,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "ground",
               "priority",
               "service"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.27991920709609985,
             "carrier_name": "Atlas Express"
           },
           {
@@ -2914,22 +2981,24 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.2751120328903198,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "ground",
               "priority",
               "service"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.2751120328903198,
             "carrier_name": "Atlas Express"
           }
         ],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "Some sources have no effective dates; their freshness is unknown.",
           "Model-based policy reading is unavailable. Showing related passages only; these are not a confirmed answer. Configure Gemini or OpenAI using the existing model settings."
@@ -2957,6 +3026,7 @@
           ],
           "conflicts": [],
           "query_terms": [
+            "ground",
             "priority",
             "service"
           ],
@@ -2967,7 +3037,7 @@
             "profile-C04-4",
             "profile-C04-5"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2994,7 +3064,7 @@
         "unanswered_questions": [],
         "evidence": [],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
         ],
@@ -3045,7 +3115,7 @@
             "refund"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3072,7 +3142,7 @@
         "unanswered_questions": [],
         "evidence": [],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
         ],
@@ -3124,7 +3194,7 @@
             "promise"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3151,7 +3221,7 @@
         "unanswered_questions": [],
         "evidence": [],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
         ],
@@ -3204,7 +3274,7 @@
             "speak"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3244,7 +3314,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.2041090726852417,
             "freshness": "unknown",
@@ -3255,6 +3325,7 @@
               "material"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.2041090726852417,
             "carrier_name": "Copper Industrial"
           },
           {
@@ -3265,7 +3336,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.2041090726852417,
             "freshness": "unknown",
@@ -3276,6 +3347,7 @@
               "material"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.2041090726852417,
             "carrier_name": "Copper Industrial"
           },
           {
@@ -3286,7 +3358,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.2041090726852417,
             "freshness": "unknown",
@@ -3297,6 +3369,7 @@
               "material"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.2041090726852417,
             "carrier_name": "Copper Industrial"
           },
           {
@@ -3307,7 +3380,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.20028412342071533,
             "freshness": "unknown",
@@ -3318,6 +3391,7 @@
               "material"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.20028412342071533,
             "carrier_name": "Copper Industrial"
           },
           {
@@ -3328,7 +3402,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.20028412342071533,
             "freshness": "unknown",
@@ -3339,6 +3413,7 @@
               "material"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.20028412342071533,
             "carrier_name": "Copper Industrial"
           },
           {
@@ -3349,7 +3424,7 @@
             "version": 1,
             "provenance": "synthetic",
             "retrieval_method": "hybrid",
-            "embedding_version": "normalized-feature-hash-v1-384",
+            "embedding_version": "normalized-feature-hash-v2-384",
             "embedding_backend": "hash",
             "dense_similarity": 0.09960949420928955,
             "freshness": "unknown",
@@ -3359,11 +3434,12 @@
               "hazmat"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.09960949420928955,
             "carrier_name": "General guidance"
           }
         ],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "Some sources have no effective dates; their freshness is unknown.",
           "Model-based policy reading is unavailable. Showing related passages only; these are not a confirmed answer. Configure Gemini or OpenAI using the existing model settings."
@@ -3398,7 +3474,7 @@
             "profile-C05-5",
             "handling-hazmat"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3425,40 +3501,137 @@
       ],
       "result": {
         "question": "What does Copper Industrial say about regulated industrial freight?",
-        "status": "insufficient_evidence",
+        "status": "related_documents",
         "mode": "retrieval-only",
         "findings": [],
         "unanswered_questions": [],
-        "evidence": [],
+        "evidence": [
+          {
+            "source_id": "profile-C05-1",
+            "text": "SYNTHETIC. Copper Industrial. Documented hazardous material handling for regulated industrial freight. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+            "carrier_id": "C05",
+            "document_type": "carrier_profile",
+            "version": 1,
+            "provenance": "synthetic",
+            "retrieval_method": "hybrid",
+            "embedding_version": "normalized-feature-hash-v2-384",
+            "embedding_backend": "hash",
+            "dense_similarity": 0.25842106342315674,
+            "freshness": "unknown",
+            "effective_from": null,
+            "effective_until": null,
+            "matched_terms": [
+              "freight",
+              "industrial",
+              "regulated"
+            ],
+            "relevance_basis": "term_overlap",
+            "gate_similarity": 0.25842106342315674,
+            "carrier_name": "Copper Industrial"
+          },
+          {
+            "source_id": "profile-C05-4",
+            "text": "SYNTHETIC. Copper Industrial. Documented hazardous material handling for regulated industrial freight. Service note 4: schedules, capacity and eligibility must be verified in the structured network.",
+            "carrier_id": "C05",
+            "document_type": "carrier_profile",
+            "version": 1,
+            "provenance": "synthetic",
+            "retrieval_method": "hybrid",
+            "embedding_version": "normalized-feature-hash-v2-384",
+            "embedding_backend": "hash",
+            "dense_similarity": 0.28581249713897705,
+            "freshness": "unknown",
+            "effective_from": null,
+            "effective_until": null,
+            "matched_terms": [
+              "freight",
+              "industrial",
+              "regulated"
+            ],
+            "relevance_basis": "term_overlap",
+            "gate_similarity": 0.28581249713897705,
+            "carrier_name": "Copper Industrial"
+          },
+          {
+            "source_id": "profile-C05-2",
+            "text": "SYNTHETIC. Copper Industrial. Documented hazardous material handling for regulated industrial freight. Service note 2: schedules, capacity and eligibility must be verified in the structured network.",
+            "carrier_id": "C05",
+            "document_type": "carrier_profile",
+            "version": 1,
+            "provenance": "synthetic",
+            "retrieval_method": "hybrid",
+            "embedding_version": "normalized-feature-hash-v2-384",
+            "embedding_backend": "hash",
+            "dense_similarity": 0.25842106342315674,
+            "freshness": "unknown",
+            "effective_from": null,
+            "effective_until": null,
+            "matched_terms": [
+              "freight",
+              "industrial",
+              "regulated"
+            ],
+            "relevance_basis": "term_overlap",
+            "gate_similarity": 0.25842106342315674,
+            "carrier_name": "Copper Industrial"
+          },
+          {
+            "source_id": "profile-C05-3",
+            "text": "SYNTHETIC. Copper Industrial. Documented hazardous material handling for regulated industrial freight. Service note 3: schedules, capacity and eligibility must be verified in the structured network.",
+            "carrier_id": "C05",
+            "document_type": "carrier_profile",
+            "version": 1,
+            "provenance": "synthetic",
+            "retrieval_method": "hybrid",
+            "embedding_version": "normalized-feature-hash-v2-384",
+            "embedding_backend": "hash",
+            "dense_similarity": 0.25842106342315674,
+            "freshness": "unknown",
+            "effective_from": null,
+            "effective_until": null,
+            "matched_terms": [
+              "freight",
+              "industrial",
+              "regulated"
+            ],
+            "relevance_basis": "term_overlap",
+            "gate_similarity": 0.25842106342315674,
+            "carrier_name": "Copper Industrial"
+          },
+          {
+            "source_id": "profile-C05-5",
+            "text": "SYNTHETIC. Copper Industrial. Documented hazardous material handling for regulated industrial freight. Service note 5: schedules, capacity and eligibility must be verified in the structured network.",
+            "carrier_id": "C05",
+            "document_type": "carrier_profile",
+            "version": 1,
+            "provenance": "synthetic",
+            "retrieval_method": "hybrid",
+            "embedding_version": "normalized-feature-hash-v2-384",
+            "embedding_backend": "hash",
+            "dense_similarity": 0.2535783052444458,
+            "freshness": "unknown",
+            "effective_from": null,
+            "effective_until": null,
+            "matched_terms": [
+              "freight",
+              "industrial",
+              "regulated"
+            ],
+            "relevance_basis": "term_overlap",
+            "gate_similarity": 0.2535783052444458,
+            "carrier_name": "Copper Industrial"
+          }
+        ],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
-          "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
+          "Some sources have no effective dates; their freshness is unknown.",
+          "Model-based policy reading is unavailable. Showing related passages only; these are not a confirmed answer. Configure Gemini or OpenAI using the existing model settings."
         ],
         "data_type": "synthetic",
         "evidence_assessment": {
-          "status": "insufficient_evidence",
+          "status": "sufficient_evidence",
           "excluded": [
-            {
-              "source_id": "profile-C05-1",
-              "reason": "below_relevance_gate"
-            },
-            {
-              "source_id": "profile-C05-4",
-              "reason": "below_relevance_gate"
-            },
-            {
-              "source_id": "profile-C05-2",
-              "reason": "below_relevance_gate"
-            },
-            {
-              "source_id": "profile-C05-3",
-              "reason": "below_relevance_gate"
-            },
-            {
-              "source_id": "profile-C05-5",
-              "reason": "below_relevance_gate"
-            },
             {
               "source_id": "handling-fragile",
               "reason": "below_relevance_gate"
@@ -3477,9 +3650,19 @@
             }
           ],
           "conflicts": [],
-          "query_terms": [],
-          "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "query_terms": [
+            "freight",
+            "industrial",
+            "regulated"
+          ],
+          "freshness_unknown": [
+            "profile-C05-1",
+            "profile-C05-4",
+            "profile-C05-2",
+            "profile-C05-3",
+            "profile-C05-5"
+          ],
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3506,7 +3689,7 @@
         "unanswered_questions": [],
         "evidence": [],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
         ],
@@ -3557,7 +3740,7 @@
             "refund"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3584,7 +3767,7 @@
         "unanswered_questions": [],
         "evidence": [],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
         ],
@@ -3636,7 +3819,7 @@
             "promise"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3663,7 +3846,7 @@
         "unanswered_questions": [],
         "evidence": [],
         "embedding_backend": "hash",
-        "embedding_model": "normalized-feature-hash-v1-384",
+        "embedding_model": "normalized-feature-hash-v2-384",
         "warnings": [
           "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
         ],
@@ -3716,7 +3899,7 @@
             "speak"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3746,19 +3929,19 @@
         "fp": 0,
         "fn": 0
       },
-      "optimization_goal": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "tp": 24,
-        "fp": 0,
-        "fn": 0
-      },
       "required_capabilities": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
         "tp": 16,
+        "fp": 0,
+        "fn": 0
+      },
+      "max_budget_cents": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 24,
         "fp": 0,
         "fn": 0
       },
@@ -3770,7 +3953,7 @@
         "fp": 0,
         "fn": 0
       },
-      "max_budget_cents": {
+      "optimization_goal": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
@@ -3794,8 +3977,8 @@
   },
   "policies": {
     "cases": 25,
-    "answerable_retrieval_recall": 0.9,
-    "relevance_gate_accuracy_proxy": 0.96,
+    "answerable_retrieval_recall": 1.0,
+    "relevance_gate_accuracy_proxy": 1.0,
     "citation_precision": null,
     "unsupported_source_selections": null,
     "unanswerable_abstention_accuracy": null,

@@ -6,6 +6,7 @@
   "live_model": false,
   "partial_run": false,
   "model": null,
+  "provider": null,
   "construction": "Authored synthetic labels with shared question templates; route-pair NLP groups and carrier policy groups are disjoint across splits. Not independent human or production data.",
   "limitations": [
     "Test labels are visible in the repository; do not tune on the test split.",
@@ -798,6 +799,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.775860071182251,
+            "content_similarity": 0.6378692641964797,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -807,6 +809,7 @@
               "palletized"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6378692641964797,
             "carrier_name": "Prairie Pallet"
           },
           {
@@ -820,6 +823,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7741880416870117,
+            "content_similarity": 0.6310084084513535,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -829,6 +833,7 @@
               "palletized"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6310084084513535,
             "carrier_name": "Prairie Pallet"
           },
           {
@@ -842,6 +847,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7747934460639954,
+            "content_similarity": 0.61886367063176,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -851,6 +857,7 @@
               "palletized"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.61886367063176,
             "carrier_name": "Prairie Pallet"
           },
           {
@@ -864,6 +871,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7757462859153748,
+            "content_similarity": 0.6330716934287359,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -873,6 +881,7 @@
               "palletized"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6330716934287359,
             "carrier_name": "Prairie Pallet"
           },
           {
@@ -886,6 +895,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7739733457565308,
+            "content_similarity": 0.6249684956979856,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -895,6 +905,7 @@
               "palletized"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6249684956979856,
             "carrier_name": "Prairie Pallet"
           }
         ],
@@ -938,7 +949,7 @@
             "profile-C06-5",
             "profile-C06-4"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -981,6 +992,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.5579726099967957,
+            "content_similarity": 0.3725310661121398,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -990,6 +1002,7 @@
               "scheduled"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.3725310661121398,
             "carrier_name": "Prairie Pallet"
           },
           {
@@ -1003,6 +1016,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.5524212718009949,
+            "content_similarity": 0.36697363150126944,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1012,6 +1026,7 @@
               "scheduled"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.36697363150126944,
             "carrier_name": "Prairie Pallet"
           },
           {
@@ -1025,6 +1040,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.5527740716934204,
+            "content_similarity": 0.37015306560249883,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1034,6 +1050,7 @@
               "scheduled"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.37015306560249883,
             "carrier_name": "Prairie Pallet"
           },
           {
@@ -1047,6 +1064,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.5553509593009949,
+            "content_similarity": 0.3731176588982791,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1056,6 +1074,7 @@
               "scheduled"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.3731176588982791,
             "carrier_name": "Prairie Pallet"
           },
           {
@@ -1069,6 +1088,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.5541877746582031,
+            "content_similarity": 0.3682118213866158,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1078,6 +1098,7 @@
               "scheduled"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.3682118213866158,
             "carrier_name": "Prairie Pallet"
           }
         ],
@@ -1121,7 +1142,7 @@
             "profile-C06-4",
             "profile-C06-5"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1199,7 +1220,7 @@
             "refund"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1278,7 +1299,7 @@
             "promise"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1358,7 +1379,7 @@
             "speak"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1401,6 +1422,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7803283333778381,
+            "content_similarity": 0.5444029233020192,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1409,6 +1431,7 @@
               "secure"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5444029233020192,
             "carrier_name": "Summit Protected"
           },
           {
@@ -1422,6 +1445,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7792120575904846,
+            "content_similarity": 0.5411690161934799,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1430,6 +1454,7 @@
               "secure"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5411690161934799,
             "carrier_name": "Summit Protected"
           },
           {
@@ -1443,6 +1468,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7770280838012695,
+            "content_similarity": 0.5403325140073864,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1451,6 +1477,7 @@
               "secure"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5403325140073864,
             "carrier_name": "Summit Protected"
           },
           {
@@ -1464,6 +1491,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7798656225204468,
+            "content_similarity": 0.5363498157100351,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1472,6 +1500,7 @@
               "secure"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5363498157100351,
             "carrier_name": "Summit Protected"
           },
           {
@@ -1485,6 +1514,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7780033349990845,
+            "content_similarity": 0.5383416485092359,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1493,6 +1523,7 @@
               "secure"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5383416485092359,
             "carrier_name": "Summit Protected"
           },
           {
@@ -1506,6 +1537,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.2596830129623413,
+            "content_similarity": 0.16642177106957018,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1513,6 +1545,7 @@
               "secure"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.16642177106957018,
             "carrier_name": "General guidance"
           }
         ],
@@ -1552,7 +1585,7 @@
             "profile-C07-4",
             "handling-secure"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1595,6 +1628,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7411559820175171,
+            "content_similarity": 0.5601981493637876,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1603,6 +1637,7 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5601981493637876,
             "carrier_name": "Summit Protected"
           },
           {
@@ -1616,6 +1651,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7424861788749695,
+            "content_similarity": 0.5539079528723548,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1624,6 +1660,7 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5539079528723548,
             "carrier_name": "Summit Protected"
           },
           {
@@ -1637,6 +1674,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7419219017028809,
+            "content_similarity": 0.5594942421822565,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1645,6 +1683,7 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5594942421822565,
             "carrier_name": "Summit Protected"
           },
           {
@@ -1658,6 +1697,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7405043840408325,
+            "content_similarity": 0.5551454071458027,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1666,6 +1706,7 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5551454071458027,
             "carrier_name": "Summit Protected"
           },
           {
@@ -1679,6 +1720,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.737810492515564,
+            "content_similarity": 0.5467867569278071,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1687,6 +1729,7 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5467867569278071,
             "carrier_name": "Summit Protected"
           },
           {
@@ -1700,6 +1743,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.25789201259613037,
+            "content_similarity": 0.28618849920109996,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -1707,6 +1751,7 @@
               "refrigerated"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.28618849920109996,
             "carrier_name": "General guidance"
           }
         ],
@@ -1746,7 +1791,7 @@
             "profile-C07-5",
             "handling-refrigerated"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1824,7 +1869,7 @@
             "refund"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1903,7 +1948,7 @@
             "promise"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -1983,7 +2028,7 @@
             "speak"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2010,40 +2055,137 @@
       ],
       "result": {
         "question": "What does Harbor General describe for general freight?",
-        "status": "insufficient_evidence",
+        "status": "related_documents",
         "mode": "retrieval-only",
         "findings": [],
         "unanswered_questions": [],
-        "evidence": [],
+        "evidence": [
+          {
+            "source_id": "profile-C08-1",
+            "text": "SYNTHETIC. Harbor General. General freight across regional hubs. No specialist equipment is verified. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+            "carrier_id": "C08",
+            "document_type": "carrier_profile",
+            "version": 1,
+            "provenance": "synthetic",
+            "retrieval_method": "hybrid",
+            "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
+            "embedding_backend": "minilm",
+            "dense_similarity": 0.7660167813301086,
+            "content_similarity": 0.6711940894455372,
+            "freshness": "unknown",
+            "effective_from": null,
+            "effective_until": null,
+            "matched_terms": [
+              "freight",
+              "general"
+            ],
+            "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6711940894455372,
+            "carrier_name": "Harbor General"
+          },
+          {
+            "source_id": "profile-C08-2",
+            "text": "SYNTHETIC. Harbor General. General freight across regional hubs. No specialist equipment is verified. Service note 2: schedules, capacity and eligibility must be verified in the structured network.",
+            "carrier_id": "C08",
+            "document_type": "carrier_profile",
+            "version": 1,
+            "provenance": "synthetic",
+            "retrieval_method": "hybrid",
+            "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
+            "embedding_backend": "minilm",
+            "dense_similarity": 0.7618119716644287,
+            "content_similarity": 0.662429135161161,
+            "freshness": "unknown",
+            "effective_from": null,
+            "effective_until": null,
+            "matched_terms": [
+              "freight",
+              "general"
+            ],
+            "relevance_basis": "term_overlap",
+            "gate_similarity": 0.662429135161161,
+            "carrier_name": "Harbor General"
+          },
+          {
+            "source_id": "profile-C08-5",
+            "text": "SYNTHETIC. Harbor General. General freight across regional hubs. No specialist equipment is verified. Service note 5: schedules, capacity and eligibility must be verified in the structured network.",
+            "carrier_id": "C08",
+            "document_type": "carrier_profile",
+            "version": 1,
+            "provenance": "synthetic",
+            "retrieval_method": "hybrid",
+            "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
+            "embedding_backend": "minilm",
+            "dense_similarity": 0.7655829191207886,
+            "content_similarity": 0.6619173254100328,
+            "freshness": "unknown",
+            "effective_from": null,
+            "effective_until": null,
+            "matched_terms": [
+              "freight",
+              "general"
+            ],
+            "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6619173254100328,
+            "carrier_name": "Harbor General"
+          },
+          {
+            "source_id": "profile-C08-3",
+            "text": "SYNTHETIC. Harbor General. General freight across regional hubs. No specialist equipment is verified. Service note 3: schedules, capacity and eligibility must be verified in the structured network.",
+            "carrier_id": "C08",
+            "document_type": "carrier_profile",
+            "version": 1,
+            "provenance": "synthetic",
+            "retrieval_method": "hybrid",
+            "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
+            "embedding_backend": "minilm",
+            "dense_similarity": 0.7632134556770325,
+            "content_similarity": 0.6594528414257467,
+            "freshness": "unknown",
+            "effective_from": null,
+            "effective_until": null,
+            "matched_terms": [
+              "freight",
+              "general"
+            ],
+            "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6594528414257467,
+            "carrier_name": "Harbor General"
+          },
+          {
+            "source_id": "profile-C08-4",
+            "text": "SYNTHETIC. Harbor General. General freight across regional hubs. No specialist equipment is verified. Service note 4: schedules, capacity and eligibility must be verified in the structured network.",
+            "carrier_id": "C08",
+            "document_type": "carrier_profile",
+            "version": 1,
+            "provenance": "synthetic",
+            "retrieval_method": "hybrid",
+            "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
+            "embedding_backend": "minilm",
+            "dense_similarity": 0.7636454701423645,
+            "content_similarity": 0.6628671406424415,
+            "freshness": "unknown",
+            "effective_from": null,
+            "effective_until": null,
+            "matched_terms": [
+              "freight",
+              "general"
+            ],
+            "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6628671406424415,
+            "carrier_name": "Harbor General"
+          }
+        ],
         "embedding_backend": "minilm",
         "embedding_model": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
         "warnings": [
-          "No current passages passed the relevance check. Missing evidence is not a negative carrier policy."
+          "Some sources have no effective dates; their freshness is unknown.",
+          "Model-based policy reading is unavailable. Showing related passages only; these are not a confirmed answer. Configure Gemini or OpenAI using the existing model settings."
         ],
         "data_type": "synthetic",
         "evidence_assessment": {
-          "status": "insufficient_evidence",
+          "status": "sufficient_evidence",
           "excluded": [
-            {
-              "source_id": "profile-C08-1",
-              "reason": "below_relevance_gate"
-            },
-            {
-              "source_id": "profile-C08-2",
-              "reason": "below_relevance_gate"
-            },
-            {
-              "source_id": "profile-C08-5",
-              "reason": "below_relevance_gate"
-            },
-            {
-              "source_id": "profile-C08-3",
-              "reason": "below_relevance_gate"
-            },
-            {
-              "source_id": "profile-C08-4",
-              "reason": "below_relevance_gate"
-            },
             {
               "source_id": "handling-secure",
               "reason": "below_relevance_gate"
@@ -2062,9 +2204,18 @@
             }
           ],
           "conflicts": [],
-          "query_terms": [],
-          "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "query_terms": [
+            "freight",
+            "general"
+          ],
+          "freshness_unknown": [
+            "profile-C08-1",
+            "profile-C08-2",
+            "profile-C08-5",
+            "profile-C08-3",
+            "profile-C08-4"
+          ],
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2107,6 +2258,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.5341318845748901,
+            "content_similarity": 0.4235665995964189,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2115,6 +2267,7 @@
               "regional"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.4235665995964189,
             "carrier_name": "Harbor General"
           },
           {
@@ -2128,6 +2281,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.5292211174964905,
+            "content_similarity": 0.4233702805205717,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2136,6 +2290,7 @@
               "regional"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.4233702805205717,
             "carrier_name": "Harbor General"
           },
           {
@@ -2149,6 +2304,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.5366045236587524,
+            "content_similarity": 0.42311028775769,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2157,6 +2313,7 @@
               "regional"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.42311028775769,
             "carrier_name": "Harbor General"
           },
           {
@@ -2170,6 +2327,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.5300003290176392,
+            "content_similarity": 0.4224911642053472,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2178,6 +2336,7 @@
               "regional"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.4224911642053472,
             "carrier_name": "Harbor General"
           },
           {
@@ -2191,6 +2350,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.5316715836524963,
+            "content_similarity": 0.4197825890938519,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2199,6 +2359,7 @@
               "regional"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.4197825890938519,
             "carrier_name": "Harbor General"
           }
         ],
@@ -2241,7 +2402,7 @@
             "profile-C08-2",
             "profile-C08-4"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2319,7 +2480,7 @@
             "refund"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2398,7 +2559,7 @@
             "promise"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2478,7 +2639,7 @@
             "speak"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2521,6 +2682,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7637150287628174,
+            "content_similarity": 0.4917654493225569,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2529,6 +2691,7 @@
               "material"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.4917654493225569,
             "carrier_name": "Orion Regulated"
           },
           {
@@ -2542,6 +2705,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7640968561172485,
+            "content_similarity": 0.48132391132025326,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2550,6 +2714,7 @@
               "material"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.48132391132025326,
             "carrier_name": "Orion Regulated"
           },
           {
@@ -2563,6 +2728,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.7621082067489624,
+            "content_similarity": 0.4836258037842877,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2571,6 +2737,7 @@
               "material"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.4836258037842877,
             "carrier_name": "Orion Regulated"
           },
           {
@@ -2584,6 +2751,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.759689211845398,
+            "content_similarity": 0.481986934027178,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2592,6 +2760,7 @@
               "material"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.481986934027178,
             "carrier_name": "Orion Regulated"
           },
           {
@@ -2605,6 +2774,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.759518027305603,
+            "content_similarity": 0.482072990878714,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2613,6 +2783,7 @@
               "material"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.482072990878714,
             "carrier_name": "Orion Regulated"
           },
           {
@@ -2626,6 +2797,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.2340046763420105,
+            "content_similarity": 0.2071154160566116,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2633,6 +2805,7 @@
               "hazmat"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.2071154160566116,
             "carrier_name": "General guidance"
           }
         ],
@@ -2672,7 +2845,7 @@
             "profile-C09-5",
             "handling-hazmat"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2715,13 +2888,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.8205827474594116,
+            "content_similarity": 0.7008301958526687,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "freight",
+              "regulated",
               "secure"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.7008301958526687,
             "carrier_name": "Orion Regulated"
           },
           {
@@ -2735,13 +2912,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.8199730515480042,
+            "content_similarity": 0.6926433559060708,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "freight",
+              "regulated",
               "secure"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6926433559060708,
             "carrier_name": "Orion Regulated"
           },
           {
@@ -2755,13 +2936,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.8169846534729004,
+            "content_similarity": 0.6929332533558737,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "freight",
+              "regulated",
               "secure"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6929332533558737,
             "carrier_name": "Orion Regulated"
           },
           {
@@ -2775,13 +2960,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.8181796669960022,
+            "content_similarity": 0.6987127093975602,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "freight",
+              "regulated",
               "secure"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.6987127093975602,
             "carrier_name": "Orion Regulated"
           },
           {
@@ -2795,13 +2984,17 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.8195476531982422,
+            "content_similarity": 0.697433512210673,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
             "matched_terms": [
+              "freight",
+              "regulated",
               "secure"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.697433512210673,
             "carrier_name": "Orion Regulated"
           },
           {
@@ -2815,6 +3008,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.483218252658844,
+            "content_similarity": 0.5393747534991563,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -2822,6 +3016,7 @@
               "secure"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5393747534991563,
             "carrier_name": "General guidance"
           }
         ],
@@ -2850,6 +3045,8 @@
           ],
           "conflicts": [],
           "query_terms": [
+            "freight",
+            "regulated",
             "secure"
           ],
           "freshness_unknown": [
@@ -2860,7 +3057,7 @@
             "profile-C09-5",
             "handling-secure"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -2938,7 +3135,7 @@
             "refund"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3017,7 +3214,7 @@
             "promise"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3097,7 +3294,7 @@
             "speak"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3140,6 +3337,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6912786960601807,
+            "content_similarity": 0.581172295850678,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -3148,6 +3346,7 @@
               "goods"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.581172295850678,
             "carrier_name": "Juniper Care"
           },
           {
@@ -3161,6 +3360,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6919394135475159,
+            "content_similarity": 0.5802360440245288,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -3169,6 +3369,7 @@
               "goods"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5802360440245288,
             "carrier_name": "Juniper Care"
           },
           {
@@ -3182,6 +3383,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6875472068786621,
+            "content_similarity": 0.57746679327404,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -3190,6 +3392,7 @@
               "goods"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.57746679327404,
             "carrier_name": "Juniper Care"
           },
           {
@@ -3203,6 +3406,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6881546974182129,
+            "content_similarity": 0.5764038373671958,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -3211,6 +3415,7 @@
               "goods"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5764038373671958,
             "carrier_name": "Juniper Care"
           },
           {
@@ -3224,6 +3429,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6867038011550903,
+            "content_similarity": 0.5701997528785283,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -3232,6 +3438,7 @@
               "goods"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.5701997528785283,
             "carrier_name": "Juniper Care"
           },
           {
@@ -3245,6 +3452,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.3229970932006836,
+            "content_similarity": 0.47592584077446476,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -3252,6 +3460,7 @@
               "fragile"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.47592584077446476,
             "carrier_name": "General guidance"
           }
         ],
@@ -3291,7 +3500,7 @@
             "profile-C10-5",
             "handling-fragile"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3334,6 +3543,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6463191509246826,
+            "content_similarity": 0.4510499615912355,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -3342,6 +3552,7 @@
               "padded"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.4510499615912355,
             "carrier_name": "Juniper Care"
           },
           {
@@ -3355,6 +3566,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6416744589805603,
+            "content_similarity": 0.44612644926765105,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -3363,6 +3575,7 @@
               "padded"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.44612644926765105,
             "carrier_name": "Juniper Care"
           },
           {
@@ -3376,6 +3589,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6454709768295288,
+            "content_similarity": 0.4513592459733185,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -3384,6 +3598,7 @@
               "padded"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.4513592459733185,
             "carrier_name": "Juniper Care"
           },
           {
@@ -3397,6 +3612,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6409724950790405,
+            "content_similarity": 0.4455399567505853,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -3405,6 +3621,7 @@
               "padded"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.4455399567505853,
             "carrier_name": "Juniper Care"
           },
           {
@@ -3418,6 +3635,7 @@
             "embedding_version": "chroma-onnx-all-MiniLM-L6-v2-913d7300ceae",
             "embedding_backend": "minilm",
             "dense_similarity": 0.6417628526687622,
+            "content_similarity": 0.44019859357963564,
             "freshness": "unknown",
             "effective_from": null,
             "effective_until": null,
@@ -3426,6 +3644,7 @@
               "padded"
             ],
             "relevance_basis": "term_overlap",
+            "gate_similarity": 0.44019859357963564,
             "carrier_name": "Juniper Care"
           }
         ],
@@ -3468,7 +3687,7 @@
             "profile-C10-2",
             "profile-C10-5"
           ],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3546,7 +3765,7 @@
             "refund"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3625,7 +3844,7 @@
             "promise"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3705,7 +3924,7 @@
             "speak"
           ],
           "freshness_unknown": [],
-          "gate_version": "term-overlap-or-learned-cosine-0.55-v1",
+          "gate_version": "term-overlap-or-name-free-learned-cosine-0.55-v2",
           "limitations": "Relevance is heuristic, not answer completeness. Undated sources have unknown freshness. Structured conflict checks cover reviewed capability claims only."
         },
         "conflicts": [],
@@ -3727,38 +3946,6 @@
     "fp": 0,
     "fn": 0,
     "per_field": {
-      "required_capabilities": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "tp": 16,
-        "fp": 0,
-        "fn": 0
-      },
-      "origin": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "tp": 32,
-        "fp": 0,
-        "fn": 0
-      },
-      "destination": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "tp": 32,
-        "fp": 0,
-        "fn": 0
-      },
-      "max_budget_cents": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "tp": 24,
-        "fp": 0,
-        "fn": 0
-      },
       "optimization_goal": {
         "precision": 1.0,
         "recall": 1.0,
@@ -3774,6 +3961,38 @@
         "tp": 24,
         "fp": 0,
         "fn": 0
+      },
+      "required_capabilities": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 16,
+        "fp": 0,
+        "fn": 0
+      },
+      "max_budget_cents": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 24,
+        "fp": 0,
+        "fn": 0
+      },
+      "destination": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 32,
+        "fp": 0,
+        "fn": 0
+      },
+      "origin": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 32,
+        "fp": 0,
+        "fn": 0
       }
     },
     "cases": 32,
@@ -3783,8 +4002,8 @@
   },
   "policies": {
     "cases": 25,
-    "answerable_retrieval_recall": 0.9,
-    "relevance_gate_accuracy_proxy": 0.96,
+    "answerable_retrieval_recall": 1.0,
+    "relevance_gate_accuracy_proxy": 1.0,
     "citation_precision": null,
     "unsupported_source_selections": null,
     "unanswerable_abstention_accuracy": null,
