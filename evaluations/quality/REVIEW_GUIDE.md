@@ -66,13 +66,13 @@ This exercises the real pinned Ragas APIs with deterministic fake chat in both p
 
 ## 3. Each reviewer rates about 10 policy outcomes
 
-Generate three independent reviewer packs from the live report (pass two or more IDs; three is the project design):
+Generate the two independent reviewer packs from the live report. The team uses two reviewers, Minh and Dilara (the tool accepts two or more IDs):
 
 ```bash
-.venv/bin/python -m evaluations.quality.human_review make --input evaluations/review-runs/policy-live.json --outdir evaluations/review-runs/human --reviewers Reviewer_1 Reviewer_2 Reviewer_3
+.venv/bin/python -m evaluations.quality.human_review make --input evaluations/review-runs/policy-live.json --outdir evaluations/review-runs/human --reviewers Minh Dilara --overlap 5
 ```
 
-Default design: 3 reviewers, 10 cases each: 6 cases everyone rates plus 4 unique cases per person, so 30 ratings over 18 distinct cases. Gold answerability labels balance each pack between 5 answerable and 5 unanswerable questions (3 + 3 shared, 2 + 2 unique). Actual model behaviour may differ; review both answers and decisions to abstain. At least 9 labelled answerable and 9 labelled unanswerable source cases are required for this balanced design. The earlier two-person design is still available with `--reviewers A B --overlap 5`. Case order is randomized deterministically. Ground-truth labels, aggregate scores and the other person's ratings are not shown in the review page.
+Team design: 2 reviewers, 10 cases each: 5 cases both rate plus 5 unique cases per person, so 20 ratings over 15 distinct cases. Gold answerability labels balance each pack between 5 answerable and 5 unanswerable questions (2 + 3 shared, 3 + 2 unique). Actual model behaviour may differ; review both answers and decisions to abstain. At least 8 labelled answerable and 7 labelled unanswerable source cases are required for this balanced design. The tool's default is a three-reviewer design (6 shared + 4 unique each, 30 ratings over 18 cases), used when `--overlap` is left out. Case order is randomized deterministically. Ground-truth labels, aggregate scores and the other person's ratings are not shown in the review page.
 
 1. Open your own HTML file in a browser. Read the question, displayed result, warnings and original source passages. Nothing is uploaded by the form.
 2. Rate independently before discussing cases. Use 1 (very poor), 2 (poor), 3 (mixed), 4 (good), 5 (excellent) for relevance, grounding, completeness and clarity.
@@ -94,9 +94,9 @@ Reviewers see the retrieved passages, not necessarily the entire knowledge base;
 Summarize completed CSVs:
 
 ```bash
-.venv/bin/python -m evaluations.quality.human_review summarize --manifest evaluations/review-runs/human/manifest.json --ratings /path/to/Reviewer_1-ratings.csv /path/to/Reviewer_2-ratings.csv /path/to/Reviewer_3-ratings.csv --output evaluations/review-runs/human-summary.json
+.venv/bin/python -m evaluations.quality.human_review summarize --manifest evaluations/review-runs/human/manifest.json --ratings /path/to/Minh-ratings.csv /path/to/Dilara-ratings.csv --output evaluations/review-runs/human-summary.json
 ```
 
-Assignment/report fingerprints, reviewer/case IDs, ranges and duplicate rows are validated. Blank rows do not count as completed. Summaries report completion coverage, per-person means, raw agreement and quadratic-weighted Cohen's kappa for ordinal criteria on the cases everyone rated: pooled over all reviewer pairs, per pair, the mean of the pairwise kappas, and the share of shared cases where all three gave the same rating. Six shared cases are exploratory, not enough for a precise agreement estimate. Kappa is null for constant matching ratings (even when raw agreement is perfect). Unsupported-answer rate is over completed answer ratings, with overlap and unique-answer counts disclosed; it is not a population hallucination rate.
+Assignment/report fingerprints, reviewer/case IDs, ranges and duplicate rows are validated. Blank rows do not count as completed. Summaries report completion coverage, per-person means, raw agreement and quadratic-weighted Cohen's kappa for ordinal criteria on the cases everyone rated: pooled over all reviewer pairs, per pair, the mean of the pairwise kappas, and the share of shared cases where every reviewer gave the same rating. Five shared cases are exploratory, not enough for a precise agreement estimate. Kappa is null for constant matching ratings (even when raw agreement is perfect). Unsupported-answer rate is over completed answer ratings, with overlap and unique-answer counts disclosed; it is not a population hallucination rate.
 
 The generated sample pack from the committed offline report is only for reviewing retrieval/abstention and rehearsing the process. It contains **no live model answers**, and all reviewer ratings are blank. Regenerate from `policy-live.json` for the intended live-answer review. Runtime model responses and human rating files stay under ignored `evaluations/review-runs/`; do not commit personal notes by accident.
