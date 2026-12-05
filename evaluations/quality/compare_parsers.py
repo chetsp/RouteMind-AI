@@ -46,7 +46,7 @@ def run(split='dev',live=False,limit=None,output=None):
     if live and not config['configured']: raise RuntimeError('--live-model requires configured Gemini/OpenAI credentials')
     cases=[c for c in dataset['nlp'] if c['split']==split][:limit]
     results=[];rules_samples=[];model_samples=[]
-    with tempfile.TemporaryDirectory(prefix='routemind-parser-') as directory:
+    with tempfile.TemporaryDirectory(prefix='routemind-parser-',ignore_cleanup_errors=True) as directory:
         db=Database(f'sqlite:///{directory}/parser.db')
         try:
             seed(db);hubs,_,_=db.network()
