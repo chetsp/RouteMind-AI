@@ -105,6 +105,17 @@ Clarification accuracy means little on its own: a parser that always asks scores
 python -m evaluations.quality.clarification_baselines   # writes results-clarification-baselines.json
 ```
 
+Output that the app's validate step would refuse (the same hub at both ends, timestamps without a timezone, 0 or 5000 pallets) makes the app ask, so the runners and this script count it as asking. `app_rejected` marks those samples.
+
+### Odd inputs
+
+`degenerate_cases.json` (degenerate-v1, 14 cases) holds blank, nonsense, off-topic, prompt-injection, invalid-value and contradictory requests, written on 2026-12-05 after the live runs and frozen before either parser was run on it; a second member has not reviewed the labels. 13 of the 14 need a question, so read the per-case outcomes, not clarification accuracy.
+
+```bash
+python -m evaluations.quality.hard_cases --cases degenerate_cases.json --output evaluations/quality/results-degenerate-rules-offline.json
+python -m evaluations.quality.hard_cases --cases degenerate_cases.json --live-model --output evaluations/quality/results-degenerate-gemini-live.json   # 14 calls
+```
+
 | Report (fresh-v1) | Entity F1 (P / R) | Clarification | Fully correct |
 |---|---:|---:|---:|
 | `results-fresh-rules-offline.json` (baseline) | 0.93 (1.00 / 0.88) | 0.87 | 19 / 30 |
