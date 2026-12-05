@@ -1,0 +1,102 @@
+{
+ "design": "How the evidence gate's 0.55 similarity threshold behaves, recomputed from saved results.\n\nThe threshold (app/evidence.py, SEMANTIC_THRESHOLD) was set by hand when the gate was built\n(commit 5d65e20, November 2, 2026) and was never calibrated. This script makes no model calls:\n\n  admissions  counts, in the saved policy runs, how many evidence passages the gate admitted by\n              shared content words and how many by similarity alone\n  sweep       re-decides the 18 RQ3 questions under the current (v2) gate at other thresholds.\n              A question that shares a content word with a passage passes at any threshold and one\n              with no content words is refused at any threshold; otherwise it passes when its best\n              name-free similarity (saved as best_similarity) reaches the threshold.\n\nThe sweep explains the threshold; it is post hoc on the same 18 questions the RQ3 results report,\nso picking a new value from it would be tuning on the evaluation data.",
+ "sources": {
+  "evaluations/rq3/results-minilm.json": "77d850139aafb93507fecf8f57d406143216c98cb390cd5b97d0a0917eca112a",
+  "evaluations/quality/results-dev-minilm-offline.json": "14b2510f9829c89b6b90a5f26169ced0249acc72a06cb967687b993e5c969cac",
+  "evaluations/quality/results-test-minilm-offline.json": "9e5b9926ebadcf261d0d86371648fac958bd6b09851b9ac98696d290c8ff9dfe",
+  "evaluations/quality/results-test-minilm-live.json": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55"
+ },
+ "admissions": {
+  "evaluations/quality/results-dev-minilm-offline.json": {
+   "term_overlap": 56,
+   "semantic_similarity": 0
+  },
+  "evaluations/quality/results-test-minilm-offline.json": {
+   "term_overlap": 55,
+   "semantic_similarity": 0
+  },
+  "evaluations/quality/results-test-minilm-live.json": {
+   "term_overlap": 55,
+   "semantic_similarity": 0
+  }
+ },
+ "rq3_questions": 18,
+ "rq3_rules": {
+  "below_gate": 8,
+  "term_overlap": 10
+ },
+ "nearest_refused": {
+  "id": "rq3-10",
+  "question": "What is Cobalt Secure Ground's fuel surcharge this month?",
+  "answerable": false,
+  "best_similarity": 0.5494
+ },
+ "sweep": [
+  {
+   "threshold": 0.3,
+   "correct": 10,
+   "unanswerable_passed": 8,
+   "answerable_refused": 0
+  },
+  {
+   "threshold": 0.35,
+   "correct": 10,
+   "unanswerable_passed": 8,
+   "answerable_refused": 0
+  },
+  {
+   "threshold": 0.4,
+   "correct": 12,
+   "unanswerable_passed": 6,
+   "answerable_refused": 0
+  },
+  {
+   "threshold": 0.45,
+   "correct": 15,
+   "unanswerable_passed": 3,
+   "answerable_refused": 0
+  },
+  {
+   "threshold": 0.5,
+   "correct": 16,
+   "unanswerable_passed": 2,
+   "answerable_refused": 0
+  },
+  {
+   "threshold": 0.55,
+   "correct": 17,
+   "unanswerable_passed": 1,
+   "answerable_refused": 0
+  },
+  {
+   "threshold": 0.6,
+   "correct": 17,
+   "unanswerable_passed": 1,
+   "answerable_refused": 0
+  },
+  {
+   "threshold": 0.65,
+   "correct": 17,
+   "unanswerable_passed": 1,
+   "answerable_refused": 0
+  },
+  {
+   "threshold": 0.7,
+   "correct": 17,
+   "unanswerable_passed": 1,
+   "answerable_refused": 0
+  },
+  {
+   "threshold": 0.75,
+   "correct": 17,
+   "unanswerable_passed": 1,
+   "answerable_refused": 0
+  },
+  {
+   "threshold": 0.8,
+   "correct": 17,
+   "unanswerable_passed": 1,
+   "answerable_refused": 0
+  }
+ ]
+}

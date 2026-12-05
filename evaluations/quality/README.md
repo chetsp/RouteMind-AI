@@ -151,7 +151,10 @@ python -m evaluations.rq1.run --backend minilm --output evaluations/rq1/results-
 
 ```bash
 python -m evaluations.rq3.run --backend minilm --output evaluations/rq3/results-minilm.json
+python -m evaluations.rq3.threshold_sweep   # no model calls; writes evaluations/rq3/results-threshold-sweep.json
 ```
+
+The 0.55 threshold was set by hand in 5d65e20 and never calibrated. `threshold_sweep` shows that in the saved runs no passage was admitted by similarity alone, and re-decides the RQ3 questions at thresholds from 0.30 to 0.80 (any value from 0.55 up gives the same result; the nearest refused unanswerable question scores 0.549). It is post hoc on the evaluation questions, so do not pick a new threshold from it.
 
 The gate (`app/evidence.py`, now `term-overlap-or-name-free-learned-cosine-0.55-v2`) used to drop every word found in any carrier name (freight, pallet, industrial), which refused answerable questions. It now drops only words that occur nowhere but in names, and compares the 0.55 threshold with similarity computed after removing carrier names from both the question and the passage. `evaluations/rq3/questions.json` holds 18 new policy questions (9 answerable). The runner scores the old (v1) and current (v2) gates and records which rule decided each question. MiniLM: 0.94 for both; the v2 error is rq3-17, an unanswerable question that shares the word "freight". Hash: v1 1.00, v2 0.94. On the cases.json development split the MiniLM gate proxy rose from 0.88 to 1.00.
 
