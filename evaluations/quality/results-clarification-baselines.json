@@ -1,0 +1,90 @@
+{
+ "design": "Clarification decisions against trivial baselines, recomputed from saved parser reports.\n\nA parser that always asks a question scores clarification accuracy equal to the share of\nrequests that need one; a parser that never asks scores the share that do not. A parser\nreturning no fields at all behaves like \"always ask\" on new requests, because a missing\norigin, destination or pallet count makes the app ask. Clarification accuracy is only\ninformative next to these two numbers, so this script reports both for every saved RQ2 run\nand splits each parser's errors into missed questions and unnecessary questions.\nIt makes no model calls:",
+ "sources": {
+  "results-parser-paired-test-live.json": "2e5a6bbd3b8093d2cac3085ad7edc500795465111156c70163f9ee02d741ce69",
+  "results-hard-gemini-live.json": "c0a52a948d6489f5cb7115fbc655fc462594b7fcf67814a54e289e76c6fccdd6",
+  "results-hard-rules-offline-after-open-items.json": "63347c6116a54203bcb8e5c7d3b6a7c94ed5ccb579ceeb78bc4fb04b238f8469",
+  "results-fresh-gemini-live.json": "21a31701b2e94e8fee421ff14b4130cb7e7c9372213bb3f00db78a760c5aa17d",
+  "results-fresh-rules-offline-final.json": "dc3e61bf518c2798c59d96a5bc57ba4072b09c9999798fa9d69450129c072680"
+ },
+ "sets": {
+  "test_split": {
+   "gemini": {
+    "cases": 32,
+    "need_question": 16,
+    "failures": 0,
+    "asked_when_needed": 16,
+    "missed_question": 0,
+    "unnecessary_question": 10,
+    "correctly_no_question": 6,
+    "accuracy": 0.6875,
+    "always_ask_accuracy": 0.5,
+    "never_ask_accuracy": 0.5
+   },
+   "rules": {
+    "cases": 32,
+    "need_question": 16,
+    "failures": 0,
+    "asked_when_needed": 16,
+    "missed_question": 0,
+    "unnecessary_question": 0,
+    "correctly_no_question": 16,
+    "accuracy": 1.0,
+    "always_ask_accuracy": 0.5,
+    "never_ask_accuracy": 0.5
+   }
+  },
+  "hard": {
+   "gemini": {
+    "cases": 48,
+    "need_question": 18,
+    "failures": 0,
+    "asked_when_needed": 13,
+    "missed_question": 5,
+    "unnecessary_question": 10,
+    "correctly_no_question": 20,
+    "accuracy": 0.6875,
+    "always_ask_accuracy": 0.375,
+    "never_ask_accuracy": 0.625
+   },
+   "rules": {
+    "cases": 48,
+    "need_question": 18,
+    "failures": 0,
+    "asked_when_needed": 18,
+    "missed_question": 0,
+    "unnecessary_question": 0,
+    "correctly_no_question": 30,
+    "accuracy": 1.0,
+    "always_ask_accuracy": 0.375,
+    "never_ask_accuracy": 0.625
+   }
+  },
+  "fresh": {
+   "gemini": {
+    "cases": 30,
+    "need_question": 8,
+    "failures": 0,
+    "asked_when_needed": 7,
+    "missed_question": 1,
+    "unnecessary_question": 6,
+    "correctly_no_question": 16,
+    "accuracy": 0.7666666666666667,
+    "always_ask_accuracy": 0.26666666666666666,
+    "never_ask_accuracy": 0.7333333333333333
+   },
+   "rules": {
+    "cases": 30,
+    "need_question": 8,
+    "failures": 0,
+    "asked_when_needed": 8,
+    "missed_question": 0,
+    "unnecessary_question": 1,
+    "correctly_no_question": 21,
+    "accuracy": 0.9666666666666667,
+    "always_ask_accuracy": 0.26666666666666666,
+    "never_ask_accuracy": 0.7333333333333333
+   }
+  }
+ }
+}
