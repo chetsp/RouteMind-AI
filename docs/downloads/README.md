@@ -46,7 +46,7 @@ Report prepared November 14, 2026, covering motivation, three directly relevant 
 
 ## Technical document reformatted to the course report requirements
 
-Section 3.4.2, added December 3, 2026, reports the final offline results (parser, RQ1 paraphrase retrieval, RQ3 evidence gate) and limitations. Reorganizes the uploaded technical PDF into Description/Motivation, Related Work (three papers), Project Plan (Datasets, Implementation, Resources, Evaluation), Team Work/Timeline and References. Retains the source architecture figure and core technical details. Team contacts/roles are confirmed; future work, costs and timeline dates remain proposed.
+Section 3.4.2, added December 3, 2026, reports the final offline results (parser, RQ1 paraphrase retrieval, RQ3 evidence gate) and limitations. Sections 3.4.3–3.4.6, added December 5, 2026, report the live Gemini parser and policy runs, Ragas (including a free-form baseline comparison and graded rubric scoring), the two-reviewer human-review design, answers to the research questions and limitations; section 4 records actual contributions and the timeline. Reorganizes the uploaded technical PDF into Description/Motivation, Related Work (three papers), Project Plan (Datasets, Implementation, Resources, Evaluation), Team Work/Timeline and References. Retains the source architecture figure and core technical details. Team contacts and roles are confirmed; the human ratings are pending.
 
 - [Word report](https://github.com/chetsp/RouteMind-AI/raw/refs/heads/main/docs/downloads/RouteMind_AI_Reformatted_Project_Report.docx)
 - [PDF report](https://github.com/chetsp/RouteMind-AI/raw/refs/heads/main/docs/downloads/RouteMind_AI_Reformatted_Project_Report.pdf)

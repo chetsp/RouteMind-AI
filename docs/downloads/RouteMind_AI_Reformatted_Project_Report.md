@@ -1,12 +1,12 @@
 # RouteMind AI: Conversational Freight Planning with Verifiable Routes and Cited Evidence
 
-**Project report — reformatted from the supplied technical document | November 14, 2026**
+**Final project report | December 5, 2026 (checkpoint version reformatted from the supplied technical document, November 14, 2026)**
 
 **Chetana Patel** — cpatel9@gmu.edu  
 **Dilara Siraeva** — dsiraeva@gmu.edu  
 **Minh N Phan** — mphan20@gmu.edu  
 
-**Planning note:** Team contacts and checkpoint roles are confirmed. The final course deadline is pending; future assignments, resources and dates are proposed.
+**Status note:** Team contacts and roles are confirmed. Final offline results are in 3.4.2 and live Gemini and Ragas results in 3.4.3; human ratings (3.4.4) are pending.
 
 ## 1. Project Description and Motivation
 
@@ -30,7 +30,7 @@ Lewis et al. (2020), Retrieval-Augmented Generation for Knowledge-Intensive NLP 
 
 Reimers and Gurevych (2019), Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks [2]. The authors develop sentence representations using siamese/triplet network structures so that semantic similarity can be computed efficiently with cosine similarity. They evaluate the representations on semantic textual similarity and transfer tasks. RouteMind uses an off-the-shelf MiniLM sentence-embedding model for local retrieval rather than training a new Sentence-BERT model or claiming to reproduce its benchmark results. Our evaluation instead examines whether semantic similarity, combined with BM25, retrieves useful freight-policy evidence and where exact keyword matching remains stronger.
 
-Es, James, Espinosa Anke and Schockaert (2024), RAGAs: Automated Evaluation of Retrieval Augmented Generation [3]. RAGAs introduces reference-free evaluation of retrieval-augmented systems across retrieved context and generated-answer quality. It uses automated metrics to support evaluation when exhaustive human reference answers are unavailable. RouteMind has an optional Ragas adapter for faithfulness, context precision without reference and a binary relevance critic, complemented by deterministic route checks and a proposed human review. Unlike an automated-only quality claim, we will disclose judge bias, missing scores and the fact that verbatim quotation can make faithfulness high even when an answer is incomplete or irrelevant.
+Es, James, Espinosa Anke and Schockaert (2024), RAGAs: Automated Evaluation of Retrieval Augmented Generation [3]. RAGAs introduces reference-free evaluation of retrieval-augmented systems across retrieved context and generated-answer quality. It uses automated metrics to support evaluation when exhaustive human reference answers are unavailable. RouteMind has an optional Ragas adapter for faithfulness, context precision without reference and a binary relevance critic, complemented by deterministic route checks, graded rubric scoring and a two-reviewer human review. Unlike an automated-only quality claim, we disclose judge bias, missing scores and the fact that verbatim quotation can make faithfulness high even when an answer is incomplete or irrelevant.
 
 ## 3. Project Plan
 
@@ -42,11 +42,11 @@ Es, James, Espinosa Anke and Schockaert (2024), RAGAs: Automated Evaluation of R
 | 58 short passages: 50 carrier sections, 4 handling notes, 4 generic planning cases | Available in the repository; authored synthetic text | Document retrieval, policy Q&A and evidence-quality tests. Five carrier sections are near-duplicates. |
 | 100 planning regressions; 60 retrieval queries; 16 earlier NLP paraphrases | Available as JSON in evaluations/ | Known-result checks and comparisons of dense, BM25, hybrid and token-coverage ranking. |
 | Quality suite: 64 NLP cases and 50 policy questions | Available in evaluations/quality/cases.json; 32/32 NLP and 25/25 policy development/test splits | Micro entity metrics, clarification checks, policy retrieval and evidence-gate proxies. |
-| Additional independently written requests and policy questions | Planned, not collected: 30 NLP requests (10 per member) and 18 policy questions (6 per member) | Reduce dependence on existing shared templates; include negation, missing facts, conflicting requirements and paraphrases. |
+| New sets: 48 hard and 30 fresh requests, 30 exact/paraphrased question pairs (RQ1), 18 policy questions (RQ3) | Collected in evaluations/; written by one member, labels reviewed by another, frozen with SHA256 hashes | Parser coverage of typos, places, casual phrasing, relative times and follow-ups; paraphrase robustness; evidence-gate analysis. |
 
 Existing operational data is generated or authored by the project, not obtained from a real carrier or customer. Familiar US location names do not make the services real. Access to the existing synthetic corpus and labels is confirmed; access to private contracts, real shipment records or licensed carrier APIs is neither required nor assumed. The pretrained all-MiniLM-L6-v2 model is a public model artifact [4], not a freight dataset or a model trained by the team.
 
-For the additional set, each member will author examples independently, and another member will verify labels before model evaluation. A provisional split is 20/10 development/test NLP cases and 12/6 policy cases, grouped by scenario or document family rather than random paraphrase. The exact manifest will be frozen before testing; test cases will not be used for threshold tuning. Any new corpus passages will remain clearly fictional and reviewed, with versions and dates where available; public carrier documents would require separate provenance and usage checks.
+The new sets were written by one member, and a second member reviewed their labels before the live runs. They were frozen on December 3 (evaluations/FROZEN.sha256). They have no development/test split: the hard request set guided parser development and the first run of the fresh set exposed further gap categories, so both are reported as coverage sets, not held-out tests (3.4.2). The original template splits (32/32 NLP, 25/25 policy) remain the held-out test for the live runs. No new corpus passages or public carrier documents were added.
 
 Current labels are synthetic, templates overlap and test labels are visible in the repository. These limitations prevent claims of general operational accuracy. Planning cases are generic notes, not detailed historical shipments. Customer-email ingestion and live external data remain deferred.
 
@@ -61,7 +61,7 @@ The implemented planning flow is browser → FastAPI → LangGraph parse → val
 | Software / component | Implemented responsibility | Future work / boundary |
 | --- | --- | --- |
 | Python 3.12; FastAPI; Pydantic | Typed request validation, API endpoints and static frontend | No production user login or tenant authorization. |
-| PydanticAI; optional Gemini/OpenAI | Typed requirement extraction and policy-passage selection | Hosted answer quality remains unmeasured in saved offline results. |
+| PydanticAI; optional Gemini/OpenAI | Typed requirement extraction and policy-passage selection | Live runs use gemini-3.5-flash-lite; results in 3.4.3. |
 | LangGraph; SQLite checkpoints | Stateful parsing, validation, retrieval, search, verification and explanation | Clarifications reinvoke saved state; no automatic mid-node crash replay. |
 | SQLAlchemy; PostgreSQL / SQLite | Authoritative schedules, prices, capacities, capabilities and saved request state | Combined schedules and JSON plans simplify the MVP schema. |
 | MiniLM / ONNX; ChromaDB; BM25; RRF | Local embeddings, semantic/keyword retrieval and rank fusion | Token-coverage reranker exists; a cross-encoder does not. |
@@ -103,9 +103,9 @@ Docker Compose runs PostgreSQL and a non-root API with retained SQL/evidence/che
 
 #### 3.2.5 Remaining implementation and design choices
 
-The original technical document’s deterministic route explanations, custom responsive frontend, bounded exhaustive search and simplified schema remain intentional choices. They replace the proposal’s LLM numerical explanations, Streamlit UI, dominance-pruned search and more normalized schema without removing the core user flow. An optional Ragas adapter, paired parser comparison and independent reviewer pack were subsequently added after baseline 5d65e20; this updates the attachment’s older “Ragas not implemented” statement, but does not imply that live Ragas scores now exist.
+The original technical document’s deterministic route explanations, custom responsive frontend, bounded exhaustive search and simplified schema remain intentional choices. They replace the proposal’s LLM numerical explanations, Streamlit UI, dominance-pruned search and more normalized schema without removing the core user flow. An optional Ragas adapter, paired parser comparison and independent reviewer pack were subsequently added after baseline 5d65e20; this updates the attachment’s older “Ragas not implemented” statement. Live Ragas scores are reported in 3.4.3.
 
-The remaining required work is to add independently written examples, run controlled model/judge comparisons, extend the reviewer assignment for three team members, collect human ratings and analyze failure cases. Cross-encoder deployment, public real-time feeds, customer-email ingestion, fleet/multimodal optimization and production hardening are deferred. No model training or autonomous carrier mutation is proposed for this final scope.
+Of the work that remained at the checkpoint, the new examples, the controlled model and judge comparisons and the review packs are complete; the human ratings and their analysis remain. Cross-encoder deployment, public real-time feeds, customer-email ingestion, fleet/multimodal optimization and production hardening are deferred. No model training or autonomous carrier mutation is proposed for this final scope.
 
 ### 3.3 Resources
 
@@ -114,12 +114,12 @@ The remaining required work is to add independently written examples, run contro
 | CPU and memory | Planning estimate: a 4-logical-core machine with 8 GB RAM; serialize model/judge calls | Existing cloud workspace and prior CPU-only application/test execution are verified; future exclusive quotas and each member’s hardware are not confirmed. |
 | Storage | Plan for about 10 GB free for environments, container images, cached weights and reports | Repository and sample data are accessible; this is a planning allowance, not measured peak consumption. |
 | GPU / ORC Hopper | No GPU needed for the baseline: small local embeddings and deterministic routing; no training | Hopper access/allocation has not been confirmed and is not assumed. It is optional only if a later experiment requires acceleration. |
-| Hosted LLM / judge | Provider-specific API access; start with 10 paired parsing cases and at most 10 answered outputs for judging | Local keys, account quotas and a spending ceiling require team confirmation. No live credential is configured in the inspected cloud environment. |
-| Human review | Proposed 10 outcomes per member; one calibration discussion and independent scoring | All three members are proposed reviewers; participation and scheduling require confirmation. |
+| Hosted LLM / judge | Gemini API: extraction and policy reading (gemini-3.5-flash-lite), judge (gemini-3.1-pro-preview), embeddings (gemini-embedding-001) | One paid key held locally by the member running the live experiments, funded by Google AI Ultra monthly API credits; never committed. |
+| Human review | 10 outcomes per reviewer, 5 shared; independent scoring | Two reviewers, Minh and Dilara. |
 
-A provisional API allowance of USD 10–20 is proposed for a small pilot, subject to team approval and current provider pricing; it is not an approved budget or guaranteed cost estimate. The existing policy runner also performs extraction, and Ragas may issue several judge calls per answer/context, so “10 answers” does not mean only 10 API calls. We will record actual requests/tokens where available, keep concurrency/retries/output limits bounded and check spend before expanding the run. Command-line limits are not a monetary spending cap.
+The live runs made about 190 extraction and policy-reading calls and roughly 400 judge calls (Ragas issues several judge calls per answer and context). Calls were serial, with one retry, timeouts and output limits; command-line limits are not a monetary cap, so spend was checked in the provider console and is not recorded in the repository.
 
-Resources will be obtained from team-owned machines and the existing managed workspace first, with provider accounts for the explicitly enabled hosted experiments. If credentials, budget or quotas cannot be secured, we will deliver the offline comparison and mark live columns unmeasured rather than inventing results.
+All runs used team members' own machines and the Gemini API; no GPU or ORC Hopper allocation was needed.
 
 ### 3.4 Evaluation
 
@@ -129,17 +129,17 @@ Resources will be obtained from team-owned machines and the existing managed wor
 | Retrieval | Existing 60-query labels plus new policy questions; dense, BM25, hybrid and token-coverage ablations | Recall@5, MRR, nDCG@5; report gold-set size and near-duplicate limitations. |
 | Feasibility and optimality | Handcrafted fixtures, independent exhaustive oracle on small random networks, adversarial constraints | Feasible-route accuracy, optimal-route agreement, cost/time recomputation and constraint-violation counts. |
 | Policy answers and abstention | Saved live policy responses, answerable/unanswerable labels, missing/stale/conflicting sources | Gold-source citation precision; exact-quote validity; inappropriate answers/abstentions; judged relevance and failed-call counts. |
-| Ragas judge | Up to 10 eligible live answered outputs; explicit provider/model and input hash | Faithfulness, context precision without reference, binary answer relevance via AspectCritic; nulls and per-metric denominators retained. |
-| Human review | Proposed 3 members × 10 outcomes; 6 shared + 4 unique per person = 18 unique outcomes | 1–5 relevance/grounding/completeness/clarity; decision appropriateness; unsupported statements; pairwise raw agreement and weighted kappa on overlap. |
+| Ragas judge | 9 live test-split answers; 16 answers from an app versus free-form-baseline comparison on the 18 RQ3 questions | Faithfulness, context precision without reference, binary answer relevance; 1–5 rubric scores per review criterion and embedding-based response relevancy; nulls and denominators retained. |
+| Human review | 2 members × 10 live outcomes; 5 shared + 5 unique per person = 15 unique outcomes | 1–5 relevance/grounding/completeness/clarity; decision appropriateness; unsupported statements; raw agreement and weighted kappa on the shared outcomes. |
 | Usability / performance | Representative browser workflows and serial end-to-end samples | Task completion, errors, observed latency P50/P95 and qualitative case studies; not claimed productivity or savings. |
 
 Quantitative safeguards. Both parsers receive identical inputs and labels; a failed LLM call is not hidden by a rules fallback or credited as a correct clarification. Retrieval, parsing and route correctness are measured separately. Judges score the actual displayed passages, not an invented answer; abstentions/retrieval-only responses are excluded from answer faithfulness instead of receiving perfect scores. Failed/NaN judge outputs remain null, and report/model/dataset identifiers make the run auditable.
 
 Qualitative protocol. Before formal rating, reviewers will discuss a small calibration example excluded from the scored pack, then rate independently without seeing gold labels, aggregate scores or one another’s ratings. No-answer outcomes use N/A for answer-only grounding/completeness fields while decision appropriateness is still rated. Reviewers see retrieved context, so a completeness rating cannot prove that the entire knowledge base contains no omitted policy. Disagreements will be discussed after independent submissions and summarized as case studies.
 
-Two reviewers, Minh and Dilara, rate 10 cases each: 5 shared and 5 unique per person (see 3.4.2). Twenty ratings over 15 unique outcomes form an exploratory review, not 20 independent examples or a population hallucination estimate. Weighted kappa will be reported only when defined; constant matching ratings may yield perfect raw agreement but undefined kappa.
+Two reviewers, Minh and Dilara, rate 10 cases each: 5 shared and 5 unique per person (see 3.4.4). Twenty ratings over 15 unique outcomes form an exploratory review, not 20 independent examples or a population hallucination estimate. Weighted kappa will be reported only when defined; constant matching ratings may yield perfect raw agreement but undefined kappa.
 
-Evidence available at this checkpoint. Saved offline quality reports show rules entity F1 and clarification accuracy of 1.00 on 32 test requests, policy response-evidence recall of 0.90, and a test relevance-gate proxy of 0.96 for MiniLM. The MiniLM development gate proxy is 0.88, demonstrating false admissions remain possible. These are synthetic/template results; response-evidence recall is not Recall@5, and the gate proxy is not answer correctness. Automated route tests, browser checks and Ragas API compatibility checks with fake chat exist, but actual live-model/Ragas scores and completed human ratings remain unmeasured. No new experiment is claimed by preparation of this report.
+Evidence at the November 14 checkpoint. Saved offline quality reports show rules entity F1 and clarification accuracy of 1.00 on 32 test requests, policy response-evidence recall of 0.90, and a test relevance-gate proxy of 0.96 for MiniLM. The MiniLM development gate proxy is 0.88, demonstrating false admissions remain possible. These are synthetic/template results; response-evidence recall is not Recall@5, and the gate proxy is not answer correctness. Automated route tests, browser checks and Ragas API compatibility checks with fake chat exist, but live-model and Ragas scores and human ratings had not yet been measured. The final runs are reported in 3.4.2–3.4.5.
 
 #### 3.4.1 Recorded baseline results and reproducibility
 
@@ -152,13 +152,13 @@ Evidence available at this checkpoint. Saved offline quality reports show rules 
 
 The uploaded document records 107 tests passing on each of SQLite and PostgreSQL at its historical baseline. Its earlier MiniLM retrieval Recall@5 values are dense 0.9500, BM25 0.9667, hybrid 0.9633 and token-coverage reranking 0.9467 on 60 synthetic queries. These figures are retained as dated regression evidence, not newly rerun experiments or proof that hybrid search is always best. Verbatim quotation can make faithfulness high without answering a question completely.
 
-Reproduction uses pytest, evaluations.run and evaluations.quality.run; paired parsing, optional judging and rating aggregation are documented in evaluations/quality/REVIEW_GUIDE.md. Offline mode never calls hosted models, even when credentials are configured. Live generation and judging require explicit flags and local keys; reports retain dataset/model provenance and missing-score counts. No live Gemini/OpenAI or Ragas score, completed human review, isolated production latency or actual savings is asserted by this report.
+Reproduction uses pytest, evaluations.run and evaluations.quality.run; paired parsing, optional judging and rating aggregation are documented in evaluations/quality/REVIEW_GUIDE.md. Offline mode never calls hosted models, even when credentials are configured. Live generation and judging require explicit flags and local keys; reports retain dataset/model provenance and missing-score counts. Live Gemini and Ragas results are reported in 3.4.3; the human review is pending, and no isolated production latency or actual savings is claimed.
 
 Final analysis will report denominators, failures, paired disagreements and representative successes/failures. We will not claim that RAG is the only solution, that a language model must beat rules, that verbatim citations guarantee completeness, or that the prototype has produced real financial savings.
 
-#### 3.4.2 Final offline results and limitations (December 3, 2026)
+#### 3.4.2 Final offline results (December 3, 2026)
 
-All runs below are offline: no Gemini, OpenAI or Ragas calls were made, so the live-model parser comparison, live policy answers and Ragas scores are not run. The automated suite has 201 passing tests on SQLite (PostgreSQL was not re-run). The eight evaluation case files were frozen on December 3 with SHA256 hashes in evaluations/FROZEN.sha256, checked by scripts/freeze_cases.py and by a test.
+All runs in this subsection are offline; the live runs follow in 3.4.3. The eight evaluation case files were frozen on December 3 with SHA256 hashes in evaluations/FROZEN.sha256, checked by scripts/freeze_cases.py and by a test; a second team member reviewed the labels of the new sets. The automated suite now has 206 passing tests on SQLite (one opt-in MiniLM test is skipped by default); the PostgreSQL suite runs in CI.
 
 | Final offline run | Before | After |
 | --- | --- | --- |
@@ -168,7 +168,7 @@ All runs below are offline: no Gemini, OpenAI or Ragas calls were made, so the l
 | Test split policy recall / gate proxy, Hash | 0.90 / 0.96 | 1.00 / 1.00 |
 | Test split policy recall / gate proxy, MiniLM | 0.90 / 0.96 | 1.00 / 1.00 |
 
-Parser changes. The rules parser now keeps "like 20 pallets" as a count, reads misspelled units (palets, palettes), "Chi-town to NY", "no layovers", money in number words ("fifteen hundred bucks", "two and a half grand", "don't go over 1500"), "yesterday" as urgency, and bare follow-ups such as "nah make it 14". Required stops ("via Dallas", "swing by Denver on the way") keep the origin and destination and ask a question, because the planner chooses transfers itself; split deliveries keep the origin and ask which destination to plan. The fresh set is no longer fully held out: its first run exposed these gap categories. The parser was not changed after the final fresh run. The one remaining fresh miss, "budget is like fifteen hundred bucks", asks a question instead of using the amount. The one hard-set miss is a label question: the label for a split pickup omits the 6-pallet count.
+Parser changes. The rules parser now keeps "like 20 pallets" as a count, reads misspelled units (palets, palettes), "Chi-town to NY", "no layovers", money in number words ("fifteen hundred bucks", "two and a half grand", "don't go over 1500"), "yesterday" as urgency, and bare follow-ups such as "nah make it 14". Required stops ("via Dallas", "swing by Denver on the way") keep the origin and destination and ask a question, because the planner chooses transfers itself; split deliveries keep the origin and ask which destination to plan. Neither request set is held out: the hard set guided these changes, the first fresh-set run exposed the remaining gap categories, and the Gemini extraction prompt quotes phrases that also occur in them ("chi 2 atl", "3k tops", "Vegas"). Their scores show coverage of these phrasing categories, not accuracy on unseen requests. The parser was not changed after the final fresh run. The one remaining fresh miss, "budget is like fifteen hundred bucks", asks a question instead of using the amount. The one hard-set miss is a label question: the label for a split pickup omits the 6-pallet count.
 
 RQ1, paraphrase robustness. The five copies of each carrier profile were merged into one passage for this experiment (18 passages), and 30 exact/paraphrased question pairs were written, with no carrier names in the paraphrases. Hit@1 (MiniLM):
 
@@ -184,36 +184,76 @@ Paraphrasing cuts every retriever's hit@1 by about half or more. Dense retrieval
 
 RQ3, evidence gate. The gate used to drop every word that appears in any carrier name, such as freight, pallet and industrial, which refused an answerable question. It now drops only words that occur nowhere but in names, and its 0.55 semantic threshold compares the question and passage with carrier names removed, so naming a carrier no longer lifts an unrelated question over the threshold. On the development split the MiniLM gate proxy rose from 0.88 to 1.00. On 18 new policy questions (9 answerable, 9 not) the gate scored 0.94 with MiniLM for both versions. The new error is informative: "Does Mesa Value Freight give a discount on freight booked a month ahead?" passes on the shared word "freight". The analysis records which rule decided each question (no content words, term overlap, semantic similarity or below the gate). The RQ3 hypothesis should therefore say that the gate screens relevance by shared content words and name-free similarity; it does not establish that a passage answers the question.
 
-Human review. Two reviewers, Minh and Dilara, rate 10 cases each, 5 shared and 5 unique (20 ratings over 15 cases); the pack generator also supports three or more reviewers and reports pooled and pairwise weighted kappa. Offline rehearsal packs were generated from the test split. No ratings have been collected yet.
+#### 3.4.3 Live Gemini and Ragas results (December 5, 2026)
 
-Limitations. All data is synthetic, and the new RQ1 pairs and RQ3 questions were drafted by one author and need teammate review before they count as independent. The RQ1 and RQ3 sets are small (30 pairs, 18 questions), so differences of one or two cases are not meaningful. Required stops and split deliveries are asked about, not planned. Without live runs, answer quality, grounding, cost and latency of the Gemini parser remain unmeasured.
+Setup. Google no longer serves gemini-2.5-flash or gemini-2.5-pro to new API keys (HTTP 404), so the live runs use gemini-3.5-flash-lite, Google's suggested replacement at the same price tier, for extraction and policy reading. Ragas 0.2.15 uses gemini-3.1-pro-preview as judge and gemini-embedding-001 for embeddings. Each run below was executed once on the frozen case files, with no parser, prompt or threshold change between runs. The client retries a failed model call once (25-second timeout); a call that still fails counts as a failure and receives no credit. No extraction or policy-reading call failed. Two Windows-only problems were fixed before the runs: evaluation JSON is now stored with LF line endings so frozen hashes match on every operating system, and the runners no longer lose their report when Windows cannot delete the temporary ChromaDB folder.
 
-## 4. Team Work and Timeline Clarification
+RQ2, rules versus Gemini on identical inputs and labels:
 
-### 4.1 Contribution to This Checkpoint and Final Collaboration
-
-Verified team-level checkpoint outputs include the working shipment planner, synthetic datasets, hybrid retrieval, source-backed policy flow, SQL verification, conversational revisions, data explorer, evidence safeguards, evaluation runners and presentation materials. These deliverables are visible in the repository. The team has confirmed the checkpoint responsibilities below: Chetana led implementation, Dilara led evaluation, and Minh led data. These are member-reported contributions; the report does not infer task-level effort or ownership from Git author names.
-
-| Member | Actual contribution to this checkpoint | Proposed final-project responsibility |
+| Request set | Rules: exact fields / entity F1 / clarification | Gemini 3.5 Flash-Lite: exact fields / entity F1 / clarification |
 | --- | --- | --- |
-| Chetana Patel | Implementation (confirmed by the team) | Application/conversation integration and paired parsing evaluation; contribute data labels, human review, report writing and peer review. |
-| Dilara Siraeva | Evaluation (confirmed by the team) | Retrieval/evidence experiments and Ragas analysis; contribute data labels, human review, report writing and peer review. |
-| Minh N Phan | Data (confirmed by the team) | Data curation, provenance and label validation; contribute routing gold-case verification, human review, report writing and peer review. |
+| Test split (32 template requests) | 1.00 / 1.00 / 1.00 | 0.78 / 0.96 / 0.69 |
+| Hard set (48) | 0.98 / 1.00 / 1.00 | 0.75 / 0.95 / 0.69 |
+| Fresh set (30) | 0.97 / 0.99 / 0.97 | 0.87 / 0.96 / 0.77 |
 
-Workload proposal: each member contributes approximately five hours per week for four weeks (about 20 hours each; 60 team hours total), subject to availability. Each person will author 10 new NLP requests and six policy questions, review 10 policy outcomes, implement or validate a technical component, write their methods/results section and peer-review another section. Responsibilities rotate for integration, so one person is not left with all implementation or final writing. Actual effort and deliverable ownership should be recorded in a shared task log and reviewed weekly. These are proposed allocations, not confirmed commitments or completed contributions.
+Gemini's extracted values are almost always correct (precision 0.93–1.00), but it misses fields, and its clarification decisions are the weak point, in opposite directions. On the template test split it asks 10 unnecessary questions out of 32; on the hard and fresh sets it proceeds without asking in 18 of 48 and 8 of 30 requests that need a question, such as vague places, relative times and required stops. Median latency is 0.70 s per request for Gemini and about 2 ms for rules. On these data the answer to RQ2 is negative: typed LLM extraction did not improve interpretation or clarification over the rules parser. The comparison favours the rules parser, which was developed against the hard set and the gap categories found in the fresh set, so it is not evidence that rules generalize better to unseen requests.
 
-### 4.2 Concrete Provisional Timeline
+Policy answers, test split (25 questions, live). Answerable retrieval recall is 1.00 and gold-source citation precision 1.00, with no unsupported source selection. All 15 unanswerable questions were refused, and 9 of the 10 answerable questions received cited findings. The gate proxy is 0.96 rather than the offline 1.00 for one reason: for policy-08-1 the model flagged a conflict among Harbor General's near-duplicate "service note" passages, which differ only in their note number, so the app showed no answer and asked for review. The duplicated corpus, not the gate, caused this false conflict.
 
-The final course deadline has not been provided. The following concrete four-week schedule starts Monday, November 16, 2026 and must be adjusted to the instructor’s actual deadline. Dates below are proposed milestones, not an assertion that the submission is due December 13.
+Ragas. Three judged runs, each executed once:
 
-| Dates | Milestone / exit evidence | Shared responsibility |
-| --- | --- | --- |
-| Nov 16–22, 2026 | Confirm deadline, availability and budget; independently author/verify labels; freeze development/test manifest and baseline settings | All: about 5 hours each. Chetana coordinates parser cases; Dilara policy cases; Minh dataset provenance, split checks and routing gold cases. |
-| Nov 23–29, 2026 | Run paired parsing and retrieval ablations; execute capped live policy/Ragas pilot if access is confirmed; save model/version/failure records | All: about 5 hours each. Each lead owns a technical evaluation and another member checks its output. |
-| Nov 30–Dec 6, 2026 | Extend reviewer assignments to three people; calibrate, independently rate 10 outcomes each, compute agreement and analyze failure cases | All: about 5 hours each. Keep calibration separate and do not tune on final test cases. |
-| Dec 7–13, 2026 | Freeze code; perform final test-split run, reproduce results, complete limitations and report; rehearse integrated demonstration | All: about 5 hours each. Each writes a section and reviews another; team jointly approves final claims. |
+1. Test split, original metrics. The 9 answered outputs scored 1.00 on faithfulness (8 scored, one judge parse failure kept as missing), context precision without reference and answer relevance; the 16 abstentions are excluded.
+2. Harder questions with a baseline. Because run 1 saturated, the 18 paraphrased RQ3 questions were answered by the app and by a free-form RAG baseline: the same model and the top 8 retrieved passages, no gate, a short answer in its own words or a statement that the passages do not say. Both answered the same 8 answerable questions and refused the other 10, including all 9 unanswerable ones; both missed "Can Glacier Cold Chain keep my frozen fish cold?". All 16 answers again scored 1.00 on the three metrics (two judge failures kept as missing).
+3. Graded scoring of the same 25 answers, without generating new ones: Ragas RubricsScore from 1 to 5 for each human-review criterion, using the anchors of the review guide, and Ragas ResponseRelevancy, which compares questions generated from the answer with the real question by embedding similarity.
 
-If time or provider access is limited, preserve routing correctness, honest result reporting and independent review of available outcomes. Reduce the number of optional judge/ablation runs rather than manufacturing missing scores. Public live-data integration, cross-encoder deployment and fleet/multimodal extensions are deferred beyond the required scope.
+| Answers scored | Relevance | Grounding | Completeness | Clarity | Response relevancy |
+| --- | --- | --- | --- | --- | --- |
+| App, test split (9) | 5.00 | 5.00 | 4.33 | 3.78 | 0.78 |
+| App, RQ3 questions (8) | 5.00 | 5.00 | 4.63 | 3.50 | 0.77 |
+| Free-form baseline, RQ3 questions (8) | 5.00 | 5.00 | 4.75 | 4.00 | 0.89 |
+
+On this corpus the original Ragas metrics saturate. Every passage is one short sentence, so an answer is either a near-restatement or an abstention, and even the free-form baseline made no unsupported claim. The graded metrics separate the two answer styles. Displaying whole cited paragraphs keeps grounding at the maximum but costs focus: response relevancy is higher for the baseline on all 8 paired questions (0.89 versus 0.77), and clarity is higher for the baseline on 3, lower on 1 and tied on 4. Answers that repeat a near-duplicate paragraph received the lowest clarity score (2). The benefit of verbatim display, preventing unsupported claims, could not appear here because the baseline also stayed grounded. Runs 2 and 3 were added after run 1 saturated; their designs are fixed in evaluations/rq3/ragas_compare.py and evaluations/quality/ragas_graded.py, and each was run once. A Gemini model judged Gemini answers, so self-judging bias is possible, and judge scores are not human validation.
+
+#### 3.4.4 Human review
+
+Two reviewers, Minh and Dilara, each rate 10 live test-split outcomes, 5 shared and 5 unique, for 20 ratings over 15 outcomes; each pack holds 5 answerable and 5 unanswerable questions. The packs in evaluations/review-packs/live-test/ were generated from the live report. Seven of the 15 outcomes display an answer, and all seven were also scored by the Ragas judge, so judge and human ratings can be compared on the same outputs. The ratings are pending at the time of writing; the summary (completion, per-reviewer means, raw agreement and weighted kappa on the shared outcomes) will be produced with evaluations/quality/human_review.py.
+
+#### 3.4.5 Answers to the research questions
+
+RQ1. On exact wording BM25 is best (hit@1 1.00), but paraphrasing removes most of its advantage (0.27). The hybrid is best on paraphrases (0.43) and nearly ties on exact wording (0.97), so hybrid retrieval improves over BM25 alone on independently phrased questions in this corpus, while every retriever loses about half its hit@1 to paraphrasing.
+
+RQ2. No. Gemini 3.5 Flash-Lite extracted correct values but missed fields and made worse clarification decisions than the rules parser on all three request sets. The rules parser had the advantage of being developed against these phrasing categories.
+
+RQ3. In the live runs the app answered no unanswerable question (15 of 15 on the test split, 9 of 9 RQ3 questions), and every displayed citation was a gold source. Gate errors are relevance errors, such as passing a question on the shared word "freight", and the model's not_documented reading caught that case. Verbatim display guarantees grounding but scores lower on clarity and focus than a free-form answer that, on this simple corpus, was equally grounded.
+
+#### 3.4.6 Limitations
+
+All data is synthetic, the passages are single sentences, and the app corpus still holds five near-duplicate copies per carrier, which caused the one false conflict above. The new sets were written by one member and reviewed by another, and they are small (30 pairs, 18 questions, 48 and 30 requests), so differences of one or two cases are not meaningful. The hard and fresh request sets were used while developing the rules parser and are quoted in the Gemini prompt, so neither parser is evaluated on unseen requests there. Only one answering model was tested, a Flash-Lite model rather than the planned gemini-2.5-flash, and larger models may behave differently. The judge belongs to the same model family as the answering model, and the graded judge scores are not yet validated against human ratings. Required stops and split deliveries are asked about, not planned. Real cost savings and production latency were not measured; latency figures are serial samples.
+
+## 4. Team Work and Timeline
+
+### 4.1 Contributions
+
+The team confirmed the roles below: Chetana led implementation, Minh led data and the parser and dataset work, and Dilara led evaluation. The descriptions are member-reported and match the repository history; commit counts are not used as a measure of effort.
+
+| Member | Contribution |
+| --- | --- |
+| Chetana Patel | Application implementation: planner, LangGraph workflow, routing and SQL verification, hybrid retrieval, evidence gate and policy flow, data explorer; the original evaluation runners, Ragas adapter and review tooling; checkpoint report and presentations. |
+| Minh N Phan | Data and parser work: hard (48) and fresh (30) request sets, RQ1 paraphrase pairs (30) and RQ3 questions (18) with their experiments; parser modules for place names, casual phrasing, typos and cargo terms; the evidence-gate fix; dataset freeze; offline results (3.4.2) and slides 11–12. |
+| Dilara Siraeva | Evaluation: review of the new labels; Gemini API setup; Windows reproducibility fixes; all live runs (parser comparison, policy answers, Ragas including the baseline comparison and graded scoring); two-reviewer review packs; sections 3.4.3–3.4.6 and this section. |
+| Minh and Dilara | Human review ratings (10 outcomes each) and review of each other's report sections. |
+
+### 4.2 Timeline
+
+| Date | Milestone |
+| --- | --- |
+| November 2, 2026 | Technical baseline 5d65e20, described in the supplied technical document |
+| November 14, 2026 | Checkpoint report (first version of this document) |
+| December 3, 2026 | Parser improvements, new datasets, RQ1 and RQ3 experiments and the dataset freeze merged (pull request #1) |
+| December 5, 2026 | Label review, live Gemini runs, Ragas runs and live review packs |
+| Remaining | Human ratings and their summary, final slides and the demonstration |
+
+Public live-data integration, cross-encoder deployment and fleet or multimodal extensions remain outside the project scope.
 
 ## 5. References
 
@@ -225,6 +265,6 @@ If time or provider access is limited, preserve routing correctness, honest resu
 
 [4] Sentence Transformers. all-MiniLM-L6-v2 model card (pretrained model resource, not counted among the three research papers). https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
 
-[5] Project repository and reproducibility evidence: https://github.com/chetsp/RouteMind-AI ; implementation reviewed at commit 86f5b1c. Relevant files: app/seed.py, app/optimizer.py, app/rag.py, app/evidence.py, evaluations/REPORT.md, evaluations/quality/README.md and evaluations/quality/REVIEW_GUIDE.md. Scholarly descriptions were checked against the official ACL Anthology metadata and author/maintainer repositories where accessible; reported project metrics come from saved repository results.
+[5] Project repository and reproducibility evidence: https://github.com/chetsp/RouteMind-AI ; final results on branch dilara/final-evaluation, based on main at 7885e99. Relevant files: app/seed.py, app/optimizer.py, app/rag.py, app/evidence.py, evaluations/REPORT.md, evaluations/quality/README.md, evaluations/quality/REVIEW_GUIDE.md, evaluations/quality/results-*-live.json, evaluations/rq1/ and evaluations/rq3/. Scholarly descriptions were checked against the official ACL Anthology metadata and author/maintainer repositories where accessible; reported project metrics come from saved repository results.
 
 [6] Supplied source document: RouteMind_AI_Technical_Document (1).pdf, technical implementation, changes and future enhancements, baseline 5d65e20 (November 2, 2026). Source of the retained architecture, implemented scope and historical benchmark descriptions.
