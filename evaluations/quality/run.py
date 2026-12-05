@@ -50,7 +50,7 @@ def run(split='test',backend='hash',live=False,limit=None,output=None):
           'Exact entity matching and gold-source citation precision are proxies, not human faithfulness judgement.',
           'No live-model answer-quality metrics are populated without --live-model.'], 'nlp_samples':[],'policy_samples':[]}
     # Disposable SQLite/corpus; never seed or persist evaluation requests in user data.
-    with tempfile.TemporaryDirectory(prefix='routemind-quality-') as directory:
+    with tempfile.TemporaryDirectory(prefix='routemind-quality-',ignore_cleanup_errors=True) as directory:
         from unittest.mock import patch
         env={'DATA_DIR':directory,'DATABASE_URL':f'sqlite:///{directory}/evaluation.db',
              'EMBEDDING_BACKEND':backend,'MODEL_CACHE_DIR':str(Path(os.getenv('MODEL_CACHE_DIR','.data/models')).resolve())}

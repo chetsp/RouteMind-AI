@@ -1,0 +1,3 @@
+# Keep evaluation data byte-identical on every OS, so SHA256 hashes in
+# evaluations/FROZEN.sha256 and in result reports match on Windows too.
+evaluations/**/*.json text eol=lf
