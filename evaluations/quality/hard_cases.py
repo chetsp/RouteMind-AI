@@ -17,7 +17,8 @@ import json
 from pathlib import Path
 import re
 from app.language import resolve_operations
-from app.parser import demo_extract, extract, normalize_hub
+from app.parser import demo_extract, extract, llm_configuration, normalize_hub
+from evaluations.quality.clarification_baselines import decisions
 
 ROOT = Path(__file__).parent
 REPO = ROOT.parent.parent
@@ -53,17 +54,21 @@ def parse(case, hubs, live):
     if previous:  # A follow-up is scored as a patch: values that merely repeat prior ones are not new.
         fields = {k: v for k, v in fields.items() if previous.get(k) != v}
     clarify = bool(questions+more) or (not previous and any(not fields.get(k) for k in ('origin', 'destination', 'pallets')))
-    return fields, clarify
+    return fields, clarify, bool(questions+more)
 
 
 def run(live=False, output=None, cases='hard_cases.json'):
+    config = llm_configuration()
+    if live and not config['configured']:
+        # Without a configured model, extract() would quietly run the rules parser under a live-model label.
+        raise RuntimeError('--live-model requires configured Gemini/OpenAI credentials (ROUTEMIND_MODEL and its key)')
     raw = (ROOT/cases).read_bytes()
     data = json.loads(raw); hubs = network_hubs()
     samples, totals, tags = [], [0, 0, 0], defaultdict(lambda: [0, 0, 0, 0, 0])
     for case in data['cases']:
         error = None
-        try: fields, clarify = parse(case, hubs, live)
-        except Exception: fields, clarify, error = {}, False, 'model_or_parser_failure'
+        try: fields, clarify, asked = parse(case, hubs, live)
+        except Exception: fields, clarify, asked, error = {}, False, False, 'model_or_parser_failure'
         actual, gold = entities(fields), entities(case['expected_fields'])
         counts = [len(actual & gold), len(actual-gold), len(gold-actual)]
         exact = actual == gold and not error
@@ -76,15 +81,18 @@ def run(live=False, output=None, cases='hard_cases.json'):
         samples.append({'id': case['id'], 'tags': case['tags'], 'message': case['message'],
             'predicted': json.loads(json.dumps(fields, default=lambda v: v.isoformat())),
             'expected': case['expected_fields'], 'clarification': clarify,
-            'expected_clarification': case['needs_clarification'], 'exact_fields': exact,
+            'expected_clarification': case['needs_clarification'], 'explicit_question': asked, 'exact_fields': exact,
             'clarification_correct': clarify_ok, 'fully_correct': exact and clarify_ok,
             'false_positives': sorted(actual-gold), 'false_negatives': sorted(gold-actual), 'error': error})
     n = len(samples)
     report = {'dataset_sha256': hashlib.sha256(raw).hexdigest(), 'dataset_version': data['version'],
-        'parser': 'live-model' if live else 'rules', 'cases': n, **prf(*totals),
+        'parser': 'live-model' if live else 'rules', 'provider': config['provider'] if live else None,
+        'model': config['model'] if live else None, 'cases': n, 'failures': sum(s['error'] is not None for s in samples),
+        **prf(*totals),
         'exact_field_accuracy': sum(s['exact_fields'] for s in samples)/n,
         'clarification_accuracy': sum(s['clarification_correct'] for s in samples)/n,
         'fully_correct': sum(s['fully_correct'] for s in samples)/n,
+        'clarification_decisions': decisions([(s['clarification'], s['expected_clarification'], s['error'] is not None) for s in samples]),
         'by_tag': {k: {**prf(*v[:3]), 'cases': v[4], 'fully_correct': v[3]} for k, v in sorted(tags.items())},
         'samples': samples}
     if output: Path(output).write_text(json.dumps(report, indent=2)+'\n')

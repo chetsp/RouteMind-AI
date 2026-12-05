@@ -12,6 +12,7 @@ from app.database import Database
 from app.seed import seed, SCENARIO_START
 from app.parser import demo_extract, extract, llm_configuration, normalize_hub
 from app.schemas import Constraints
+from evaluations.quality.clarification_baselines import decisions
 from evaluations.quality.run import ROOT, entities, prf, validate_splits
 
 
@@ -24,7 +25,7 @@ def score(fields, questions, hubs, case, failure=False):
     if not clarify:
         try: Constraints.model_validate({**fields,'ready_at':fields.get('ready_at') or SCENARIO_START})
         except ValueError: clarify=True
-    return {'fields':fields,'clarification':clarify,'counts':[len(actual&gold),len(actual-gold),len(gold-actual)],
+    return {'fields':fields,'clarification':clarify,'explicit_question':bool(questions),'counts':[len(actual&gold),len(actual-gold),len(gold-actual)],
             'exact_fields':actual==gold and not failure,
             'clarification_correct':clarify==case['needs_clarification'] and not failure}
 
@@ -67,6 +68,8 @@ def run(split='dev',live=False,limit=None,output=None):
                 results.append(paired)
         finally: db.engine.dispose()
     rules=aggregate(rules_samples);model=aggregate(model_samples) if live else None
+    for name,metrics in [('rules',rules),('model',model)]:
+        if metrics: metrics['clarification_decisions']=decisions([(r[name]['clarification'],r['expected_clarification'],r[name]['error'] is not None) for r in results])
     report={'dataset_sha256':hashlib.sha256(raw).hexdigest(),'dataset_version':dataset['version'],'split':split,
             'partial_run':limit is not None,'live_model_run':live,'provider':config['provider'] if live else None,
             'model':config['model'] if live else None,'rules':rules,'model_metrics':model,

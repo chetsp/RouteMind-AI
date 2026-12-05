@@ -95,6 +95,16 @@ Baseline for the offline rules parser (fresh-v1, one run, no parser changes): en
 
 To keep this set held out: do not fix the parser case by case against it, run it only to measure, and when it has been used to guide changes, write a new set (fresh-v2) the same way.
 
+`--live-model` refuses to run unless `ROUTEMIND_MODEL` and its key are set; otherwise the app's extractor would quietly use the rules parser. Live reports record the provider, model and failure count, and each sample records whether the parser asked an explicit question.
+
+### Clarification baselines
+
+Clarification accuracy means little on its own: a parser that always asks scores the share of requests that need a question, and one that never asks scores the rest. A parser returning no fields behaves like "always ask" on new requests, because the app asks for a missing origin, destination or pallet count. This script recomputes, from the saved RQ2 reports and without model calls, both baselines and each parser's missed and unnecessary questions:
+
+```bash
+python -m evaluations.quality.clarification_baselines   # writes results-clarification-baselines.json
+```
+
 | Report (fresh-v1) | Entity F1 (P / R) | Clarification | Fully correct |
 |---|---:|---:|---:|
 | `results-fresh-rules-offline.json` (baseline) | 0.93 (1.00 / 0.88) | 0.87 | 19 / 30 |
