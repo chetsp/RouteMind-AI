@@ -107,6 +107,22 @@ python -m evaluations.quality.clarification_baselines   # writes results-clarifi
 
 Output that the app's validate step would refuse (the same hub at both ends, timestamps without a timezone, 0 or 5000 pallets) makes the app ask, so the runners and this script count it as asking. `app_rejected` marks those samples.
 
+### End-to-end route recommendations
+
+`end_to_end.py` compares the whole pipeline, not single fields: the gold fields, the rules output (no LLM) and the Gemini output from the saved RQ2 reports each go through the app's validation and the same deterministic route search, and the first response (a question, a top route, or no feasible route) is compared with the gold one. Errors are split into unnecessary questions and silent errors (a recommendation where a question was needed, or a different route). No model calls:
+
+```bash
+python -m evaluations.quality.end_to_end   # writes results-end-to-end.json
+```
+
+| Request set | Rules + search | Gemini + search | Gemini errors |
+|---|---:|---:|---|
+| Test split (32) | 32 | 22 | 10 unnecessary questions |
+| Hard (48) | 48 | 34 | 10 unnecessary questions, 4 recommendations without a needed question |
+| Fresh (30) | 29 | 23 | 6 unnecessary questions, 1 recommendation without a needed question |
+
+Neither pipeline ever recommended a different route from the gold fields: Gemini's missing fields (such as an unstated "cheapest") did not change the top route, so every end-to-end error is a clarification decision. Many gold outcomes are "no feasible route" in the fixed schedule window (9, 10 and 11 per set), so only 38 requests test a matching route.
+
 ### Odd inputs
 
 `degenerate_cases.json` (degenerate-v1, 14 cases) holds blank, nonsense, off-topic, prompt-injection, invalid-value and contradictory requests, written on 2026-12-05 after the live runs and frozen before either parser was run on it. Dilara reviewed the labels after both runs and changed none; the file's own construction note predates that review and is left as is, so its frozen hash still matches the results. 13 of the 14 need a question, so read the per-case outcomes, not clarification accuracy.
