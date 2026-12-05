@@ -57,7 +57,7 @@ Adversarial coverage for expired/future/superseded documents, reviewed-claim con
 
 ## Ragas, paired parser comparison and reviewer study
 
-See [the evaluation workflow](REVIEW_GUIDE.md) for optional Ragas faithfulness/context-precision/answer-relevance judging, a paired rules-versus-LLM parser comparison, and three independent 10-case review packs with 6 shared and 4 unique cases each (30 ratings over 18 cases). Offline rehearsal packs from the test split are in `evaluations/review-packs/offline-test/`. Ragas uses a separate pinned environment. Paid calls require explicit flags; actual human ratings are never generated automatically. These tools do not change the earlier offline scores or establish completed live/human evaluation.
+See [the evaluation workflow](REVIEW_GUIDE.md) for optional Ragas faithfulness/context-precision/answer-relevance judging, a paired rules-versus-LLM parser comparison, and two independent 10-case review packs (Minh and Dilara) with 5 shared and 5 unique cases each (20 ratings over 15 cases); the tool also supports three or more reviewers. Offline rehearsal packs from the test split are in `evaluations/review-packs/offline-test/`. Ragas uses a separate pinned environment. Paid calls require explicit flags; actual human ratings are never generated automatically. These tools do not change the earlier offline scores or establish completed live/human evaluation.
 
 ## Held-out hard cases
 
