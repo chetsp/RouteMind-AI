@@ -18,7 +18,7 @@ from pathlib import Path
 import re
 from app.language import resolve_operations
 from app.parser import demo_extract, extract, llm_configuration, normalize_hub
-from evaluations.quality.clarification_baselines import decisions
+from evaluations.quality.clarification_baselines import app_rejects, decisions
 
 ROOT = Path(__file__).parent
 REPO = ROOT.parent.parent
@@ -53,8 +53,9 @@ def parse(case, hubs, live):
     fields, more, _ = resolve_operations(fields, previous or {}, None)
     if previous:  # A follow-up is scored as a patch: values that merely repeat prior ones are not new.
         fields = {k: v for k, v in fields.items() if previous.get(k) != v}
-    clarify = bool(questions+more) or (not previous and any(not fields.get(k) for k in ('origin', 'destination', 'pallets')))
-    return fields, clarify, bool(questions+more)
+    rejected = not previous and app_rejects(fields)  # follow-ups are patches; the app validates them merged
+    clarify = bool(questions+more) or rejected or (not previous and any(not fields.get(k) for k in ('origin', 'destination', 'pallets')))
+    return fields, clarify, bool(questions+more), rejected
 
 
 def run(live=False, output=None, cases='hard_cases.json'):
@@ -67,8 +68,8 @@ def run(live=False, output=None, cases='hard_cases.json'):
     samples, totals, tags = [], [0, 0, 0], defaultdict(lambda: [0, 0, 0, 0, 0])
     for case in data['cases']:
         error = None
-        try: fields, clarify, asked = parse(case, hubs, live)
-        except Exception: fields, clarify, asked, error = {}, False, False, 'model_or_parser_failure'
+        try: fields, clarify, asked, rejected = parse(case, hubs, live)
+        except Exception: fields, clarify, asked, rejected, error = {}, False, False, False, 'model_or_parser_failure'
         actual, gold = entities(fields), entities(case['expected_fields'])
         counts = [len(actual & gold), len(actual-gold), len(gold-actual)]
         exact = actual == gold and not error
@@ -81,7 +82,7 @@ def run(live=False, output=None, cases='hard_cases.json'):
         samples.append({'id': case['id'], 'tags': case['tags'], 'message': case['message'],
             'predicted': json.loads(json.dumps(fields, default=lambda v: v.isoformat())),
             'expected': case['expected_fields'], 'clarification': clarify,
-            'expected_clarification': case['needs_clarification'], 'explicit_question': asked, 'exact_fields': exact,
+            'expected_clarification': case['needs_clarification'], 'explicit_question': asked, 'app_rejected': rejected, 'exact_fields': exact,
             'clarification_correct': clarify_ok, 'fully_correct': exact and clarify_ok,
             'false_positives': sorted(actual-gold), 'false_negatives': sorted(gold-actual), 'error': error})
     n = len(samples)

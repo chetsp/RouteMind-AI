@@ -12,7 +12,7 @@ from app.database import Database
 from app.seed import seed, SCENARIO_START
 from app.parser import demo_extract, extract, llm_configuration, normalize_hub
 from app.schemas import Constraints
-from evaluations.quality.clarification_baselines import decisions
+from evaluations.quality.clarification_baselines import app_rejects, decisions
 from evaluations.quality.run import ROOT, entities, prf, validate_splits
 
 
@@ -21,11 +21,9 @@ def score(fields, questions, hubs, case, failure=False):
     for key in ['origin','destination']:
         if fields.get(key): fields[key]=normalize_hub(fields[key],hubs)
     actual=entities(fields);gold=entities(case['expected_fields'])
-    clarify=bool(questions) or any(not fields.get(key) for key in ['origin','destination','pallets'])
-    if not clarify:
-        try: Constraints.model_validate({**fields,'ready_at':fields.get('ready_at') or SCENARIO_START})
-        except ValueError: clarify=True
-    return {'fields':fields,'clarification':clarify,'explicit_question':bool(questions),'counts':[len(actual&gold),len(actual-gold),len(gold-actual)],
+    rejected=app_rejects(fields)
+    clarify=bool(questions) or rejected or any(not fields.get(key) for key in ['origin','destination','pallets'])
+    return {'fields':fields,'clarification':clarify,'explicit_question':bool(questions),'app_rejected':rejected,'counts':[len(actual&gold),len(actual-gold),len(gold-actual)],
             'exact_fields':actual==gold and not failure,
             'clarification_correct':clarify==case['needs_clarification'] and not failure}
 
