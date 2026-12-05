@@ -1,0 +1,1739 @@
+{
+  "dataset_sha256": "e62afed8c3af4fee348203145315126a9bef4c73ce00d54837e16ad1c59419bf",
+  "dataset_version": "quality-v1",
+  "split": "test",
+  "partial_run": false,
+  "live_model_run": true,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "rules": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 152,
+    "fp": 0,
+    "fn": 0,
+    "cases": 32,
+    "exact_field_accuracy": 1.0,
+    "clarification_accuracy": 1.0,
+    "failures": 0,
+    "p50_ms": 2.295
+  },
+  "model_metrics": {
+    "precision": 1.0,
+    "recall": 0.9210526315789473,
+    "f1": 0.958904109589041,
+    "tp": 140,
+    "fp": 0,
+    "fn": 12,
+    "cases": 32,
+    "exact_field_accuracy": 0.78125,
+    "clarification_accuracy": 0.6875,
+    "failures": 0,
+    "p50_ms": 701.8225
+  },
+  "paired_difference": {
+    "entity_f1": -0.04109589041095896,
+    "clarification_accuracy": -0.3125
+  },
+  "limitations": [
+    "Same synthetic cases and gold fields for both parsers; shared templates limit generalization.",
+    "No fallback parser hides model failures. A failed call cannot receive clarification credit.",
+    "Single serial latency samples, not a production latency benchmark.",
+    "Model metrics remain null unless explicitly run; do not claim superiority from offline rules results."
+  ],
+  "samples": [
+    {
+      "id": "nlp-09-1",
+      "group": "DEN-SEA",
+      "message": "Ship 9 pallets of fragile electronics from Denver to Seattle under $3,200; cheapest.",
+      "expected_fields": {
+        "origin": "DEN",
+        "destination": "SEA",
+        "pallets": 9,
+        "required_capabilities": [
+          "fragile"
+        ],
+        "max_budget_cents": 320000,
+        "optimization_goal": "cheapest"
+      },
+      "expected_clarification": false,
+      "rules": {
+        "fields": {
+          "origin": "DEN",
+          "destination": "SEA",
+          "pallets": 9,
+          "optimization_goal": "cheapest",
+          "max_budget_cents": 320000,
+          "required_capabilities": [
+            "fragile"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 12.108
+      },
+      "model": {
+        "fields": {
+          "origin": "DEN",
+          "destination": "SEA",
+          "pallets": 9,
+          "max_budget_cents": 320000,
+          "optimization_goal": "cheapest",
+          "required_capabilities": [
+            "fragile"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 1652.653
+      }
+    },
+    {
+      "id": "nlp-09-2",
+      "group": "DEN-SEA",
+      "message": "Find the fastest route for a dozen pallets of chilled food from Denver to Seattle under four grand.",
+      "expected_fields": {
+        "origin": "DEN",
+        "destination": "SEA",
+        "pallets": 12,
+        "required_capabilities": [
+          "refrigerated"
+        ],
+        "max_budget_cents": 400000,
+        "optimization_goal": "fastest"
+      },
+      "expected_clarification": false,
+      "rules": {
+        "fields": {
+          "origin": "DEN",
+          "destination": "SEA",
+          "pallets": 12,
+          "optimization_goal": "fastest",
+          "max_budget_cents": 400000,
+          "required_capabilities": [
+            "refrigerated"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 1.433
+      },
+      "model": {
+        "fields": {
+          "pallets": 12,
+          "max_budget_cents": 400000,
+          "optimization_goal": "fastest",
+          "required_capabilities": [
+            "refrigerated"
+          ]
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          2
+        ],
+        "exact_fields": false,
+        "clarification_correct": false,
+        "error": null,
+        "latency_ms": 593.785
+      }
+    },
+    {
+      "id": "nlp-09-3",
+      "group": "DEN-SEA",
+      "message": "General freight from Denver to Seattle, cheapest, under $2,500.",
+      "expected_fields": {
+        "origin": "DEN",
+        "destination": "SEA",
+        "optimization_goal": "cheapest",
+        "max_budget_cents": 250000
+      },
+      "expected_clarification": true,
+      "rules": {
+        "fields": {
+          "origin": "DEN",
+          "destination": "SEA",
+          "optimization_goal": "cheapest",
+          "max_budget_cents": 250000
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 1.443
+      },
+      "model": {
+        "fields": {
+          "origin": "DEN",
+          "destination": "SEA",
+          "max_budget_cents": 250000,
+          "optimization_goal": "cheapest"
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 640.018
+      }
+    },
+    {
+      "id": "nlp-09-4",
+      "group": "DEN-SEA",
+      "message": "Move 6 pallets from Denver to Seattle tomorrow; require high reliability.",
+      "expected_fields": {
+        "origin": "DEN",
+        "destination": "SEA",
+        "pallets": 6
+      },
+      "expected_clarification": true,
+      "rules": {
+        "fields": {
+          "origin": "DEN",
+          "destination": "SEA",
+          "pallets": 6
+        },
+        "clarification": true,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 1.776
+      },
+      "model": {
+        "fields": {
+          "origin": "DEN",
+          "destination": "SEA",
+          "pallets": 6
+        },
+        "clarification": true,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 720.586
+      }
+    },
+    {
+      "id": "nlp-10-1",
+      "group": "SLC-PDX",
+      "message": "Ship 9 pallets of fragile electronics from Salt Lake City to Portland under $3,200; cheapest.",
+      "expected_fields": {
+        "origin": "SLC",
+        "destination": "PDX",
+        "pallets": 9,
+        "required_capabilities": [
+          "fragile"
+        ],
+        "max_budget_cents": 320000,
+        "optimization_goal": "cheapest"
+      },
+      "expected_clarification": false,
+      "rules": {
+        "fields": {
+          "origin": "SLC",
+          "destination": "PDX",
+          "pallets": 9,
+          "optimization_goal": "cheapest",
+          "max_budget_cents": 320000,
+          "required_capabilities": [
+            "fragile"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 2.339
+      },
+      "model": {
+        "fields": {
+          "origin": "SLC",
+          "destination": "PDX",
+          "pallets": 9,
+          "max_budget_cents": 320000,
+          "optimization_goal": "cheapest",
+          "required_capabilities": [
+            "fragile"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 639.683
+      }
+    },
+    {
+      "id": "nlp-10-2",
+      "group": "SLC-PDX",
+      "message": "Find the fastest route for a dozen pallets of chilled food from Salt Lake City to Portland under four grand.",
+      "expected_fields": {
+        "origin": "SLC",
+        "destination": "PDX",
+        "pallets": 12,
+        "required_capabilities": [
+          "refrigerated"
+        ],
+        "max_budget_cents": 400000,
+        "optimization_goal": "fastest"
+      },
+      "expected_clarification": false,
+      "rules": {
+        "fields": {
+          "origin": "SLC",
+          "destination": "PDX",
+          "pallets": 12,
+          "optimization_goal": "fastest",
+          "max_budget_cents": 400000,
+          "required_capabilities": [
+            "refrigerated"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 2.293
+      },
+      "model": {
+        "fields": {
+          "origin": "SLC",
+          "destination": "PDX",
+          "max_budget_cents": 400000,
+          "optimization_goal": "fastest",
+          "required_capabilities": [
+            "refrigerated"
+          ]
+        },
+        "clarification": true,
+        "counts": [
+          5,
+          0,
+          1
+        ],
+        "exact_fields": false,
+        "clarification_correct": false,
+        "error": null,
+        "latency_ms": 619.267
+      }
+    },
+    {
+      "id": "nlp-10-3",
+      "group": "SLC-PDX",
+      "message": "General freight from Salt Lake City to Portland, cheapest, under $2,500.",
+      "expected_fields": {
+        "origin": "SLC",
+        "destination": "PDX",
+        "optimization_goal": "cheapest",
+        "max_budget_cents": 250000
+      },
+      "expected_clarification": true,
+      "rules": {
+        "fields": {
+          "origin": "SLC",
+          "destination": "PDX",
+          "optimization_goal": "cheapest",
+          "max_budget_cents": 250000
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 1.606
+      },
+      "model": {
+        "fields": {
+          "origin": "SLC",
+          "destination": "PDX",
+          "max_budget_cents": 250000,
+          "optimization_goal": "cheapest"
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 790.893
+      }
+    },
+    {
+      "id": "nlp-10-4",
+      "group": "SLC-PDX",
+      "message": "Move 6 pallets from Salt Lake City to Portland tomorrow; require high reliability.",
+      "expected_fields": {
+        "origin": "SLC",
+        "destination": "PDX",
+        "pallets": 6
+      },
+      "expected_clarification": true,
+      "rules": {
+        "fields": {
+          "origin": "SLC",
+          "destination": "PDX",
+          "pallets": 6
+        },
+        "clarification": true,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 1.487
+      },
+      "model": {
+        "fields": {
+          "origin": "SLC",
+          "destination": "PDX",
+          "pallets": 6
+        },
+        "clarification": true,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 709.042
+      }
+    },
+    {
+      "id": "nlp-11-1",
+      "group": "HOU-LAX",
+      "message": "Ship 9 pallets of fragile electronics from Houston to Los Angeles under $3,200; cheapest.",
+      "expected_fields": {
+        "origin": "HOU",
+        "destination": "LAX",
+        "pallets": 9,
+        "required_capabilities": [
+          "fragile"
+        ],
+        "max_budget_cents": 320000,
+        "optimization_goal": "cheapest"
+      },
+      "expected_clarification": false,
+      "rules": {
+        "fields": {
+          "origin": "HOU",
+          "destination": "LAX",
+          "pallets": 9,
+          "optimization_goal": "cheapest",
+          "max_budget_cents": 320000,
+          "required_capabilities": [
+            "fragile"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 2.297
+      },
+      "model": {
+        "fields": {
+          "origin": "HOU",
+          "destination": "LAX",
+          "pallets": 9,
+          "max_budget_cents": 320000,
+          "optimization_goal": "cheapest",
+          "required_capabilities": [
+            "fragile"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 697.262
+      }
+    },
+    {
+      "id": "nlp-11-2",
+      "group": "HOU-LAX",
+      "message": "Find the fastest route for a dozen pallets of chilled food from Houston to Los Angeles under four grand.",
+      "expected_fields": {
+        "origin": "HOU",
+        "destination": "LAX",
+        "pallets": 12,
+        "required_capabilities": [
+          "refrigerated"
+        ],
+        "max_budget_cents": 400000,
+        "optimization_goal": "fastest"
+      },
+      "expected_clarification": false,
+      "rules": {
+        "fields": {
+          "origin": "HOU",
+          "destination": "LAX",
+          "pallets": 12,
+          "optimization_goal": "fastest",
+          "max_budget_cents": 400000,
+          "required_capabilities": [
+            "refrigerated"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 2.252
+      },
+      "model": {
+        "fields": {
+          "origin": "HOU",
+          "max_budget_cents": 400000,
+          "optimization_goal": "fastest",
+          "required_capabilities": [
+            "refrigerated"
+          ]
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          2
+        ],
+        "exact_fields": false,
+        "clarification_correct": false,
+        "error": null,
+        "latency_ms": 689.9
+      }
+    },
+    {
+      "id": "nlp-11-3",
+      "group": "HOU-LAX",
+      "message": "General freight from Houston to Los Angeles, cheapest, under $2,500.",
+      "expected_fields": {
+        "origin": "HOU",
+        "destination": "LAX",
+        "optimization_goal": "cheapest",
+        "max_budget_cents": 250000
+      },
+      "expected_clarification": true,
+      "rules": {
+        "fields": {
+          "origin": "HOU",
+          "destination": "LAX",
+          "optimization_goal": "cheapest",
+          "max_budget_cents": 250000
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 1.656
+      },
+      "model": {
+        "fields": {
+          "origin": "HOU",
+          "destination": "LAX",
+          "max_budget_cents": 250000,
+          "optimization_goal": "cheapest"
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 706.383
+      }
+    },
+    {
+      "id": "nlp-11-4",
+      "group": "HOU-LAX",
+      "message": "Move 6 pallets from Houston to Los Angeles tomorrow; require high reliability.",
+      "expected_fields": {
+        "origin": "HOU",
+        "destination": "LAX",
+        "pallets": 6
+      },
+      "expected_clarification": true,
+      "rules": {
+        "fields": {
+          "origin": "HOU",
+          "destination": "LAX",
+          "pallets": 6
+        },
+        "clarification": true,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 1.498
+      },
+      "model": {
+        "fields": {
+          "origin": "HOU",
+          "destination": "LAX",
+          "pallets": 6
+        },
+        "clarification": true,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 766.832
+      }
+    },
+    {
+      "id": "nlp-12-1",
+      "group": "ATL-DAL",
+      "message": "Ship 9 pallets of fragile electronics from Atlanta to Dallas under $3,200; cheapest.",
+      "expected_fields": {
+        "origin": "ATL",
+        "destination": "DAL",
+        "pallets": 9,
+        "required_capabilities": [
+          "fragile"
+        ],
+        "max_budget_cents": 320000,
+        "optimization_goal": "cheapest"
+      },
+      "expected_clarification": false,
+      "rules": {
+        "fields": {
+          "origin": "ATL",
+          "destination": "DAL",
+          "pallets": 9,
+          "optimization_goal": "cheapest",
+          "max_budget_cents": 320000,
+          "required_capabilities": [
+            "fragile"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 1.705
+      },
+      "model": {
+        "fields": {
+          "origin": "ATL",
+          "destination": "DAL",
+          "pallets": 9,
+          "max_budget_cents": 320000,
+          "optimization_goal": "cheapest",
+          "required_capabilities": [
+            "fragile"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 640.737
+      }
+    },
+    {
+      "id": "nlp-12-2",
+      "group": "ATL-DAL",
+      "message": "Find the fastest route for a dozen pallets of chilled food from Atlanta to Dallas under four grand.",
+      "expected_fields": {
+        "origin": "ATL",
+        "destination": "DAL",
+        "pallets": 12,
+        "required_capabilities": [
+          "refrigerated"
+        ],
+        "max_budget_cents": 400000,
+        "optimization_goal": "fastest"
+      },
+      "expected_clarification": false,
+      "rules": {
+        "fields": {
+          "origin": "ATL",
+          "destination": "DAL",
+          "pallets": 12,
+          "optimization_goal": "fastest",
+          "max_budget_cents": 400000,
+          "required_capabilities": [
+            "refrigerated"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 1.951
+      },
+      "model": {
+        "fields": {
+          "origin": "ATL",
+          "destination": "DAL",
+          "max_budget_cents": 400000,
+          "optimization_goal": "fastest",
+          "required_capabilities": [
+            "refrigerated"
+          ]
+        },
+        "clarification": true,
+        "counts": [
+          5,
+          0,
+          1
+        ],
+        "exact_fields": false,
+        "clarification_correct": false,
+        "error": null,
+        "latency_ms": 826.498
+      }
+    },
+    {
+      "id": "nlp-12-3",
+      "group": "ATL-DAL",
+      "message": "General freight from Atlanta to Dallas, cheapest, under $2,500.",
+      "expected_fields": {
+        "origin": "ATL",
+        "destination": "DAL",
+        "optimization_goal": "cheapest",
+        "max_budget_cents": 250000
+      },
+      "expected_clarification": true,
+      "rules": {
+        "fields": {
+          "origin": "ATL",
+          "destination": "DAL",
+          "optimization_goal": "cheapest",
+          "max_budget_cents": 250000
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 1.819
+      },
+      "model": {
+        "fields": {
+          "origin": "ATL",
+          "destination": "DAL",
+          "max_budget_cents": 250000,
+          "optimization_goal": "cheapest"
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 739.447
+      }
+    },
+    {
+      "id": "nlp-12-4",
+      "group": "ATL-DAL",
+      "message": "Move 6 pallets from Atlanta to Dallas tomorrow; require high reliability.",
+      "expected_fields": {
+        "origin": "ATL",
+        "destination": "DAL",
+        "pallets": 6
+      },
+      "expected_clarification": true,
+      "rules": {
+        "fields": {
+          "origin": "ATL",
+          "destination": "DAL",
+          "pallets": 6
+        },
+        "clarification": true,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 2.835
+      },
+      "model": {
+        "fields": {
+          "origin": "ATL",
+          "destination": "DAL",
+          "pallets": 6
+        },
+        "clarification": true,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 663.399
+      }
+    },
+    {
+      "id": "nlp-13-1",
+      "group": "NYC-BOS",
+      "message": "Ship 9 pallets of fragile electronics from New York to Boston under $3,200; cheapest.",
+      "expected_fields": {
+        "origin": "NYC",
+        "destination": "BOS",
+        "pallets": 9,
+        "required_capabilities": [
+          "fragile"
+        ],
+        "max_budget_cents": 320000,
+        "optimization_goal": "cheapest"
+      },
+      "expected_clarification": false,
+      "rules": {
+        "fields": {
+          "origin": "NYC",
+          "destination": "BOS",
+          "pallets": 9,
+          "optimization_goal": "cheapest",
+          "max_budget_cents": 320000,
+          "required_capabilities": [
+            "fragile"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 2.022
+      },
+      "model": {
+        "fields": {
+          "origin": "NYC",
+          "destination": "BOS",
+          "pallets": 9,
+          "max_budget_cents": 320000,
+          "optimization_goal": "cheapest",
+          "required_capabilities": [
+            "fragile"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 780.16
+      }
+    },
+    {
+      "id": "nlp-13-2",
+      "group": "NYC-BOS",
+      "message": "Find the fastest route for a dozen pallets of chilled food from New York to Boston under four grand.",
+      "expected_fields": {
+        "origin": "NYC",
+        "destination": "BOS",
+        "pallets": 12,
+        "required_capabilities": [
+          "refrigerated"
+        ],
+        "max_budget_cents": 400000,
+        "optimization_goal": "fastest"
+      },
+      "expected_clarification": false,
+      "rules": {
+        "fields": {
+          "origin": "NYC",
+          "destination": "BOS",
+          "pallets": 12,
+          "optimization_goal": "fastest",
+          "max_budget_cents": 400000,
+          "required_capabilities": [
+            "refrigerated"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 3.214
+      },
+      "model": {
+        "fields": {
+          "origin": "NYC",
+          "max_budget_cents": 400000,
+          "optimization_goal": "fastest",
+          "required_capabilities": [
+            "refrigerated"
+          ]
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          2
+        ],
+        "exact_fields": false,
+        "clarification_correct": false,
+        "error": null,
+        "latency_ms": 668.437
+      }
+    },
+    {
+      "id": "nlp-13-3",
+      "group": "NYC-BOS",
+      "message": "General freight from New York to Boston, cheapest, under $2,500.",
+      "expected_fields": {
+        "origin": "NYC",
+        "destination": "BOS",
+        "optimization_goal": "cheapest",
+        "max_budget_cents": 250000
+      },
+      "expected_clarification": true,
+      "rules": {
+        "fields": {
+          "origin": "NYC",
+          "destination": "BOS",
+          "optimization_goal": "cheapest",
+          "max_budget_cents": 250000
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 2.692
+      },
+      "model": {
+        "fields": {
+          "origin": "NYC",
+          "destination": "BOS",
+          "max_budget_cents": 250000,
+          "optimization_goal": "cheapest"
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 665.482
+      }
+    },
+    {
+      "id": "nlp-13-4",
+      "group": "NYC-BOS",
+      "message": "Move 6 pallets from New York to Boston tomorrow; require high reliability.",
+      "expected_fields": {
+        "origin": "NYC",
+        "destination": "BOS",
+        "pallets": 6
+      },
+      "expected_clarification": true,
+      "rules": {
+        "fields": {
+          "origin": "NYC",
+          "destination": "BOS",
+          "pallets": 6
+        },
+        "clarification": true,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 2.739
+      },
+      "model": {
+        "fields": {
+          "origin": "NYC",
+          "destination": "BOS",
+          "pallets": 6
+        },
+        "clarification": true,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 578.375
+      }
+    },
+    {
+      "id": "nlp-14-1",
+      "group": "CLT-MIA",
+      "message": "Ship 9 pallets of fragile electronics from Charlotte to Miami under $3,200; cheapest.",
+      "expected_fields": {
+        "origin": "CLT",
+        "destination": "MIA",
+        "pallets": 9,
+        "required_capabilities": [
+          "fragile"
+        ],
+        "max_budget_cents": 320000,
+        "optimization_goal": "cheapest"
+      },
+      "expected_clarification": false,
+      "rules": {
+        "fields": {
+          "origin": "CLT",
+          "destination": "MIA",
+          "pallets": 9,
+          "optimization_goal": "cheapest",
+          "max_budget_cents": 320000,
+          "required_capabilities": [
+            "fragile"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 2.995
+      },
+      "model": {
+        "fields": {
+          "origin": "CLT",
+          "destination": "MIA",
+          "pallets": 9,
+          "max_budget_cents": 320000,
+          "optimization_goal": "cheapest",
+          "required_capabilities": [
+            "fragile"
+          ]
+        },
+        "clarification": true,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": false,
+        "error": null,
+        "latency_ms": 816.88
+      }
+    },
+    {
+      "id": "nlp-14-2",
+      "group": "CLT-MIA",
+      "message": "Find the fastest route for a dozen pallets of chilled food from Charlotte to Miami under four grand.",
+      "expected_fields": {
+        "origin": "CLT",
+        "destination": "MIA",
+        "pallets": 12,
+        "required_capabilities": [
+          "refrigerated"
+        ],
+        "max_budget_cents": 400000,
+        "optimization_goal": "fastest"
+      },
+      "expected_clarification": false,
+      "rules": {
+        "fields": {
+          "origin": "CLT",
+          "destination": "MIA",
+          "pallets": 12,
+          "optimization_goal": "fastest",
+          "max_budget_cents": 400000,
+          "required_capabilities": [
+            "refrigerated"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 3.245
+      },
+      "model": {
+        "fields": {
+          "max_budget_cents": 400000,
+          "optimization_goal": "fastest",
+          "required_capabilities": [
+            "refrigerated"
+          ]
+        },
+        "clarification": true,
+        "counts": [
+          3,
+          0,
+          3
+        ],
+        "exact_fields": false,
+        "clarification_correct": false,
+        "error": null,
+        "latency_ms": 724.897
+      }
+    },
+    {
+      "id": "nlp-14-3",
+      "group": "CLT-MIA",
+      "message": "General freight from Charlotte to Miami, cheapest, under $2,500.",
+      "expected_fields": {
+        "origin": "CLT",
+        "destination": "MIA",
+        "optimization_goal": "cheapest",
+        "max_budget_cents": 250000
+      },
+      "expected_clarification": true,
+      "rules": {
+        "fields": {
+          "origin": "CLT",
+          "destination": "MIA",
+          "optimization_goal": "cheapest",
+          "max_budget_cents": 250000
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 2.807
+      },
+      "model": {
+        "fields": {
+          "origin": "CLT",
+          "destination": "MIA",
+          "max_budget_cents": 250000,
+          "optimization_goal": "cheapest"
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 568.527
+      }
+    },
+    {
+      "id": "nlp-14-4",
+      "group": "CLT-MIA",
+      "message": "Move 6 pallets from Charlotte to Miami tomorrow; require high reliability.",
+      "expected_fields": {
+        "origin": "CLT",
+        "destination": "MIA",
+        "pallets": 6
+      },
+      "expected_clarification": true,
+      "rules": {
+        "fields": {
+          "origin": "CLT",
+          "destination": "MIA",
+          "pallets": 6
+        },
+        "clarification": true,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 2.647
+      },
+      "model": {
+        "fields": {
+          "origin": "CLT",
+          "destination": "MIA",
+          "pallets": 6
+        },
+        "clarification": true,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 659.073
+      }
+    },
+    {
+      "id": "nlp-15-1",
+      "group": "SAT-PHX",
+      "message": "Ship 9 pallets of fragile electronics from San Antonio to Phoenix under $3,200; cheapest.",
+      "expected_fields": {
+        "origin": "SAT",
+        "destination": "PHX",
+        "pallets": 9,
+        "required_capabilities": [
+          "fragile"
+        ],
+        "max_budget_cents": 320000,
+        "optimization_goal": "cheapest"
+      },
+      "expected_clarification": false,
+      "rules": {
+        "fields": {
+          "origin": "SAT",
+          "destination": "PHX",
+          "pallets": 9,
+          "optimization_goal": "cheapest",
+          "max_budget_cents": 320000,
+          "required_capabilities": [
+            "fragile"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 4.696
+      },
+      "model": {
+        "fields": {
+          "origin": "SAT",
+          "destination": "PHX",
+          "pallets": 9,
+          "max_budget_cents": 320000,
+          "optimization_goal": "cheapest",
+          "required_capabilities": [
+            "fragile"
+          ]
+        },
+        "clarification": true,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": false,
+        "error": null,
+        "latency_ms": 718.239
+      }
+    },
+    {
+      "id": "nlp-15-2",
+      "group": "SAT-PHX",
+      "message": "Find the fastest route for a dozen pallets of chilled food from San Antonio to Phoenix under four grand.",
+      "expected_fields": {
+        "origin": "SAT",
+        "destination": "PHX",
+        "pallets": 12,
+        "required_capabilities": [
+          "refrigerated"
+        ],
+        "max_budget_cents": 400000,
+        "optimization_goal": "fastest"
+      },
+      "expected_clarification": false,
+      "rules": {
+        "fields": {
+          "origin": "SAT",
+          "destination": "PHX",
+          "pallets": 12,
+          "optimization_goal": "fastest",
+          "max_budget_cents": 400000,
+          "required_capabilities": [
+            "refrigerated"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 3.513
+      },
+      "model": {
+        "fields": {
+          "origin": "SAT",
+          "destination": "PHX",
+          "max_budget_cents": 400000,
+          "optimization_goal": "fastest",
+          "required_capabilities": [
+            "refrigerated"
+          ]
+        },
+        "clarification": true,
+        "counts": [
+          5,
+          0,
+          1
+        ],
+        "exact_fields": false,
+        "clarification_correct": false,
+        "error": null,
+        "latency_ms": 778.526
+      }
+    },
+    {
+      "id": "nlp-15-3",
+      "group": "SAT-PHX",
+      "message": "General freight from San Antonio to Phoenix, cheapest, under $2,500.",
+      "expected_fields": {
+        "origin": "SAT",
+        "destination": "PHX",
+        "optimization_goal": "cheapest",
+        "max_budget_cents": 250000
+      },
+      "expected_clarification": true,
+      "rules": {
+        "fields": {
+          "origin": "SAT",
+          "destination": "PHX",
+          "optimization_goal": "cheapest",
+          "max_budget_cents": 250000
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 2.784
+      },
+      "model": {
+        "fields": {
+          "origin": "SAT",
+          "destination": "PHX",
+          "max_budget_cents": 250000,
+          "optimization_goal": "cheapest"
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 549.937
+      }
+    },
+    {
+      "id": "nlp-15-4",
+      "group": "SAT-PHX",
+      "message": "Move 6 pallets from San Antonio to Phoenix tomorrow; require high reliability.",
+      "expected_fields": {
+        "origin": "SAT",
+        "destination": "PHX",
+        "pallets": 6
+      },
+      "expected_clarification": true,
+      "rules": {
+        "fields": {
+          "origin": "SAT",
+          "destination": "PHX",
+          "pallets": 6
+        },
+        "clarification": true,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 2.026
+      },
+      "model": {
+        "fields": {
+          "origin": "SAT",
+          "destination": "PHX",
+          "pallets": 6
+        },
+        "clarification": true,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 787.323
+      }
+    },
+    {
+      "id": "nlp-16-1",
+      "group": "AUS-CHI",
+      "message": "Ship 9 pallets of fragile electronics from Austin to Chicago under $3,200; cheapest.",
+      "expected_fields": {
+        "origin": "AUS",
+        "destination": "CHI",
+        "pallets": 9,
+        "required_capabilities": [
+          "fragile"
+        ],
+        "max_budget_cents": 320000,
+        "optimization_goal": "cheapest"
+      },
+      "expected_clarification": false,
+      "rules": {
+        "fields": {
+          "origin": "AUS",
+          "destination": "CHI",
+          "pallets": 9,
+          "optimization_goal": "cheapest",
+          "max_budget_cents": 320000,
+          "required_capabilities": [
+            "fragile"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 3.118
+      },
+      "model": {
+        "fields": {
+          "origin": "AUS",
+          "destination": "CHI",
+          "pallets": 9,
+          "max_budget_cents": 320000,
+          "optimization_goal": "cheapest",
+          "required_capabilities": [
+            "fragile"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 617.23
+      }
+    },
+    {
+      "id": "nlp-16-2",
+      "group": "AUS-CHI",
+      "message": "Find the fastest route for a dozen pallets of chilled food from Austin to Chicago under four grand.",
+      "expected_fields": {
+        "origin": "AUS",
+        "destination": "CHI",
+        "pallets": 12,
+        "required_capabilities": [
+          "refrigerated"
+        ],
+        "max_budget_cents": 400000,
+        "optimization_goal": "fastest"
+      },
+      "expected_clarification": false,
+      "rules": {
+        "fields": {
+          "origin": "AUS",
+          "destination": "CHI",
+          "pallets": 12,
+          "optimization_goal": "fastest",
+          "max_budget_cents": 400000,
+          "required_capabilities": [
+            "refrigerated"
+          ]
+        },
+        "clarification": false,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 3.602
+      },
+      "model": {
+        "fields": {
+          "origin": "AUS",
+          "destination": "CHI",
+          "pallets": 12,
+          "max_budget_cents": 400000,
+          "optimization_goal": "fastest",
+          "required_capabilities": [
+            "refrigerated"
+          ]
+        },
+        "clarification": true,
+        "counts": [
+          6,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": false,
+        "error": null,
+        "latency_ms": 766.076
+      }
+    },
+    {
+      "id": "nlp-16-3",
+      "group": "AUS-CHI",
+      "message": "General freight from Austin to Chicago, cheapest, under $2,500.",
+      "expected_fields": {
+        "origin": "AUS",
+        "destination": "CHI",
+        "optimization_goal": "cheapest",
+        "max_budget_cents": 250000
+      },
+      "expected_clarification": true,
+      "rules": {
+        "fields": {
+          "origin": "AUS",
+          "destination": "CHI",
+          "optimization_goal": "cheapest",
+          "max_budget_cents": 250000
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 2.082
+      },
+      "model": {
+        "fields": {
+          "origin": "AUS",
+          "destination": "CHI",
+          "max_budget_cents": 250000,
+          "optimization_goal": "cheapest"
+        },
+        "clarification": true,
+        "counts": [
+          4,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 529.886
+      }
+    },
+    {
+      "id": "nlp-16-4",
+      "group": "AUS-CHI",
+      "message": "Move 6 pallets from Austin to Chicago tomorrow; require high reliability.",
+      "expected_fields": {
+        "origin": "AUS",
+        "destination": "CHI",
+        "pallets": 6
+      },
+      "expected_clarification": true,
+      "rules": {
+        "fields": {
+          "origin": "AUS",
+          "destination": "CHI",
+          "pallets": 6
+        },
+        "clarification": true,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 1.906
+      },
+      "model": {
+        "fields": {
+          "origin": "AUS",
+          "destination": "CHI",
+          "pallets": 6
+        },
+        "clarification": true,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "exact_fields": true,
+        "clarification_correct": true,
+        "error": null,
+        "latency_ms": 790.331
+      }
+    }
+  ]
+}
