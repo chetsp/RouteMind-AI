@@ -1,0 +1,276 @@
+{
+  "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+  "dataset_sha256": "e62afed8c3af4fee348203145315126a9bef4c73ce00d54837e16ad1c59419bf",
+  "split": "test",
+  "source_model": "gemini-3.5-flash-lite",
+  "source_provider": "gemini",
+  "judge_provider": "gemini",
+  "judge_model": "gemini-3.1-pro-preview",
+  "status": "completed_with_missing_scores",
+  "required_ragas_version": "0.2.15",
+  "eligible_answers": 9,
+  "selected_answers": 9,
+  "excluded": [
+    {
+      "id": "policy-06-3",
+      "reason": "abstention_or_retrieval_only_not_scored_as_an_answer"
+    },
+    {
+      "id": "policy-06-4",
+      "reason": "abstention_or_retrieval_only_not_scored_as_an_answer"
+    },
+    {
+      "id": "policy-06-5",
+      "reason": "abstention_or_retrieval_only_not_scored_as_an_answer"
+    },
+    {
+      "id": "policy-07-3",
+      "reason": "abstention_or_retrieval_only_not_scored_as_an_answer"
+    },
+    {
+      "id": "policy-07-4",
+      "reason": "abstention_or_retrieval_only_not_scored_as_an_answer"
+    },
+    {
+      "id": "policy-07-5",
+      "reason": "abstention_or_retrieval_only_not_scored_as_an_answer"
+    },
+    {
+      "id": "policy-08-1",
+      "reason": "abstention_or_retrieval_only_not_scored_as_an_answer"
+    },
+    {
+      "id": "policy-08-3",
+      "reason": "abstention_or_retrieval_only_not_scored_as_an_answer"
+    },
+    {
+      "id": "policy-08-4",
+      "reason": "abstention_or_retrieval_only_not_scored_as_an_answer"
+    },
+    {
+      "id": "policy-08-5",
+      "reason": "abstention_or_retrieval_only_not_scored_as_an_answer"
+    },
+    {
+      "id": "policy-09-3",
+      "reason": "abstention_or_retrieval_only_not_scored_as_an_answer"
+    },
+    {
+      "id": "policy-09-4",
+      "reason": "abstention_or_retrieval_only_not_scored_as_an_answer"
+    },
+    {
+      "id": "policy-09-5",
+      "reason": "abstention_or_retrieval_only_not_scored_as_an_answer"
+    },
+    {
+      "id": "policy-10-3",
+      "reason": "abstention_or_retrieval_only_not_scored_as_an_answer"
+    },
+    {
+      "id": "policy-10-4",
+      "reason": "abstention_or_retrieval_only_not_scored_as_an_answer"
+    },
+    {
+      "id": "policy-10-5",
+      "reason": "abstention_or_retrieval_only_not_scored_as_an_answer"
+    }
+  ],
+  "not_selected_due_to_limit": [],
+  "scores": [
+    {
+      "id": "policy-06-1",
+      "faithfulness": 1.0,
+      "context_precision_without_reference": 0.99999999998,
+      "answer_relevance": 1
+    },
+    {
+      "id": "policy-06-2",
+      "faithfulness": null,
+      "context_precision_without_reference": 0.99999999998,
+      "answer_relevance": 1
+    },
+    {
+      "id": "policy-07-1",
+      "faithfulness": 1.0,
+      "context_precision_without_reference": 0.99999999998,
+      "answer_relevance": 1
+    },
+    {
+      "id": "policy-07-2",
+      "faithfulness": 1.0,
+      "context_precision_without_reference": 0.99999999998,
+      "answer_relevance": 1
+    },
+    {
+      "id": "policy-08-2",
+      "faithfulness": 1.0,
+      "context_precision_without_reference": 0.99999999998,
+      "answer_relevance": 1
+    },
+    {
+      "id": "policy-09-1",
+      "faithfulness": 1.0,
+      "context_precision_without_reference": 0.99999999998,
+      "answer_relevance": 1
+    },
+    {
+      "id": "policy-09-2",
+      "faithfulness": 1.0,
+      "context_precision_without_reference": 0.99999999998,
+      "answer_relevance": 1
+    },
+    {
+      "id": "policy-10-1",
+      "faithfulness": 1.0,
+      "context_precision_without_reference": 0.99999999998,
+      "answer_relevance": 1
+    },
+    {
+      "id": "policy-10-2",
+      "faithfulness": 1.0,
+      "context_precision_without_reference": 0.99999999998,
+      "answer_relevance": 1
+    }
+  ],
+  "aggregate": {
+    "faithfulness": {
+      "mean": 1.0,
+      "scored": 8,
+      "failed_or_missing": 1
+    },
+    "context_precision_without_reference": {
+      "mean": 0.99999999998,
+      "scored": 9,
+      "failed_or_missing": 0
+    },
+    "answer_relevance": {
+      "mean": 1.0,
+      "scored": 9,
+      "failed_or_missing": 0
+    }
+  },
+  "samples": [
+    {
+      "id": "policy-06-1",
+      "user_input": "What does Prairie Pallet describe for palletized dry goods?",
+      "response": "SYNTHETIC. Prairie Pallet. Standard palletized dry goods service with scheduled regional departures. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+      "retrieved_contexts": [
+        "SYNTHETIC. Prairie Pallet. Standard palletized dry goods service with scheduled regional departures. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Prairie Pallet. Standard palletized dry goods service with scheduled regional departures. Service note 2: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Prairie Pallet. Standard palletized dry goods service with scheduled regional departures. Service note 3: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Prairie Pallet. Standard palletized dry goods service with scheduled regional departures. Service note 5: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Prairie Pallet. Standard palletized dry goods service with scheduled regional departures. Service note 4: schedules, capacity and eligibility must be verified in the structured network."
+      ]
+    },
+    {
+      "id": "policy-06-2",
+      "user_input": "What does Prairie Pallet say about scheduled regional departures?",
+      "response": "SYNTHETIC. Prairie Pallet. Standard palletized dry goods service with scheduled regional departures. Service note 1: schedules, capacity and eligibility must be verified in the structured network.\n\nSYNTHETIC. Prairie Pallet. Standard palletized dry goods service with scheduled regional departures. Service note 2: schedules, capacity and eligibility must be verified in the structured network.\n\nSYNTHETIC. Prairie Pallet. Standard palletized dry goods service with scheduled regional departures. Service note 3: schedules, capacity and eligibility must be verified in the structured network.\n\nSYNTHETIC. Prairie Pallet. Standard palletized dry goods service with scheduled regional departures. Service note 4: schedules, capacity and eligibility must be verified in the structured network.\n\nSYNTHETIC. Prairie Pallet. Standard palletized dry goods service with scheduled regional departures. Service note 5: schedules, capacity and eligibility must be verified in the structured network.",
+      "retrieved_contexts": [
+        "SYNTHETIC. Prairie Pallet. Standard palletized dry goods service with scheduled regional departures. Service note 3: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Prairie Pallet. Standard palletized dry goods service with scheduled regional departures. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Prairie Pallet. Standard palletized dry goods service with scheduled regional departures. Service note 2: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Prairie Pallet. Standard palletized dry goods service with scheduled regional departures. Service note 4: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Prairie Pallet. Standard palletized dry goods service with scheduled regional departures. Service note 5: schedules, capacity and eligibility must be verified in the structured network."
+      ]
+    },
+    {
+      "id": "policy-07-1",
+      "user_input": "What does Summit Protected describe for high-value loads?",
+      "response": "SYNTHETIC. Summit Protected. Protected fragile and high-value loads with temperature-controlled equipment. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+      "retrieved_contexts": [
+        "SYNTHETIC. Summit Protected. Protected fragile and high-value loads with temperature-controlled equipment. Service note 3: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Summit Protected. Protected fragile and high-value loads with temperature-controlled equipment. Service note 2: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Summit Protected. Protected fragile and high-value loads with temperature-controlled equipment. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Summit Protected. Protected fragile and high-value loads with temperature-controlled equipment. Service note 5: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Summit Protected. Protected fragile and high-value loads with temperature-controlled equipment. Service note 4: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC authored guidance: secure cargo requires an explicit secure capability flag. Each transfer requires the hub buffer. Descriptive similarity does not establish eligibility."
+      ]
+    },
+    {
+      "id": "policy-07-2",
+      "user_input": "What does Summit Protected say about temperature-controlled equipment?",
+      "response": "SYNTHETIC. Summit Protected. Protected fragile and high-value loads with temperature-controlled equipment. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+      "retrieved_contexts": [
+        "SYNTHETIC. Summit Protected. Protected fragile and high-value loads with temperature-controlled equipment. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Summit Protected. Protected fragile and high-value loads with temperature-controlled equipment. Service note 3: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Summit Protected. Protected fragile and high-value loads with temperature-controlled equipment. Service note 2: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Summit Protected. Protected fragile and high-value loads with temperature-controlled equipment. Service note 4: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Summit Protected. Protected fragile and high-value loads with temperature-controlled equipment. Service note 5: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC authored guidance: refrigerated cargo requires an explicit refrigerated capability flag. Each transfer requires the hub buffer. Descriptive similarity does not establish eligibility."
+      ]
+    },
+    {
+      "id": "policy-08-2",
+      "user_input": "What does Harbor General say about regional hubs?",
+      "response": "SYNTHETIC. Harbor General. General freight across regional hubs. No specialist equipment is verified. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+      "retrieved_contexts": [
+        "SYNTHETIC. Harbor General. General freight across regional hubs. No specialist equipment is verified. Service note 3: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Harbor General. General freight across regional hubs. No specialist equipment is verified. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Harbor General. General freight across regional hubs. No specialist equipment is verified. Service note 5: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Harbor General. General freight across regional hubs. No specialist equipment is verified. Service note 2: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Harbor General. General freight across regional hubs. No specialist equipment is verified. Service note 4: schedules, capacity and eligibility must be verified in the structured network."
+      ]
+    },
+    {
+      "id": "policy-09-1",
+      "user_input": "What does Orion Regulated describe for hazardous material?",
+      "response": "SYNTHETIC. Orion Regulated. Secure regulated freight with explicit hazardous-material eligibility. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+      "retrieved_contexts": [
+        "SYNTHETIC. Orion Regulated. Secure regulated freight with explicit hazardous-material eligibility. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Orion Regulated. Secure regulated freight with explicit hazardous-material eligibility. Service note 3: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Orion Regulated. Secure regulated freight with explicit hazardous-material eligibility. Service note 2: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Orion Regulated. Secure regulated freight with explicit hazardous-material eligibility. Service note 4: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Orion Regulated. Secure regulated freight with explicit hazardous-material eligibility. Service note 5: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC authored guidance: hazmat cargo requires an explicit hazmat capability flag. Each transfer requires the hub buffer. Descriptive similarity does not establish eligibility."
+      ]
+    },
+    {
+      "id": "policy-09-2",
+      "user_input": "What does Orion Regulated say about secure regulated freight?",
+      "response": "SYNTHETIC. Orion Regulated. Secure regulated freight with explicit hazardous-material eligibility. Service note 1: schedules, capacity and eligibility must be verified in the structured network.\n\nSYNTHETIC. Orion Regulated. Secure regulated freight with explicit hazardous-material eligibility. Service note 2: schedules, capacity and eligibility must be verified in the structured network.\n\nSYNTHETIC. Orion Regulated. Secure regulated freight with explicit hazardous-material eligibility. Service note 3: schedules, capacity and eligibility must be verified in the structured network.\n\nSYNTHETIC. Orion Regulated. Secure regulated freight with explicit hazardous-material eligibility. Service note 4: schedules, capacity and eligibility must be verified in the structured network.\n\nSYNTHETIC. Orion Regulated. Secure regulated freight with explicit hazardous-material eligibility. Service note 5: schedules, capacity and eligibility must be verified in the structured network.",
+      "retrieved_contexts": [
+        "SYNTHETIC. Orion Regulated. Secure regulated freight with explicit hazardous-material eligibility. Service note 4: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Orion Regulated. Secure regulated freight with explicit hazardous-material eligibility. Service note 3: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Orion Regulated. Secure regulated freight with explicit hazardous-material eligibility. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Orion Regulated. Secure regulated freight with explicit hazardous-material eligibility. Service note 2: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Orion Regulated. Secure regulated freight with explicit hazardous-material eligibility. Service note 5: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC authored guidance: secure cargo requires an explicit secure capability flag. Each transfer requires the hub buffer. Descriptive similarity does not establish eligibility."
+      ]
+    },
+    {
+      "id": "policy-10-1",
+      "user_input": "What does Juniper Care describe for delicate fragile goods?",
+      "response": "SYNTHETIC. Juniper Care. Careful loading and padded handling for delicate fragile goods. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+      "retrieved_contexts": [
+        "SYNTHETIC. Juniper Care. Careful loading and padded handling for delicate fragile goods. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Juniper Care. Careful loading and padded handling for delicate fragile goods. Service note 3: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Juniper Care. Careful loading and padded handling for delicate fragile goods. Service note 2: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Juniper Care. Careful loading and padded handling for delicate fragile goods. Service note 4: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Juniper Care. Careful loading and padded handling for delicate fragile goods. Service note 5: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC authored guidance: fragile cargo requires an explicit fragile capability flag. Each transfer requires the hub buffer. Descriptive similarity does not establish eligibility."
+      ]
+    },
+    {
+      "id": "policy-10-2",
+      "user_input": "What does Juniper Care say about padded handling?",
+      "response": "SYNTHETIC. Juniper Care. Careful loading and padded handling for delicate fragile goods. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+      "retrieved_contexts": [
+        "SYNTHETIC. Juniper Care. Careful loading and padded handling for delicate fragile goods. Service note 3: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Juniper Care. Careful loading and padded handling for delicate fragile goods. Service note 1: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Juniper Care. Careful loading and padded handling for delicate fragile goods. Service note 4: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Juniper Care. Careful loading and padded handling for delicate fragile goods. Service note 2: schedules, capacity and eligibility must be verified in the structured network.",
+        "SYNTHETIC. Juniper Care. Careful loading and padded handling for delicate fragile goods. Service note 5: schedules, capacity and eligibility must be verified in the structured network."
+      ]
+    }
+  ],
+  "limitations": [
+    "Judge scores are not human validation. Use a different model family where feasible to limit self-judging bias.",
+    "Faithfulness can be near-perfect by construction for verbatim quotations; relevance and completeness still need human review.",
+    "No reference-answer recall or correctness is claimed. Abstentions are excluded, not assigned perfect scores.",
+    "answer_relevance is a binary AspectCritic judgement, not the embedding-based Ragas answer relevancy metric.",
+    "Context precision is judged relative to the displayed answer, not complete policy coverage.",
+    "This evaluation sends questions, passages and answers to the explicitly selected hosted judge."
+  ]
+}

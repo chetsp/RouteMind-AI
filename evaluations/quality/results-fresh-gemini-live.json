@@ -1,0 +1,1036 @@
+{
+  "dataset_sha256": "18c297c8e0617b00377c6b66feb7f114e129c589654053f7d0f11723f0a1769a",
+  "dataset_version": "fresh-v1",
+  "parser": "live-model",
+  "cases": 30,
+  "precision": 0.9767441860465116,
+  "recall": 0.9438202247191011,
+  "f1": 0.96,
+  "tp": 84,
+  "fp": 2,
+  "fn": 5,
+  "exact_field_accuracy": 0.8666666666666667,
+  "clarification_accuracy": 0.7666666666666667,
+  "fully_correct": 0.7333333333333333,
+  "by_tag": {
+    "abbreviation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "cases": 1,
+      "fully_correct": 1
+    },
+    "cargo": {
+      "precision": 1.0,
+      "recall": 0.8888888888888888,
+      "f1": 0.9411764705882353,
+      "tp": 16,
+      "fp": 0,
+      "fn": 2,
+      "cases": 5,
+      "fully_correct": 2
+    },
+    "explicit-time": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75,
+      "tp": 3,
+      "fp": 1,
+      "fn": 1,
+      "cases": 1,
+      "fully_correct": 0
+    },
+    "follow-up": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "cases": 4,
+      "fully_correct": 3
+    },
+    "informal": {
+      "precision": 0.9787234042553191,
+      "recall": 0.9583333333333334,
+      "f1": 0.968421052631579,
+      "tp": 46,
+      "fp": 1,
+      "fn": 2,
+      "cases": 16,
+      "fully_correct": 10
+    },
+    "missing-quantity": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "cases": 1,
+      "fully_correct": 1
+    },
+    "money-shorthand": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "cases": 2,
+      "fully_correct": 0
+    },
+    "multi-stop": {
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1": 0.9333333333333333,
+      "tp": 7,
+      "fp": 1,
+      "fn": 0,
+      "cases": 2,
+      "fully_correct": 1
+    },
+    "negation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "cases": 2,
+      "fully_correct": 2
+    },
+    "nickname": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "cases": 4,
+      "fully_correct": 4
+    },
+    "number-words": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "cases": 3,
+      "fully_correct": 2
+    },
+    "objective": {
+      "precision": 1.0,
+      "recall": 0.8888888888888888,
+      "f1": 0.9411764705882353,
+      "tp": 16,
+      "fp": 0,
+      "fn": 2,
+      "cases": 5,
+      "fully_correct": 4
+    },
+    "relative-time": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "cases": 2,
+      "fully_correct": 2
+    },
+    "typo": {
+      "precision": 1.0,
+      "recall": 0.8181818181818182,
+      "f1": 0.9,
+      "tp": 9,
+      "fp": 0,
+      "fn": 2,
+      "cases": 3,
+      "fully_correct": 2
+    },
+    "unknown-hub": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "cases": 1,
+      "fully_correct": 1
+    },
+    "urgency": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "cases": 2,
+      "fully_correct": 1
+    },
+    "vague-place": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "cases": 4,
+      "fully_correct": 4
+    },
+    "via": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571,
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "cases": 1,
+      "fully_correct": 0
+    },
+    "word-order": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "cases": 3,
+      "fully_correct": 3
+    }
+  },
+  "samples": [
+    {
+      "id": "fresh-informal-01",
+      "tags": [
+        "informal",
+        "nickname",
+        "urgency",
+        "missing-quantity"
+      ],
+      "message": "yo need a truck outta vegas asap",
+      "predicted": {
+        "origin": "LAS",
+        "optimization_goal": "fastest"
+      },
+      "expected": {
+        "origin": "LAS",
+        "optimization_goal": "fastest"
+      },
+      "clarification": true,
+      "expected_clarification": true,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-informal-02",
+      "tags": [
+        "informal"
+      ],
+      "message": "got 14 pallets sittin in denver, gotta get em to chicago",
+      "predicted": {
+        "origin": "DEN",
+        "destination": "CHI",
+        "pallets": 14
+      },
+      "expected": {
+        "origin": "DEN",
+        "destination": "CHI",
+        "pallets": 14
+      },
+      "clarification": false,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-informal-03",
+      "tags": [
+        "informal",
+        "objective"
+      ],
+      "message": "can u move like 20 pallets seattle -> portland, cheapest pls",
+      "predicted": {
+        "origin": "SEA",
+        "optimization_goal": "cheapest"
+      },
+      "expected": {
+        "origin": "SEA",
+        "destination": "PDX",
+        "pallets": 20,
+        "optimization_goal": "cheapest"
+      },
+      "clarification": true,
+      "expected_clarification": false,
+      "exact_fields": false,
+      "clarification_correct": false,
+      "fully_correct": false,
+      "false_positives": [],
+      "false_negatives": [
+        [
+          "destination",
+          "\"PDX\""
+        ],
+        [
+          "pallets",
+          "20"
+        ]
+      ],
+      "error": null
+    },
+    {
+      "id": "fresh-informal-04",
+      "tags": [
+        "informal",
+        "abbreviation",
+        "relative-time"
+      ],
+      "message": "quick q: 6 pallets atl to clt by tmrw?",
+      "predicted": {
+        "origin": "ATL",
+        "destination": "CLT",
+        "pallets": 6
+      },
+      "expected": {
+        "origin": "ATL",
+        "destination": "CLT",
+        "pallets": 6
+      },
+      "clarification": true,
+      "expected_clarification": true,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-informal-05",
+      "tags": [
+        "informal",
+        "cargo",
+        "money-shorthand"
+      ],
+      "message": "Need 11 pallets of frozen stuff Houston \u2192 Miami, keep it under 4 grand",
+      "predicted": {
+        "origin": "HOU",
+        "destination": "MIA",
+        "pallets": 11,
+        "max_budget_cents": 400000,
+        "required_capabilities": [
+          "refrigerated"
+        ]
+      },
+      "expected": {
+        "origin": "HOU",
+        "destination": "MIA",
+        "pallets": 11,
+        "required_capabilities": [
+          "refrigerated"
+        ],
+        "max_budget_cents": 400000
+      },
+      "clarification": true,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": false,
+      "fully_correct": false,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-informal-06",
+      "tags": [
+        "informal",
+        "urgency"
+      ],
+      "message": "boss wants 30 pallets boston to nyc yesterday lol",
+      "predicted": {
+        "origin": "BOS",
+        "destination": "NYC",
+        "pallets": 30,
+        "optimization_goal": "fastest"
+      },
+      "expected": {
+        "origin": "BOS",
+        "destination": "NYC",
+        "pallets": 30,
+        "optimization_goal": "fastest"
+      },
+      "clarification": true,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": false,
+      "fully_correct": false,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-informal-07",
+      "tags": [
+        "informal",
+        "cargo",
+        "objective"
+      ],
+      "message": "sending 3 pallets breakable stuff from austin over to san antonio, whatever's cheapest",
+      "predicted": {
+        "origin": "AUS",
+        "destination": "SAT",
+        "pallets": 3,
+        "optimization_goal": "cheapest",
+        "required_capabilities": [
+          "fragile"
+        ]
+      },
+      "expected": {
+        "origin": "AUS",
+        "destination": "SAT",
+        "pallets": 3,
+        "required_capabilities": [
+          "fragile"
+        ],
+        "optimization_goal": "cheapest"
+      },
+      "clarification": false,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-informal-08",
+      "tags": [
+        "informal",
+        "negation",
+        "objective"
+      ],
+      "message": "hey can we do phoenix to LA, 9 pallets, dont care about cost just fast",
+      "predicted": {
+        "origin": "PHX",
+        "destination": "LAX",
+        "pallets": 9,
+        "optimization_goal": "fastest"
+      },
+      "expected": {
+        "origin": "PHX",
+        "destination": "LAX",
+        "pallets": 9,
+        "optimization_goal": "fastest"
+      },
+      "clarification": false,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-informal-09",
+      "tags": [
+        "informal",
+        "money-shorthand",
+        "number-words"
+      ],
+      "message": "need 9 pallets chicago to boston, budget is like fifteen hundred bucks",
+      "predicted": {
+        "origin": "CHI",
+        "destination": "BOS",
+        "pallets": 9,
+        "max_budget_cents": 150000
+      },
+      "expected": {
+        "origin": "CHI",
+        "destination": "BOS",
+        "pallets": 9,
+        "max_budget_cents": 150000
+      },
+      "clarification": true,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": false,
+      "fully_correct": false,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-number-01",
+      "tags": [
+        "number-words"
+      ],
+      "message": "two pallets dallas to houston",
+      "predicted": {
+        "origin": "DAL",
+        "destination": "HOU",
+        "pallets": 2
+      },
+      "expected": {
+        "origin": "DAL",
+        "destination": "HOU",
+        "pallets": 2
+      },
+      "clarification": false,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-number-02",
+      "tags": [
+        "number-words"
+      ],
+      "message": "a dozen pallets from charlotte to atlanta",
+      "predicted": {
+        "origin": "CLT",
+        "destination": "ATL",
+        "pallets": 12
+      },
+      "expected": {
+        "origin": "CLT",
+        "destination": "ATL",
+        "pallets": 12
+      },
+      "clarification": false,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-place-01",
+      "tags": [
+        "nickname",
+        "vague-place"
+      ],
+      "message": "8 pallets Chi-town to NY",
+      "predicted": {
+        "origin": "CHI",
+        "destination": "NYC",
+        "pallets": 8
+      },
+      "expected": {
+        "origin": "CHI",
+        "destination": "NYC",
+        "pallets": 8
+      },
+      "clarification": false,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-place-02",
+      "tags": [
+        "vague-place"
+      ],
+      "message": "10 pallets from Oakland to Denver",
+      "predicted": {
+        "destination": "DEN",
+        "pallets": 10
+      },
+      "expected": {
+        "destination": "DEN",
+        "pallets": 10
+      },
+      "clarification": true,
+      "expected_clarification": true,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-place-03",
+      "tags": [
+        "vague-place",
+        "word-order"
+      ],
+      "message": "ship 7 pallets somewhere in Florida from Charlotte",
+      "predicted": {
+        "origin": "CLT",
+        "pallets": 7
+      },
+      "expected": {
+        "origin": "CLT",
+        "pallets": 7
+      },
+      "clarification": true,
+      "expected_clarification": true,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-place-04",
+      "tags": [
+        "vague-place"
+      ],
+      "message": "12 pallets from the Pacific Northwest to Salt Lake City",
+      "predicted": {
+        "destination": "SLC",
+        "pallets": 12
+      },
+      "expected": {
+        "destination": "SLC",
+        "pallets": 12
+      },
+      "clarification": true,
+      "expected_clarification": true,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-place-05",
+      "tags": [
+        "unknown-hub"
+      ],
+      "message": "5 pallets Nashville to Atlanta",
+      "predicted": {
+        "destination": "ATL",
+        "pallets": 5
+      },
+      "expected": {
+        "destination": "ATL",
+        "pallets": 5
+      },
+      "clarification": true,
+      "expected_clarification": true,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-typo-01",
+      "tags": [
+        "typo"
+      ],
+      "message": "18 pallets from Pheonix to Las Vagas",
+      "predicted": {
+        "origin": "PHX",
+        "destination": "LAS",
+        "pallets": 18
+      },
+      "expected": {
+        "origin": "PHX",
+        "destination": "LAS",
+        "pallets": 18
+      },
+      "clarification": false,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-typo-02",
+      "tags": [
+        "typo",
+        "cargo"
+      ],
+      "message": "Ship 4 pallets Miama to Bostn, hazmat",
+      "predicted": {
+        "pallets": 4,
+        "required_capabilities": [
+          "hazmat"
+        ]
+      },
+      "expected": {
+        "origin": "MIA",
+        "destination": "BOS",
+        "pallets": 4,
+        "required_capabilities": [
+          "hazmat"
+        ]
+      },
+      "clarification": true,
+      "expected_clarification": false,
+      "exact_fields": false,
+      "clarification_correct": false,
+      "fully_correct": false,
+      "false_positives": [],
+      "false_negatives": [
+        [
+          "destination",
+          "\"BOS\""
+        ],
+        [
+          "origin",
+          "\"MIA\""
+        ]
+      ],
+      "error": null
+    },
+    {
+      "id": "fresh-typo-03",
+      "tags": [
+        "typo",
+        "nickname",
+        "objective"
+      ],
+      "message": "25 palettes Salt Lake to Denvr fastest",
+      "predicted": {
+        "origin": "SLC",
+        "destination": "DEN",
+        "pallets": 25,
+        "optimization_goal": "fastest"
+      },
+      "expected": {
+        "origin": "SLC",
+        "destination": "DEN",
+        "pallets": 25,
+        "optimization_goal": "fastest"
+      },
+      "clarification": false,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-order-01",
+      "tags": [
+        "word-order"
+      ],
+      "message": "To Seattle from Fremont: 16 pallets.",
+      "predicted": {
+        "origin": "FRE",
+        "destination": "SEA",
+        "pallets": 16
+      },
+      "expected": {
+        "origin": "FRE",
+        "destination": "SEA",
+        "pallets": 16
+      },
+      "clarification": false,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-order-02",
+      "tags": [
+        "word-order",
+        "informal"
+      ],
+      "message": "Denver is where it needs to go, 10 pallets, picking up in Dallas",
+      "predicted": {
+        "origin": "DAL",
+        "destination": "DEN",
+        "pallets": 10
+      },
+      "expected": {
+        "origin": "DAL",
+        "destination": "DEN",
+        "pallets": 10
+      },
+      "clarification": false,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-stops-01",
+      "tags": [
+        "multi-stop",
+        "informal"
+      ],
+      "message": "8 pallets LA to Atlanta, no layovers",
+      "predicted": {
+        "origin": "LAX",
+        "destination": "ATL",
+        "pallets": 8,
+        "max_stops": 0
+      },
+      "expected": {
+        "origin": "LAX",
+        "destination": "ATL",
+        "pallets": 8,
+        "max_stops": 0
+      },
+      "clarification": false,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-stops-02",
+      "tags": [
+        "multi-stop",
+        "via",
+        "informal"
+      ],
+      "message": "Portland to Houston, 10 pallets, swing by Denver on the way",
+      "predicted": {
+        "origin": "PDX",
+        "destination": "HOU",
+        "pallets": 10,
+        "max_stops": 1
+      },
+      "expected": {
+        "origin": "PDX",
+        "destination": "HOU",
+        "pallets": 10
+      },
+      "clarification": false,
+      "expected_clarification": true,
+      "exact_fields": false,
+      "clarification_correct": false,
+      "fully_correct": false,
+      "false_positives": [
+        [
+          "max_stops",
+          "1"
+        ]
+      ],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-time-01",
+      "tags": [
+        "relative-time"
+      ],
+      "message": "15 pallets NYC to Charlotte, needs to land by Monday",
+      "predicted": {
+        "origin": "NYC",
+        "destination": "CLT",
+        "pallets": 15
+      },
+      "expected": {
+        "origin": "NYC",
+        "destination": "CLT",
+        "pallets": 15
+      },
+      "clarification": true,
+      "expected_clarification": true,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-time-02",
+      "tags": [
+        "explicit-time"
+      ],
+      "message": "6 pallets Austin to Dallas, ready 2026-12-10T09:00:00-06:00",
+      "predicted": {
+        "origin": "AUS",
+        "destination": "DAL",
+        "pallets": 6,
+        "ready_at": "2026-12-10T09:00:00-06:00"
+      },
+      "expected": {
+        "origin": "AUS",
+        "destination": "DAL",
+        "pallets": 6,
+        "ready_at": "2026-12-10T15:00:00+00:00"
+      },
+      "clarification": false,
+      "expected_clarification": false,
+      "exact_fields": false,
+      "clarification_correct": true,
+      "fully_correct": false,
+      "false_positives": [
+        [
+          "ready_at",
+          "\"2026-12-10T09:00:00-06:00\""
+        ]
+      ],
+      "false_negatives": [
+        [
+          "ready_at",
+          "\"2026-12-10T15:00:00+00:00\""
+        ]
+      ],
+      "error": null
+    },
+    {
+      "id": "fresh-negation-01",
+      "tags": [
+        "negation",
+        "cargo"
+      ],
+      "message": "10 pallets Seattle to Denver, not refrigerated, just regular",
+      "predicted": {
+        "origin": "SEA",
+        "destination": "DEN",
+        "pallets": 10,
+        "required_capabilities": []
+      },
+      "expected": {
+        "origin": "SEA",
+        "destination": "DEN",
+        "pallets": 10
+      },
+      "clarification": false,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-turn-01",
+      "tags": [
+        "follow-up",
+        "informal"
+      ],
+      "message": "nah make it 14",
+      "predicted": {
+        "pallets": 14
+      },
+      "expected": {
+        "pallets": 14
+      },
+      "clarification": false,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-turn-02",
+      "tags": [
+        "follow-up",
+        "informal",
+        "cargo"
+      ],
+      "message": "oh and its all frozen",
+      "predicted": {
+        "required_capabilities": [
+          "refrigerated"
+        ]
+      },
+      "expected": {
+        "required_capabilities": [
+          "refrigerated"
+        ]
+      },
+      "clarification": true,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": false,
+      "fully_correct": false,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-turn-03",
+      "tags": [
+        "follow-up",
+        "informal",
+        "objective"
+      ],
+      "message": "actually speed matters more, go fast",
+      "predicted": {
+        "optimization_goal": "fastest"
+      },
+      "expected": {
+        "optimization_goal": "fastest"
+      },
+      "clarification": false,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    },
+    {
+      "id": "fresh-turn-04",
+      "tags": [
+        "follow-up",
+        "informal",
+        "nickname"
+      ],
+      "message": "can we ship from vegas instead",
+      "predicted": {
+        "origin": "LAS"
+      },
+      "expected": {
+        "origin": "LAS"
+      },
+      "clarification": false,
+      "expected_clarification": false,
+      "exact_fields": true,
+      "clarification_correct": true,
+      "fully_correct": true,
+      "false_positives": [],
+      "false_negatives": [],
+      "error": null
+    }
+  ]
+}

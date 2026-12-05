@@ -1,3 +1,6 @@
 # Keep evaluation data byte-identical on every OS, so SHA256 hashes in
 # evaluations/FROZEN.sha256 and in result reports match on Windows too.
 evaluations/**/*.json text eol=lf
+# Stored byte-for-byte: the Ragas result and the live review packs record the
+# SHA256 of this exact file (written on Windows with CRLF line endings).
+evaluations/quality/results-test-minilm-live.json -text
