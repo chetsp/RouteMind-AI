@@ -109,7 +109,7 @@ Output that the app's validate step would refuse (the same hub at both ends, tim
 
 ### Odd inputs
 
-`degenerate_cases.json` (degenerate-v1, 14 cases) holds blank, nonsense, off-topic, prompt-injection, invalid-value and contradictory requests, written on 2026-12-05 after the live runs and frozen before either parser was run on it; a second member has not reviewed the labels. 13 of the 14 need a question, so read the per-case outcomes, not clarification accuracy.
+`degenerate_cases.json` (degenerate-v1, 14 cases) holds blank, nonsense, off-topic, prompt-injection, invalid-value and contradictory requests, written on 2026-12-05 after the live runs and frozen before either parser was run on it. Dilara reviewed the labels after both runs and changed none; the file's own construction note predates that review and is left as is, so its frozen hash still matches the results. 13 of the 14 need a question, so read the per-case outcomes, not clarification accuracy.
 
 ```bash
 python -m evaluations.quality.hard_cases --cases degenerate_cases.json --output evaluations/quality/results-degenerate-rules-offline.json
