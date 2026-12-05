@@ -12,7 +12,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 MANIFEST = REPO / 'evaluations' / 'FROZEN.sha256'
-FILES = ['evaluations/quality/cases.json', 'evaluations/quality/hard_cases.json', 'evaluations/quality/fresh_cases.json',
+FILES = ['evaluations/quality/cases.json', 'evaluations/quality/hard_cases.json', 'evaluations/quality/fresh_cases.json', 'evaluations/quality/degenerate_cases.json',
          'evaluations/rq1/pairs.json', 'evaluations/rq3/questions.json', 'evaluations/retrieval_queries.json',
          'evaluations/planning_requests.json', 'evaluations/nlp_queries.json']
 

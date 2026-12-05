@@ -25,7 +25,8 @@ def test_trivial_parsers_score_exactly_the_baselines():
 def test_saved_rq2_runs_against_baselines(tmp_path):
     sets = clarification_baselines.run(tmp_path / 'baselines.json')['sets']
     hard = sets['hard']['gemini']
-    assert (hard['cases'], hard['need_question'], hard['missed_question'], hard['unnecessary_question'], hard['failures']) == (48, 18, 5, 10, 0)
+    assert (hard['cases'], hard['need_question'], hard['missed_question'], hard['unnecessary_question'], hard['failures']) == (48, 18, 4, 10, 0)
+    assert hard['rescored_by_app_validation'] == ['time-07']
     assert sets['test_split']['gemini']['always_ask_accuracy'] == 0.5
     assert all(p['accuracy'] > p['never_ask_accuracy'] for s in sets.values() for p in s.values())
 
