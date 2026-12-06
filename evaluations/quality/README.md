@@ -40,7 +40,13 @@ Hosted calls may incur charges. A full split evaluates 32 extraction requests an
 - **Relevance-gate accuracy proxy:** whether the gate passes an answerable question or rejects an unanswerable one. A relevant passage does not necessarily answer a question; this proxy is deliberately labelled and must not be mistaken for answer accuracy.
 - **Live citation precision:** selected source IDs present in the labelled gold set divided by all selected IDs. `unsupported_source_selections` counts IDs outside gold. These are source-selection proxies, not proof of semantic faithfulness or an unsupported factual-claim rate.
 - **Live unanswerable abstention accuracy:** no findings for labelled unanswerable questions. Gate abstentions count as pipeline abstentions; model failures do not.
-- **Human grounding:** unmeasured until a reviewer fills each sample's `human_review` fields for relevance, completeness and unsupported claims. No Ragas score is fabricated.
+- **Human grounding:** rated by two reviewers on 15 live test-split outcomes (packs in `evaluations/review-packs/live-test/`); the summary is `results-human-review-live.json`:
+
+  ```bash
+  python -m evaluations.quality.human_review summarize --manifest evaluations/review-packs/live-test/manifest.json --ratings evaluations/review-packs/live-test/Dilara-ratings.csv evaluations/review-packs/live-test/Minh-ratings.csv --output evaluations/quality/results-human-review-live.json
+  ```
+
+  No Ragas score is fabricated.
 
 ## Measured offline results
 

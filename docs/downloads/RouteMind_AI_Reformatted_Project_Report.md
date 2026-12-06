@@ -6,7 +6,7 @@
 **Dilara Siraeva** — dsiraeva@gmu.edu  
 **Minh N Phan** — mphan20@gmu.edu  
 
-**Status note:** Team contacts and roles are confirmed. Final offline results are in 3.4.2 and live Gemini and Ragas results in 3.4.3; human ratings (3.4.4) are pending.
+**Status note:** Team contacts and roles are confirmed. Final offline results are in 3.4.2 and live Gemini and Ragas results in 3.4.3, and the human review in 3.4.4.
 
 ## 1. Project Description and Motivation
 
@@ -105,7 +105,7 @@ Docker Compose runs PostgreSQL and a non-root API with retained SQL/evidence/che
 
 The original technical document’s deterministic route explanations, custom responsive frontend, bounded exhaustive search and simplified schema remain intentional choices. They replace the proposal’s LLM numerical explanations, Streamlit UI, dominance-pruned search and more normalized schema without removing the core user flow. An optional Ragas adapter, paired parser comparison and independent reviewer pack were subsequently added after baseline 5d65e20; this updates the attachment’s older “Ragas not implemented” statement. Live Ragas scores are reported in 3.4.3.
 
-Of the work that remained at the checkpoint, the new examples, the controlled model and judge comparisons and the review packs are complete; the human ratings and their analysis remain. Cross-encoder deployment, public real-time feeds, customer-email ingestion, fleet/multimodal optimization and production hardening are deferred. No model training or autonomous carrier mutation is proposed for this final scope.
+Of the work that remained at the checkpoint, the new examples, the controlled model and judge comparisons, the review packs and the human ratings are complete. Cross-encoder deployment, public real-time feeds, customer-email ingestion, fleet/multimodal optimization and production hardening are deferred. No model training or autonomous carrier mutation is proposed for this final scope.
 
 ### 3.3 Resources
 
@@ -152,7 +152,7 @@ Evidence at the November 14 checkpoint. Saved offline quality reports show rules
 
 The uploaded document records 107 tests passing on each of SQLite and PostgreSQL at its historical baseline. Its earlier MiniLM retrieval Recall@5 values are dense 0.9500, BM25 0.9667, hybrid 0.9633 and token-coverage reranking 0.9467 on 60 synthetic queries. These figures are retained as dated regression evidence, not newly rerun experiments or proof that hybrid search is always best. Verbatim quotation can make faithfulness high without answering a question completely.
 
-Reproduction uses pytest, evaluations.run and evaluations.quality.run; paired parsing, optional judging and rating aggregation are documented in evaluations/quality/REVIEW_GUIDE.md. Offline mode never calls hosted models, even when credentials are configured. Live generation and judging require explicit flags and local keys; reports retain dataset/model provenance and missing-score counts. Live Gemini and Ragas results are reported in 3.4.3; the human review is pending, and no isolated production latency or actual savings is claimed.
+Reproduction uses pytest, evaluations.run and evaluations.quality.run; paired parsing, optional judging and rating aggregation are documented in evaluations/quality/REVIEW_GUIDE.md. Offline mode never calls hosted models, even when credentials are configured. Live generation and judging require explicit flags and local keys; reports retain dataset/model provenance and missing-score counts. Live Gemini and Ragas results are reported in 3.4.3 and the human review in 3.4.4; no isolated production latency or actual savings is claimed.
 
 Final analysis will report denominators, failures, paired disagreements and representative successes/failures. We will not claim that RAG is the only solution, that a language model must beat rules, that verbatim citations guarantee completeness, or that the prototype has produced real financial savings.
 
@@ -238,9 +238,31 @@ Ragas. Three judged runs, each executed once:
 
 On this corpus the original Ragas metrics saturate. Every passage is one short sentence, so an answer is either a near-restatement or an abstention, and even the free-form baseline made no unsupported claim. The graded metrics separate the two answer styles. Displaying whole cited paragraphs keeps grounding at the maximum but costs focus: response relevancy is higher for the baseline on all 8 paired questions (0.89 versus 0.77), and clarity is higher for the baseline on 3, lower on 1 and tied on 4. Answers that repeat a near-duplicate paragraph received the lowest clarity score (2). The benefit of verbatim display, preventing unsupported claims, could not appear here because the baseline also stayed grounded. Runs 2 and 3 were added after run 1 saturated; their designs are fixed in evaluations/rq3/ragas_compare.py and evaluations/quality/ragas_graded.py, and each was run once. A Gemini model judged Gemini answers, so self-judging bias is possible, and judge scores are not human validation.
 
-#### 3.4.4 Human review
+#### 3.4.4 Human review (December 6, 2026)
 
-Two reviewers, Minh and Dilara, each rate 10 live test-split outcomes, 5 shared and 5 unique, for 20 ratings over 15 outcomes; each pack holds 5 answerable and 5 unanswerable questions. The packs in evaluations/review-packs/live-test/ were generated from the live report. Seven of the 15 outcomes display an answer, and all seven were also scored by the Ragas judge, so judge and human ratings can be compared on the same outputs. The ratings are pending at the time of writing; the summary (completion, per-reviewer means, raw agreement and weighted kappa on the shared outcomes) will be produced with evaluations/quality/human_review.py.
+Two reviewers, Minh and Dilara, each rated 10 live test-split outcomes, 5 shared and 5 unique, for 20 ratings over 15 outcomes; each pack holds 5 answerable and 5 unanswerable questions. The packs in evaluations/review-packs/live-test/ were generated from the live report, and both ratings files are complete (20 of 20 ratings). Dilara's file had one blank grounding score (policy-10-2), which she filled before the summary. Minh's first file left two rows unfinished; the completed file, received on December 6, also changed several earlier ratings and is the one summarized. The summary is evaluations/quality/results-human-review-live.json, produced with evaluations/quality/human_review.py.
+
+| Reviewer | Relevance | Grounding | Completeness | Clarity |
+| --- | --- | --- | --- | --- |
+| Dilara (10 outcomes, 4 answered) | 4.20 | 4.75 | 4.00 | 3.30 |
+| Minh (10 outcomes, 5 answered) | 4.40 | 4.80 | 4.00 | 4.30 |
+
+Grounding and completeness apply only to outcomes that display an answer. The reviewers judged the decision to answer or refuse appropriate in 19 of 20 ratings and agreed on all 5 shared outcomes. The one exception is policy-08-1, the false conflict described in 3.4.3, which only Dilara rated: the passages differ only in their service-note number, so the app should have answered. Neither reviewer marked an unsupported statement in any of the 9 answer ratings (7 unique answers).
+
+On the 5 shared outcomes the reviewers gave identical relevance ratings 4 times and identical clarity ratings 3 times; grounding and completeness apply to only 2 shared answers. With so few cases weighted kappa is unstable (0.55 for relevance, -0.09 for clarity) and is not interpreted. The largest disagreement is the clarity of policy-09-2, the answer that repeats five near-identical paragraphs: Dilara rated it 2 and Minh 5. Overall Minh rated clarity a point higher than Dilara.
+
+The reviewers located the same weakness as the graded judge in 3.4.3. Answers averaged 4.78 for relevance and grounding but 3.56 for clarity; Dilara's notes name the causes, whole paragraphs that include text the question did not ask about and repeated near-duplicate passages. Refusals averaged 4.0 for clarity, and the notes add that every refusal uses the same message and could suggest a next step.
+
+Human ratings and the Ragas judge, on the 7 answers both scored (shared answers use the mean of the two reviewers):
+
+| Criterion | Human mean | Judge mean | Judge higher / equal / lower |
+| --- | --- | --- | --- |
+| Relevance | 4.79 | 5.00 | 2 / 5 / 0 |
+| Grounding | 4.79 | 5.00 | 2 / 5 / 0 |
+| Completeness | 4.00 | 4.29 | 4 / 1 / 2 |
+| Clarity | 3.64 | 3.86 | 4 / 0 / 3 |
+
+The judge agrees with the reviewers on the overall picture, high relevance and grounding with clarity the weakest criterion, and is slightly more generous on every criterion. It does not track them answer by answer on clarity: it gave policy-10-2 a 5 where Dilara gave 3, and policy-09-2 a 2 where the reviewers averaged 3.5. Seven answers are too few to validate the judge; the comparison supports reading its averages, not its per-answer clarity scores. The reviewers are project members, and the 15 outcomes come from one synthetic test split, so this is an exploratory check rather than an estimate of answer quality.
 
 #### 3.4.5 Answers to the research questions
 
@@ -248,11 +270,11 @@ RQ1. On exact wording BM25 is best (hit@1 1.00), but paraphrasing removes most o
 
 RQ2. No. Gemini 3.5 Flash-Lite extracted correct values but missed fields and made worse clarification decisions than the rules parser on all three request sets, mostly by asking unnecessary questions; on the hard and fresh sets its clarification accuracy is barely above a parser that never asks. On odd inputs Gemini was more robust: it never proceeded when a question was needed, while the rules parser silently accepted one contradictory budget. The rules parser had the advantage of being developed against these phrasing categories.
 
-RQ3. In the live runs the app answered no unanswerable question (15 of 15 on the test split, 9 of 9 RQ3 questions), and every displayed citation was a gold source. Gate errors are relevance errors, such as passing a question on the shared word "freight", and the model's not_documented reading caught that case. Similarity alone admitted no passage in any run, so the hand-chosen 0.55 threshold only decided refusals; every value from 0.55 to 0.80 gives the same RQ3 decisions. Verbatim display guarantees grounding but scores lower on clarity and focus than a free-form answer that, on this simple corpus, was equally grounded.
+RQ3. In the live runs the app answered no unanswerable question (15 of 15 on the test split, 9 of 9 RQ3 questions), and every displayed citation was a gold source. Gate errors are relevance errors, such as passing a question on the shared word "freight", and the model's not_documented reading caught that case. Similarity alone admitted no passage in any run, so the hand-chosen 0.55 threshold only decided refusals; every value from 0.55 to 0.80 gives the same RQ3 decisions. Verbatim display guarantees grounding but scores lower on clarity and focus than a free-form answer that, on this simple corpus, was equally grounded. Two human reviewers found no unsupported statement, agreed with every shared answer-or-refuse decision, and also rated clarity lowest.
 
 #### 3.4.6 Limitations
 
-All data is synthetic, the passages are single sentences, and the app corpus still holds five near-duplicate copies per carrier, which caused the one false conflict above. The new sets were written by one member and reviewed by another, and they are small (30 pairs, 18 questions, 48 and 30 requests), so differences of one or two cases are not meaningful. The hard and fresh request sets were used while developing the rules parser and are quoted in the Gemini prompt, so neither parser is evaluated on unseen requests there. Only one answering model was tested, a Flash-Lite model rather than the planned gemini-2.5-flash, and larger models may behave differently. The odd-input set is small (14 cases), and its labels were reviewed only after both parsers had been run on it. The saved live parser reports do not record whether a credited clarification came from an explicit model question or from a missing required field; later runs record it. The judge belongs to the same model family as the answering model, and the graded judge scores are not yet validated against human ratings. The 0.55 similarity threshold is uncalibrated, and the nearest unanswerable RQ3 question scores 0.549, so a small change to the embedding model or corpus could let it through. Required stops and split deliveries are asked about, not planned. Real cost savings and production latency were not measured; latency figures are serial samples.
+All data is synthetic, the passages are single sentences, and the app corpus still holds five near-duplicate copies per carrier, which caused the one false conflict above. The new sets were written by one member and reviewed by another, and they are small (30 pairs, 18 questions, 48 and 30 requests), so differences of one or two cases are not meaningful. The hard and fresh request sets were used while developing the rules parser and are quoted in the Gemini prompt, so neither parser is evaluated on unseen requests there. Only one answering model was tested, a Flash-Lite model rather than the planned gemini-2.5-flash, and larger models may behave differently. The odd-input set is small (14 cases), and its labels were reviewed only after both parsers had been run on it. The saved live parser reports do not record whether a credited clarification came from an explicit model question or from a missing required field; later runs record it. The judge belongs to the same model family as the answering model, and the graded judge scores were compared with human ratings on only seven answers, where the judge matched the averages but not the per-answer clarity scores. The 0.55 similarity threshold is uncalibrated, and the nearest unanswerable RQ3 question scores 0.549, so a small change to the embedding model or corpus could let it through. Required stops and split deliveries are asked about, not planned. Real cost savings and production latency were not measured; latency figures are serial samples.
 
 ## 4. Team Work and Timeline
 
@@ -275,7 +297,8 @@ The team confirmed the roles below: Chetana led implementation, Minh led data an
 | November 14, 2026 | Checkpoint report (first version of this document) |
 | December 3, 2026 | Parser improvements, new datasets, RQ1 and RQ3 experiments and the dataset freeze merged (pull request #1) |
 | December 5, 2026 | Label review, live Gemini runs, Ragas runs and live review packs |
-| Remaining | Human ratings and their summary, final slides and the demonstration |
+| December 6, 2026 | Human ratings and their summary, final slides |
+| Remaining | The demonstration |
 
 Public live-data integration, cross-encoder deployment and fleet or multimodal extensions remain outside the project scope.
 
@@ -289,6 +312,6 @@ Public live-data integration, cross-encoder deployment and fleet or multimodal e
 
 [4] Sentence Transformers. all-MiniLM-L6-v2 model card (pretrained model resource, not counted among the three research papers). https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
 
-[5] Project repository and reproducibility evidence: https://github.com/chetsp/RouteMind-AI ; final results on branch dilara/final-evaluation, based on main at 7885e99. Relevant files: app/seed.py, app/optimizer.py, app/rag.py, app/evidence.py, evaluations/REPORT.md, evaluations/quality/README.md, evaluations/quality/REVIEW_GUIDE.md, evaluations/quality/results-*-live.json, evaluations/quality/results-clarification-baselines.json, evaluations/quality/degenerate_cases.json, evaluations/rq1/ and evaluations/rq3/. Scholarly descriptions were checked against the official ACL Anthology metadata and author/maintainer repositories where accessible; reported project metrics come from saved repository results.
+[5] Project repository and reproducibility evidence: https://github.com/chetsp/RouteMind-AI ; final results on branch dilara/final-evaluation, based on main at 7885e99. Relevant files: app/seed.py, app/optimizer.py, app/rag.py, app/evidence.py, evaluations/REPORT.md, evaluations/quality/README.md, evaluations/quality/REVIEW_GUIDE.md, evaluations/quality/results-*-live.json, evaluations/quality/results-clarification-baselines.json, evaluations/quality/results-human-review-live.json, evaluations/review-packs/live-test/, evaluations/quality/degenerate_cases.json, evaluations/rq1/ and evaluations/rq3/. Scholarly descriptions were checked against the official ACL Anthology metadata and author/maintainer repositories where accessible; reported project metrics come from saved repository results.
 
 [6] Supplied source document: RouteMind_AI_Technical_Document (1).pdf, technical implementation, changes and future enhancements, baseline 5d65e20 (November 2, 2026). Source of the retained architecture, implemented scope and historical benchmark descriptions.

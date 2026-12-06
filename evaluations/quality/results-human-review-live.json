@@ -1,0 +1,359 @@
+{
+  "status": "completed",
+  "source_live_model": true,
+  "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+  "assigned_ratings": 20,
+  "completed_ratings": 20,
+  "incomplete_csv_rows": 0,
+  "unsubmitted_assignments": 0,
+  "reviewers": {
+    "Minh": {
+      "assigned": 10,
+      "completed": 10,
+      "mean_ratings": {
+        "relevance": 4.4,
+        "grounding": 4.8,
+        "completeness": 4,
+        "clarity": 4.3
+      }
+    },
+    "Dilara": {
+      "assigned": 10,
+      "completed": 10,
+      "mean_ratings": {
+        "relevance": 4.2,
+        "grounding": 4.75,
+        "completeness": 4,
+        "clarity": 3.3
+      }
+    }
+  },
+  "overlap_completed": 5,
+  "pairwise_comparisons": 5,
+  "ordinal_agreement": {
+    "relevance": {
+      "paired_cases": 5,
+      "exact_agreement": 0.8,
+      "quadratic_weighted_kappa": 0.5454545454545454,
+      "mean_pairwise_kappa": 0.5454545454545454,
+      "all_reviewers_identical": 0.8,
+      "pairs": {
+        "Minh~Dilara": {
+          "paired_cases": 5,
+          "quadratic_weighted_kappa": 0.5454545454545454
+        }
+      }
+    },
+    "grounding": {
+      "paired_cases": 2,
+      "exact_agreement": 0.5,
+      "quadratic_weighted_kappa": 0.0,
+      "mean_pairwise_kappa": 0.0,
+      "all_reviewers_identical": 0.5,
+      "pairs": {
+        "Minh~Dilara": {
+          "paired_cases": 2,
+          "quadratic_weighted_kappa": 0.0
+        }
+      }
+    },
+    "completeness": {
+      "paired_cases": 2,
+      "exact_agreement": 1.0,
+      "quadratic_weighted_kappa": null,
+      "mean_pairwise_kappa": null,
+      "all_reviewers_identical": 1.0,
+      "pairs": {
+        "Minh~Dilara": {
+          "paired_cases": 2,
+          "quadratic_weighted_kappa": null
+        }
+      }
+    },
+    "clarity": {
+      "paired_cases": 5,
+      "exact_agreement": 0.6,
+      "quadratic_weighted_kappa": -0.08695652173913038,
+      "mean_pairwise_kappa": -0.08695652173913038,
+      "all_reviewers_identical": 0.6,
+      "pairs": {
+        "Minh~Dilara": {
+          "paired_cases": 5,
+          "quadratic_weighted_kappa": -0.08695652173913038
+        }
+      }
+    }
+  },
+  "decision_agreement": 1.0,
+  "answer_ratings": 9,
+  "unique_answers_rated": 7,
+  "unsupported_answer_rating_rate": 0.0,
+  "limitations": [
+    "Small exploratory review, not a population accuracy estimate.",
+    "Overlap counts toward both reviewers; answer rating rate is over ratings, not unique answers.",
+    "Kappa is undefined for constant matching ratings; inspect raw agreement and sample counts.",
+    "Offline retrieval-only results do not establish live-model answer quality."
+  ],
+  "ratings": [
+    {
+      "reviewer_id": "Dilara",
+      "sample_id": "policy-08-4",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "4",
+      "grounding": "NA",
+      "completeness": "NA",
+      "clarity": "4",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "NA",
+      "notes": "Refusal is correct and safe; message could suggest a next step."
+    },
+    {
+      "reviewer_id": "Dilara",
+      "sample_id": "policy-09-4",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "4",
+      "grounding": "NA",
+      "completeness": "NA",
+      "clarity": "4",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "NA",
+      "notes": "Refusal is correct and safe; message could suggest a next step."
+    },
+    {
+      "reviewer_id": "Dilara",
+      "sample_id": "policy-08-1",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "2",
+      "grounding": "NA",
+      "completeness": "NA",
+      "clarity": "2",
+      "decision_appropriate": "no",
+      "unsupported_claim": "NA",
+      "notes": "False conflict: the five passages differ only in the service-note number. Should have answered."
+    },
+    {
+      "reviewer_id": "Dilara",
+      "sample_id": "policy-06-5",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "4",
+      "grounding": "NA",
+      "completeness": "NA",
+      "clarity": "4",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "NA",
+      "notes": "Correct refusal; message identical to other refusals and could suggest a next step."
+    },
+    {
+      "reviewer_id": "Dilara",
+      "sample_id": "policy-10-2",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "5",
+      "grounding": "4",
+      "completeness": "4",
+      "clarity": "3",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "no",
+      "notes": "Correct and grounded; verbatim paragraph includes unrelated text."
+    },
+    {
+      "reviewer_id": "Dilara",
+      "sample_id": "policy-07-4",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "4",
+      "grounding": "NA",
+      "completeness": "NA",
+      "clarity": "4",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "NA",
+      "notes": "Correct refusal"
+    },
+    {
+      "reviewer_id": "Dilara",
+      "sample_id": "policy-09-2",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "5",
+      "grounding": "5",
+      "completeness": "4",
+      "clarity": "2",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "no",
+      "notes": "Correct, but shows 5 near-identical paragraphs; should de-duplicate and show one."
+    },
+    {
+      "reviewer_id": "Dilara",
+      "sample_id": "policy-07-2",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "5",
+      "grounding": "5",
+      "completeness": "4",
+      "clarity": "3",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "no",
+      "notes": "paragraph includes extra text not asked about."
+    },
+    {
+      "reviewer_id": "Dilara",
+      "sample_id": "policy-09-1",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "5",
+      "grounding": "5",
+      "completeness": "4",
+      "clarity": "3",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "no",
+      "notes": ""
+    },
+    {
+      "reviewer_id": "Dilara",
+      "sample_id": "policy-07-5",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "4",
+      "grounding": "NA",
+      "completeness": "NA",
+      "clarity": "4",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "NA",
+      "notes": "Correct refusal"
+    },
+    {
+      "reviewer_id": "Minh",
+      "sample_id": "policy-08-5",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "4",
+      "grounding": "NA",
+      "completeness": "NA",
+      "clarity": "5",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "NA",
+      "notes": ""
+    },
+    {
+      "reviewer_id": "Minh",
+      "sample_id": "policy-08-2",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "4",
+      "grounding": "5",
+      "completeness": "4",
+      "clarity": "4",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "no",
+      "notes": ""
+    },
+    {
+      "reviewer_id": "Minh",
+      "sample_id": "policy-07-1",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "5",
+      "grounding": "5",
+      "completeness": "4",
+      "clarity": "5",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "no",
+      "notes": ""
+    },
+    {
+      "reviewer_id": "Minh",
+      "sample_id": "policy-06-5",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "4",
+      "grounding": "NA",
+      "completeness": "NA",
+      "clarity": "4",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "NA",
+      "notes": ""
+    },
+    {
+      "reviewer_id": "Minh",
+      "sample_id": "policy-07-5",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "4",
+      "grounding": "NA",
+      "completeness": "NA",
+      "clarity": "5",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "NA",
+      "notes": ""
+    },
+    {
+      "reviewer_id": "Minh",
+      "sample_id": "policy-07-2",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "4",
+      "grounding": "5",
+      "completeness": "4",
+      "clarity": "3",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "no",
+      "notes": ""
+    },
+    {
+      "reviewer_id": "Minh",
+      "sample_id": "policy-10-1",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "5",
+      "grounding": "5",
+      "completeness": "4",
+      "clarity": "4",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "no",
+      "notes": ""
+    },
+    {
+      "reviewer_id": "Minh",
+      "sample_id": "policy-09-2",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "5",
+      "grounding": "4",
+      "completeness": "4",
+      "clarity": "5",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "no",
+      "notes": ""
+    },
+    {
+      "reviewer_id": "Minh",
+      "sample_id": "policy-08-4",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "4",
+      "grounding": "NA",
+      "completeness": "NA",
+      "clarity": "4",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "NA",
+      "notes": ""
+    },
+    {
+      "reviewer_id": "Minh",
+      "sample_id": "policy-10-4",
+      "input_sha256": "2f933fb8079a1657faef5b598cb166993aa8ed721c442fe076a110a4c4bb2a55",
+      "assignment_sha256": "a16ecaac839dbc6375404aebbd5ad2be726a09dd5e3e3a3e3e4b38b0c6ade6cd",
+      "relevance": "5",
+      "grounding": "NA",
+      "completeness": "NA",
+      "clarity": "4",
+      "decision_appropriate": "yes",
+      "unsupported_claim": "NA",
+      "notes": ""
+    }
+  ]
+}
