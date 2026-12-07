@@ -50,6 +50,7 @@ $('policy-form').addEventListener('submit',async event=>{
     $('sources').replaceChildren();
     for(const s of data.evidence) {
       const d=el('details','','policy-source');d.id=`source-${s.source_id}`;
+      d.open = data.status === 'related_documents' && s === data.evidence[0];
       d.append(el('summary',`${s.carrier_name} · ${s.source_id} · Version ${s.version}`),el('p',s.text),el('p',`${s.document_type} · ${s.provenance} · ${s.retrieval_method} · Freshness: ${s.freshness || 'unknown'}${s.effective_from ? ' · Effective from '+s.effective_from : ''}${s.effective_until ? ' · Effective until '+s.effective_until : ''}`,'hint'));
       $('sources').append(d);
     }
