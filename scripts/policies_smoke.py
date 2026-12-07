@@ -12,6 +12,10 @@ with sync_playwright() as p:
     page.goto(os.getenv('APP_URL','http://127.0.0.1:8000'))
     page.get_by_role('link',name='Carrier policies').click()
     page.wait_for_function("document.querySelector('#carrier-one').options.length === 11")
+    page.get_by_role('button', name='Fragile handling', exact=True).click()
+    assert page.input_value('#carrier-one') == 'C01'
+    page.get_by_role('button', name='Find policy information').click()
+    page.locator('#sources details[open]').get_by_text('Sealed trailers and controlled handoffs', exact=False).wait_for()
     page.get_by_role('button',name='Compare two carriers',exact=True).click()
     assert page.input_value('#carrier-one')=='C01'
     assert page.input_value('#carrier-two')=='C04'
@@ -22,8 +26,8 @@ with sync_playwright() as p:
     assert len(data['evidence'])>0
     assert {'C01','C04'} <= {e['carrier_id'] for e in data['evidence']}
     assert page.locator('#sources details').count()==len(data['evidence'])
-    page.locator('#sources summary').first.click()
-    assert page.locator('#sources details').first.get_attribute('open') is not None
+    page.locator('#sources summary').nth(1).click()
+    assert page.locator('#sources details').nth(1).get_attribute('open') is not None
     page.fill('#question','Does Cobalt Secure Ground refund cancellations?')
     page.select_option('#carrier-one','C01')
     page.select_option('#carrier-two','')
